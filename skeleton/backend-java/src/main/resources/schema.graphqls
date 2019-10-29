@@ -1,0 +1,27 @@
+type Query {
+  authUser: User
+  userByUsername(username: ID): User
+}
+
+type Mutation {
+    login(username: String!, password: String!): AuthData
+    refreshAccessToken(refreshToken: String!): AuthData
+}
+
+type User {
+    username: ID
+    password: String
+    firstName: String
+    lastName: String
+    enabled: Boolean
+    roles: [String]
+}
+
+type AuthData {
+    success: Boolean
+    accessToken: String
+    refreshToken: String
+}
+
+
+

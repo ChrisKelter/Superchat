@@ -1,0 +1,77 @@
+package selabws19.team2.graphqlskeleton.data.user;
+
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
+
+import javax.persistence.*;
+import java.util.Set;
+
+/**
+ * Entity representing users.
+ * @author Christopher Kelter
+ */
+@Entity
+public class User {
+    @Id
+    @Column(length = 20)
+    private String username;
+    private String password;
+    private String firstName;
+    private String lastName;
+    private boolean enabled;
+
+    @Fetch(FetchMode.SELECT)
+    @ElementCollection(targetClass = UserRole.class, fetch = FetchType.EAGER)
+    @CollectionTable(name = "User_UserRole")
+    @Enumerated(EnumType.STRING)
+    private Set<UserRole> roles;
+
+
+    public String getUsername() {
+        return username;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public Set<UserRole> getRoles() {
+        return roles;
+    }
+
+    public String[] getRolesStringArray() {
+        return roles.stream().map(Enum::toString).toArray(String[]::new);
+    }
+
+    public void setRoles(Set<UserRole> roles) {
+        this.roles = roles;
+    }
+}

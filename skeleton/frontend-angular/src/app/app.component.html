@@ -1,0 +1,2 @@
+<app-login *ngIf="!authService.isAuthenticated()"></app-login>
+<app-secured *ngIf="authService.isAuthenticated()"></app-secured>

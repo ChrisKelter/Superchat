@@ -1,0 +1,11 @@
+<mat-toolbar color="primary">
+  <h1>GraphQL Skeleton</h1>
+  <span class="menu-spacer"></span>
+  <div>
+    <a mat-button [routerLink]="'/manage-user'"> Manage User </a>
+    <a mat-button (click)="doLogout()">Logout</a>
+  </div>
+  <span class="fill-remaining-space"></span>
+  <div>Logged in as: {{currentUser?.username}}</div>
+</mat-toolbar>
+<router-outlet></router-outlet>
