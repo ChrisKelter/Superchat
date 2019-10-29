@@ -3,8 +3,8 @@ package selabws19.team2.graphqlskeleton.authentication;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.config.Config;
 
 import java.io.Serializable;
 import java.util.Date;
@@ -22,7 +22,11 @@ import java.util.function.Function;
 public class JWTTokenUtil implements Serializable {
     private static final long serialVersionUID = -2550185165626007488L;
 
-    private String secret = Config.JWT_TOKEN_SECRET;
+    @Value("${jwt.accesstoken.secret}")
+    private String secret;
+
+    @Value("${jwt.accesstoken.validity}")
+    private int jwtValidity;
 
     /**
      * Retrieve username from JWT
@@ -97,7 +101,7 @@ public class JWTTokenUtil implements Serializable {
                 .setClaims(claims)
                 .setSubject(subject)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + Config.JWT_TOKEN_VALIDITY * 1000))
+                .setExpiration(new Date(System.currentTimeMillis() + jwtValidity * 1000))
                 .signWith(SignatureAlgorithm.HS512, secret)
                 .compact();
     }

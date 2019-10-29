@@ -1,9 +1,10 @@
 package selabws19.team2.graphqlskeleton.data.refreshtoken;
 
-import com.sun.org.apache.xml.internal.security.utils.Base64;
+
+import org.apache.commons.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.config.Config;
 
 import java.nio.charset.Charset;
 import java.util.Calendar;
@@ -19,6 +20,12 @@ import java.util.Random;
 public class RefreshTokenService {
     @Autowired
     private RefreshTokenRepository refreshTokenRepository;
+
+    @Value("${jwt.refreshtoken.validity}")
+    private int refreshTokenValidity;
+
+    @Value("${jwt.refreshtoken.length}")
+    private int refreshTokenLength;
 
     /**
      * Generates and saves a new {@link RefreshToken} for username
@@ -114,8 +121,8 @@ public class RefreshTokenService {
      * Generates random String
      * @return String
      */
-    private static String getRandomString() {
-        byte[] array = new byte[Config.REFRESH_TOKEN_LENGTH];
+    private String getRandomString() {
+        byte[] array = new byte[refreshTokenLength];
         new Random().nextBytes(array);
         return new String(array, Charset.forName("UTF-8"));
     }
@@ -126,19 +133,20 @@ public class RefreshTokenService {
      * @param expireDate to add to token
      * @return String
      */
-    private static String generateToken(String username, Date expireDate) {
+    private String generateToken(String username, Date expireDate) {
         String decodedData = username + getRandomString() + expireDate.getTime();
-        return Base64.encode(decodedData.getBytes());
+        Base64 base64 = new Base64();
+        return new String(base64.encode(decodedData.getBytes()));
     }
 
     /**
      * Creates {@link Date} for new {@link RefreshToken} which
-     * is {@link Config#REFRESH_TOKEN_VALIDITY} days in the future
+     * is ${jwt.refreshtoken.validity} days in the future
      * @return Date
      */
-    private static Date getExpireDate() {
+    private Date getExpireDate() {
         Calendar calendar = new GregorianCalendar();
-        calendar.add(Calendar.DATE, Config.REFRESH_TOKEN_VALIDITY);
+        calendar.add(Calendar.DATE, refreshTokenValidity);
         return calendar.getTime();
     }
 }
