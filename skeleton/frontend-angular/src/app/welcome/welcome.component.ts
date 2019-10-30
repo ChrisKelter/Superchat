@@ -13,6 +13,7 @@ export class WelcomeComponent implements OnInit {
   currentUser: User;
 
   constructor(private userService: UserService,
+              private authService: AuthService
   ) { }
 
   ngOnInit() {

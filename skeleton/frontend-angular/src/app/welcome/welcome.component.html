@@ -1,1 +1,31 @@
-<p>Welcome works</p>
+<div class="main-container">
+  <!-- ADMIN -->
+  <mat-card *ngIf="authService.hasAuthority(['ADMIN'])">
+    <mat-card-header>
+      <mat-card-title>You have ADMIN authority</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      You can see this content because you have the specific authority
+    </mat-card-content>
+  </mat-card>
+
+  <!-- TEACHER -->
+  <mat-card *ngIf="authService.hasAuthority(['TEACHER'])">
+    <mat-card-header>
+      <mat-card-title>You have TEACHER authority</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      You can see this content because you have the specific authority
+    </mat-card-content>
+  </mat-card>
+
+  <!-- STUDENT -->
+  <mat-card *ngIf="authService.hasAuthority(['STUDENT'])">
+    <mat-card-header>
+      <mat-card-title>You have STUDENT authority</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      You can see this content because you have the specific authority
+    </mat-card-content>
+  </mat-card>
+</div>
