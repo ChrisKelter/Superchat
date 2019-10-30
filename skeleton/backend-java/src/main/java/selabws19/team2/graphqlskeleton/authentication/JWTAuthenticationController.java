@@ -6,12 +6,18 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenExpiredException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
+import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.data.user.UserService;
+
+import java.util.List;
 
 
 /**
@@ -31,6 +37,12 @@ public class JWTAuthenticationController {
     @Autowired
     private JWTTokenUtil tokenUtil;
 
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private FakeAuth fakeAuth;
+
     /**
      * Using the Spring Authentication Manager to authenticate the username and password.
      * Returns a new JWT if authentication was successful.
@@ -46,7 +58,10 @@ public class JWTAuthenticationController {
 
         // if authentication was successful update security context
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        return tokenUtil.generateToken(username);
+
+        //load user data
+        User user = userService.load(username);
+        return tokenUtil.generateToken(user);
     }
 
     /**
@@ -58,7 +73,10 @@ public class JWTAuthenticationController {
         if(refreshTokenService.refreshTokenExits(token)) {
             RefreshToken refreshToken = refreshTokenService.load(token);
             if(!refreshTokenService.isTokenExpired(refreshToken)) {
-                return tokenUtil.generateToken(refreshToken.getUsername());
+                fakeAuth.authViaFakeUser();
+                User user = userService.load(refreshToken.getUsername());
+                fakeAuth.resetAuth();
+                return tokenUtil.generateToken(user);
             }
 
             throw new RefreshTokenExpiredException("Refresh token is expired");

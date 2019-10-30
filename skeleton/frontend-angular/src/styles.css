@@ -4,3 +4,38 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.fill-remaining-space {
+  flex: 1 1 auto;
+}
+
+table {
+  width: 100%;
+}
+
+.main-container {
+  display: flex!important;
+  flex-direction: column!important;
+  position: relative;
+  margin-left: 100px;
+  margin-right: 100px;
+
+}
+
+.table-container {
+  margin-top: 10px;
+  display: flex!important;
+  flex-direction: column!important;
+  max-height: calc( 100vh - 250px);
+  overflow: auto;
+}
+
+td.mat-column-action {
+  width: 10px;
+  text-align: center;
+}
+
+.form-full-width
+{
+  width: 100%;
+}

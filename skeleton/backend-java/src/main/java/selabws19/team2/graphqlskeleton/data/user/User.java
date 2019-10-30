@@ -4,7 +4,9 @@ import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
 
 import javax.persistence.*;
+import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Entity representing users.
@@ -26,6 +28,9 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
     public String getUsername() {
         return username;

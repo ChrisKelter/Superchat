@@ -1,0 +1,16 @@
+<mat-toolbar>
+  <span>Error: Access Denied</span>
+</mat-toolbar>
+<div class="main-container">
+  <p>You do not have the permission to access "{{requestedUrl}}"</p>
+
+  You are currently logged in as "{{currentUser?.username}}" with the authorities:
+  <ul>
+    <li *ngFor="let role of currentUser?.roles">{{role}}</li>
+  </ul>
+  <p>Please go to the start page</p>
+  <div class="action-button">
+    <button mat-raised-button [routerLink]="'/welcome'">Start page</button>
+  </div>
+</div>
+

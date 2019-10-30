@@ -4,6 +4,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
+import java.util.Collection;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
+
 /**
  * Service for accessing and manipulating user data.
  * @author Christopher Kelter
@@ -14,7 +19,39 @@ public class UserService {
     private UserRepository userRepository;
 
     @PreAuthorize("hasAuthority('ADMIN') or #username eq authentication.name")
-    public User getUserByUsername(String username) {
+    public User load(String username) {
         return userRepository.findFirstByUsername(username);
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public Collection<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
+    public User save(User user) {
+        return userRepository.save(user);
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public User setRoles(User user, List<String> roles) {
+        Set<UserRole> userRoles = new TreeSet<>();
+        for(String role : roles) {
+            userRoles.add(UserRole.valueOf(role));
+        }
+
+        user.setRoles(userRoles);
+
+        return save(user);
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public boolean usernameExists(String username) {
+        return userRepository.existsByUsername(username);
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN') and #user.username ne authentication.name")
+    public void delete(User user) {
+        userRepository.delete(user);
     }
 }

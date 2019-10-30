@@ -14,12 +14,21 @@ export class AuthGuardService implements CanActivate {
   constructor(private authService: AuthService, private router: Router) { }
 
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    if (this.authService.isAuthenticated()) {
-      return true; // is logged in so return true
+    const allowedRoles = route.data.allowedRoles;
+    if (allowedRoles && this.authService.isAuthenticated()) {
+      if (this.authService.hasAuthority(allowedRoles)) {
+        return true;
+      } else {
+        // TODO: access denied page
+        this.router.navigate(['/access-denied'], {queryParams: {returnUrl: state.url}});
+        return false;
+      }
+    } else if (this.authService.isAuthenticated()) {
+      return true;
+    } else {
+      // not logged in so redirect to login page with the return url
+      this.router.navigate(['/login'], {queryParams: {returnUrl: state.url}});
+      return false;
     }
-
-    // not logged in so redirect to login page with the return url
-    this.router.navigate(['/login'], {queryParams: {returnUrl: state.url}});
-    return false;
   }
 }

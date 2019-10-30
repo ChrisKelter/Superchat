@@ -20,7 +20,6 @@ export class SecuredComponent implements OnInit {
   ngOnInit() {
     this.userService.getCurrentUser().subscribe(res =>  {
       this.currentUser = res;
-      console.log(this.currentUser);
     });
   }
 

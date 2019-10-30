@@ -40,6 +40,9 @@ public class JWTRequestFilter extends OncePerRequestFilter {
     @Autowired
     private JWTTokenUtil tokenUtil;
 
+    @Autowired
+    private FakeAuth fakeAuth;
+
     private final Logger logger = LoggerFactory.getLogger(JWTRequestFilter.class);
 
     @Override
@@ -78,9 +81,9 @@ public class JWTRequestFilter extends OncePerRequestFilter {
         // validate token
         if(username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             // use auth fake with ADMIN privileges to get user Data
-            authViaFakeUser();
-            User user = userService.getUserByUsername(username);
-            SecurityContextHolder.getContext().setAuthentication(null); //remove fake auth user
+            fakeAuth.authViaFakeUser();
+            User user = userService.load(username);
+            fakeAuth.resetAuth();
 
             //if token is valid configure Spring Security to manually set authentication
             if (tokenUtil.validateToken(jwtToken, username)) {
@@ -90,15 +93,5 @@ public class JWTRequestFilter extends OncePerRequestFilter {
             }
         }
         filterChain.doFilter(request, response);
-    }
-
-    /**
-     * Configures a fake user with ADMIN privileges
-     */
-    private void authViaFakeUser() {
-        List<GrantedAuthority> grantedAuths = AuthorityUtils.commaSeparatedStringToAuthorityList("ADMIN,TEACHER,PLAYER");
-        Authentication auth = new UsernamePasswordAuthenticationToken("login", null, grantedAuths);
-        SecurityContextHolder.getContext().setAuthentication(auth);
-
     }
 }

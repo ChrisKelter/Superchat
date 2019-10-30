@@ -3,12 +3,18 @@ import {RouterModule, Routes} from '@angular/router';
 import {WelcomeComponent} from './welcome/welcome.component';
 import {LoginComponent} from './login/login.component';
 import {AuthGuardService} from './authentication/auth-guard.service';
+import {ManageUserComponent} from './manage-user/manage-user.component';
+import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
+import {NotFoundComponent} from './error/not-found/not-found.component';
 
 const routes: Routes = [
   { path: '', component: WelcomeComponent, canActivate: [AuthGuardService]},
   { path: 'welcome', component: WelcomeComponent, canActivate: [AuthGuardService]},
+  { path: 'manage-user', component: ManageUserComponent, canActivate: [AuthGuardService], data: {allowedRoles: ['ADMIN']}},
   { path: 'login', component: LoginComponent},
-  { path: '**', redirectTo: '' }  // all paths which are not defined redirect to home
+  { path: 'access-denied', component: AccessDeniedComponent},
+  { path: 'not-found', component: NotFoundComponent},
+  { path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
 ];
 
 @NgModule({

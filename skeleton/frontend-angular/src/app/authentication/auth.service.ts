@@ -62,6 +62,24 @@ export class AuthService {
     return jwtHelper.isTokenExpired(this.getAccessToken());
   }
 
+  public getRoles(): string[] {
+    if (this.getAccessToken()) {
+      const jwtHelper = new JwtHelperService();
+      const decodedToken = jwtHelper.decodeToken(this.getAccessToken());
+      return decodedToken.roles;
+    }
+    return [];
+  }
+
+  public hasAuthority(roles: string[]): boolean {
+    for (const role of roles) {
+      if (!this.getRoles().includes(role)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /**
    * Checks if current user is authenticated. Returns true if access token exists
    * @return boolean
@@ -92,7 +110,6 @@ export class AuthService {
    * @return Observable<AuthData>
    */
   public login(username: string, password: string): Observable<AuthData>  {
-    this.apollo.getClient().clearStore();
     return this.apollo.mutate({
       mutation: gql`
              mutation {
@@ -147,7 +164,6 @@ export class AuthService {
       // @ts-ignore
       const authData = Object.assign(new AuthData(), res.data.refreshAccessToken);
       if (authData.success) {
-        this.apollo.getClient().clearStore(); // clear apollo store
         this.setAccessToken(authData.accessToken);  // save new JWT access token
       }
       return authData;

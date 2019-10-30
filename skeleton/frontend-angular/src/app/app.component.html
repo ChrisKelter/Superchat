@@ -1,2 +1,9 @@
-<app-login *ngIf="!authService.isAuthenticated()"></app-login>
+<div *ngIf="!authService.isAuthenticated()">
+  <mat-toolbar color="primary">
+    <h1>GraphQL Skeleton</h1>
+  </mat-toolbar>
+  <router-outlet></router-outlet>
+</div>
+
+
 <app-secured *ngIf="authService.isAuthenticated()"></app-secured>
