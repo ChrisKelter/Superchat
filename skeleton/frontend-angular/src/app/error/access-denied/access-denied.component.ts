@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AuthService} from '../../authentication/auth.service';
 import {ActivatedRoute} from '@angular/router';
 import {UserService} from '../../data/user/user.service';

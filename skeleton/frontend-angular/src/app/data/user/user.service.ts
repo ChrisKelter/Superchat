@@ -2,9 +2,21 @@ import {Injectable} from '@angular/core';
 import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
 import {User} from './user';
-import gql from 'graphql-tag';
 import {map} from 'rxjs/operators';
-import {allUsers, authUser, deleteUser, addUser, updateUser} from './user.queries';
+import {
+  allUsers,
+  AllUsers,
+  AuthUser,
+  authUser,
+  createUSer,
+  CreateUser,
+  deleteUser,
+  DeleteUser,
+  updateUser,
+  UpdateUser,
+  userByName,
+  UserByUsername
+} from './user.queries';
 
 @Injectable({
   providedIn: 'root'
@@ -15,18 +27,6 @@ export class UserService {
   }
 
   public getUserByUsername(username: string): Observable<User> {
-    // outsourcing this gql breaks everything???
-    const userByName = gql`
-      query userByUsername($username:String!){
-        userByUsername(username: "username) {
-          username
-          firstName
-          lastName
-          roles
-          enabled
-        }
-      }
-    `;
     return this.apollo
       .query<UserByUsername>({
         query: userByName,
@@ -66,7 +66,7 @@ export class UserService {
   public addUser(user: User) {
     return this.apollo
       .mutate<CreateUser>({
-        mutation: addUser,
+        mutation: createUSer,
         variables: {user}
       }).pipe(map(res => {
         return res.data.createUser;
@@ -92,28 +92,4 @@ export class UserService {
         return res.data.deleteUser;
       }));
   }
-}
-
-interface CreateUser {
-    createUser: User;
-}
-
-interface UpdateUser {
-    updateUser: User;
-}
-
-interface DeleteUser {
-    deleteUser: boolean;
-}
-
-interface AllUsers {
-    allUsers: User[];
-}
-
-interface AuthUser {
-  authUser: User;
-}
-
-interface UserByUsername {
-  userByUsername: User;
 }

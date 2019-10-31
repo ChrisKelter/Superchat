@@ -1,11 +1,10 @@
 import {Injectable} from '@angular/core';
 import {JwtHelperService} from '@auth0/angular-jwt';
 import {Apollo} from 'apollo-angular';
-import gql from 'graphql-tag';
 import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
-import {login, refreshAccessToken} from './auth.queries';
+import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
 
 const ACCESS_TOKEN = 'access_token';
 const REFRESH_TOKEN = 'refresh_token';
@@ -156,12 +155,4 @@ export class AuthService {
       return authData;
     }));
   }
-}
-
-interface Login {
-  login: AuthData;
-}
-
-interface RefreshAccessToken {
-  refreshAccessToken: AuthData;
 }

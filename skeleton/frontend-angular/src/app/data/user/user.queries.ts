@@ -1,4 +1,10 @@
 import gql from 'graphql-tag';
+import {User} from './user';
+
+
+export interface AuthUser {
+  authUser: User;
+}
 
 export const authUser = gql`
       query authUser{
@@ -12,6 +18,10 @@ export const authUser = gql`
       }
     `;
 
+export interface AllUsers {
+  allUsers: User[];
+}
+
 export const allUsers = gql`
       query allUsers{
         allUsers {
@@ -24,13 +34,21 @@ export const allUsers = gql`
       }
     `;
 
+export interface DeleteUser {
+  deleteUser: boolean;
+}
+
 export const deleteUser = gql`
       mutation deleteUser($username:String!){
         deleteUser(username: $username)
       }
     `;
 
-export const addUser = gql`
+export interface CreateUser {
+  createUser: User;
+}
+
+export const createUSer = gql`
       mutation createUser($user:UserInput){
         createUser(input: $user) {
          username
@@ -43,6 +61,10 @@ export const addUser = gql`
       }
     `;
 
+export interface UpdateUser {
+  updateUser: User;
+}
+
 export const updateUser = gql`
       mutation updateUser($user:UserInput){
         updateUser(input: $user) {
@@ -52,6 +74,22 @@ export const updateUser = gql`
          enabled
          roles
          password
+        }
+      }
+    `;
+
+export interface UserByUsername {
+  userByUsername: User;
+}
+
+export const userByName = gql`
+      query userByUsername($username:String!){
+        userByUsername(username: $username) {
+          username
+          firstName
+          lastName
+          roles
+          enabled
         }
       }
     `;

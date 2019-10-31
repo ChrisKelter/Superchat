@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ManageUserComponent } from './manage-user.component';
+import {ManageUserComponent} from './manage-user.component';
 
 describe('ManageUserComponent', () => {
   let component: ManageUserComponent;

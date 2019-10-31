@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ManageUserDialogComponent } from './manage-user-dialog.component';
+import {ManageUserDialogComponent} from './manage-user-dialog.component';
 
 describe('ManageUserDialogComponent', () => {
   let component: ManageUserDialogComponent;

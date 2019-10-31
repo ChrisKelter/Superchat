@@ -1,11 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AuthService} from '../authentication/auth.service';
 import {AuthData} from '../authentication/AuthData';
 import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Apollo} from 'apollo-angular';
-import {ApolloLink} from 'apollo-link';
-import {setContext} from 'apollo-link-context';
 
 @Component({
   selector: 'app-login',

@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {AuthService} from '../authentication/auth.service';
 import {UserService} from '../data/user/user.service';
 import {User} from '../data/user/user';
-import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-welcome',

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {MatDialogConfig, MatSnackBar, MatTableDataSource} from '@angular/material';
 import {UserService} from '../data/user/user.service';
 import {User} from '../data/user/user';

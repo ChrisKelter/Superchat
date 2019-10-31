@@ -1,4 +1,9 @@
 import gql from 'graphql-tag';
+import {AuthData} from './AuthData';
+
+export interface Login {
+  login: AuthData;
+}
 
 export const login = gql`
            mutation login($username:String!, $password:String!){
@@ -10,6 +15,10 @@ export const login = gql`
             }
       `;
 
+export interface RefreshAccessToken {
+  refreshAccessToken: AuthData;
+}
+
 export const refreshAccessToken = gql`
       mutation refreshAccessToken($refreshToken:String!){
         refreshAccessToken(refreshToken: $refreshToken) {
@@ -19,3 +28,4 @@ export const refreshAccessToken = gql`
         }
       }
     `;
+
