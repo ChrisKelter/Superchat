@@ -28,13 +28,12 @@ export class UserService {
       }
     `;
     return this.apollo
-      .query({
+      .query<UserByUsername>({
         query: userByName,
         variables: {username}
       })
       .pipe(
         map(result => {
-          // @ts-ignore
           return Object.assign(new User(), result.data.userByUsername);
         })
       );
@@ -42,12 +41,11 @@ export class UserService {
 
   public getCurrentUser(): Observable<User> {
     return this.apollo
-      .query({
+      .query<AuthUser>({
         query: authUser,
       })
       .pipe(
         map(result => {
-          // @ts-ignore
           return Object.assign(new User(), result.data.authUser);
         })
       );
@@ -55,12 +53,11 @@ export class UserService {
 
   public getAllUsers(): Observable<User[]> {
     return this.apollo
-      .query({
+      .query<AllUsers>({
         query: allUsers,
       })
       .pipe(
         map(result => {
-          // @ts-ignore
           return Object.assign([new User()], result.data.allUsers);
         })
       );
@@ -68,34 +65,55 @@ export class UserService {
 
   public addUser(user: User) {
     return this.apollo
-      .mutate({
+      .mutate<CreateUser>({
         mutation: addUser,
         variables: {user}
       }).pipe(map(res => {
-        // @ts-ignore
         return res.data.createUser;
       }));
   }
 
   public editUser(user: User) {
     return this.apollo
-      .mutate({
+      .mutate<UpdateUser>({
         mutation: updateUser,
         variables: {user}
       }).pipe(map(res => {
-        // @ts-ignore
         return res.data.updateUser;
       }));
   }
 
   public deleteUser(user: User): Observable<boolean> {
     return this.apollo
-      .mutate({
+      .mutate<DeleteUser>({
         mutation: deleteUser,
         variables: {username: user.username}
       }).pipe(map(res => {
-        // @ts-ignore
         return res.data.deleteUser;
       }));
   }
+}
+
+interface CreateUser {
+    createUser: User;
+}
+
+interface UpdateUser {
+    updateUser: User;
+}
+
+interface DeleteUser {
+    deleteUser: boolean;
+}
+
+interface AllUsers {
+    allUsers: User[];
+}
+
+interface AuthUser {
+  authUser: User;
+}
+
+interface UserByUsername {
+  userByUsername: User;
 }
