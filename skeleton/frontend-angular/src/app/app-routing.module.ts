@@ -7,6 +7,9 @@ import {ManageUserComponent} from './manage-user/manage-user.component';
 import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
 import {NotFoundComponent} from './error/not-found/not-found.component';
 
+/**
+ * Routes of application
+ */
 const routes: Routes = [
   { path: '', component: WelcomeComponent, canActivate: [AuthGuardService]},
   { path: 'welcome', component: WelcomeComponent, canActivate: [AuthGuardService]},
@@ -17,6 +20,9 @@ const routes: Routes = [
   { path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
 ];
 
+/**
+ * Defines all navigation routes of application
+ */
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]

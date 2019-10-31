@@ -18,6 +18,11 @@ import {
   UserByUsername
 } from './user.queries';
 
+/**
+ * Services for sending requests to retrieve and manipulate user data
+ * @author Christopher Kelter, Oskar Neuhuber
+ * @version 1.1
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -26,6 +31,11 @@ export class UserService {
   constructor(private apollo: Apollo) {
   }
 
+  /**
+   * Sends request to retrieve user with specific username
+   * @param username of user
+   * @return Observable<User>
+   */
   public getUserByUsername(username: string): Observable<User> {
     return this.apollo
       .query<UserByUsername>({
@@ -39,6 +49,10 @@ export class UserService {
       );
   }
 
+  /**
+   * Sends request to retrieve currently logged in user
+   * @return Observable<User>
+   */
   public getCurrentUser(): Observable<User> {
     return this.apollo
       .query<AuthUser>({
@@ -51,6 +65,10 @@ export class UserService {
       );
   }
 
+  /**
+   * Retrieve all users
+   * @return Observable<User[]>
+   */
   public getAllUsers(): Observable<User[]> {
     return this.apollo
       .query<AllUsers>({
@@ -63,6 +81,11 @@ export class UserService {
       );
   }
 
+  /**
+   * Sends request to add specific user and returns new user object if saving was successful
+   * @param user to add
+   * @return Observable<User>
+   */
   public addUser(user: User) {
     return this.apollo
       .mutate<CreateUser>({
@@ -73,6 +96,11 @@ export class UserService {
       }));
   }
 
+  /**
+   * Sends request to update specific user and returns updated user if saving was successful
+   * @param user to update
+   * @return Observable<User>
+   */
   public editUser(user: User) {
     return this.apollo
       .mutate<UpdateUser>({
@@ -83,6 +111,11 @@ export class UserService {
       }));
   }
 
+  /**
+   * Sends request to delete a specific user and returns true if deleting was successful
+   * @param user to delete
+   * @return Observable<boolean>
+   */
   public deleteUser(user: User): Observable<boolean> {
     return this.apollo
       .mutate<DeleteUser>({

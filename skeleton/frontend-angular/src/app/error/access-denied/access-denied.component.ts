@@ -4,6 +4,9 @@ import {ActivatedRoute} from '@angular/router';
 import {UserService} from '../../data/user/user.service';
 import {User} from '../../data/user/user';
 
+/**
+ * AccessDeniedComponent for displaying access denied page
+ */
 @Component({
   selector: 'app-access-denied',
   templateUrl: './access-denied.component.html',

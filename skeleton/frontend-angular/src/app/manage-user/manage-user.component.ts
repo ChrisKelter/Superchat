@@ -10,6 +10,11 @@ import {ConfirmDialogComponent} from '../confirm-dialog/confirm-dialog.component
 import {MatDialog} from '@angular/material/dialog';
 import {ManageUserDialogComponent} from './manage-user-dialog/manage-user-dialog.component';
 
+/**
+ * ManageUserComponent for managing users
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component({
   selector: 'app-manage-user',
   templateUrl: './manage-user.component.html',

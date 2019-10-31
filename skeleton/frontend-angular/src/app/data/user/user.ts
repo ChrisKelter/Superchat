@@ -1,3 +1,8 @@
+/**
+ * Model describing User
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 export class User {
   username: string;
   roles: string[];

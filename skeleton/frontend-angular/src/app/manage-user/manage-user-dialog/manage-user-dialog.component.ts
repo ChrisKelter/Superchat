@@ -4,6 +4,11 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {User} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
 
+/**
+ * Dialog for adding and updating user data
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component({
   selector: 'app-manage-user-dialog',
   templateUrl: './manage-user-dialog.component.html',
@@ -45,6 +50,10 @@ export class ManageUserDialogComponent implements OnInit {
   ngOnInit() {
   }
 
+  /**
+   * Fetches date from form and send a request to add a new user or to update existing user
+   * When the request is finished the dialog will be closed
+   */
   public doSave() {
     this.user = new User();
     this.user.username = this.userFormGroup.get('username').value;
@@ -73,6 +82,9 @@ export class ManageUserDialogComponent implements OnInit {
     }
   }
 
+  /**
+   * Closes the dialog without saving data
+   */
   public doAbort() {
     this.dialogResult.success = false;
     this.dialogResult.user = null;

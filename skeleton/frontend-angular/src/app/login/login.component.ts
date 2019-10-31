@@ -5,6 +5,11 @@ import {Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Apollo} from 'apollo-angular';
 
+/**
+ * LoginComponent for login user
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component({
   selector: 'app-login',
   templateUrl: './login.component.html',

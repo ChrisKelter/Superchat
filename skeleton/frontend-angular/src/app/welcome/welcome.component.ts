@@ -3,6 +3,9 @@ import {AuthService} from '../authentication/auth.service';
 import {UserService} from '../data/user/user.service';
 import {User} from '../data/user/user';
 
+/**
+ * WelcomeComponent page after successfully logged in
+ */
 @Component({
   selector: 'app-welcome',
   templateUrl: './welcome.component.html',

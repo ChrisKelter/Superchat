@@ -5,6 +5,7 @@ import {AuthService} from './auth.service';
 /**
  * Services to tell the app routing module if current user is logged in
  * @author Christopher Kelter
+ * @version 1.1
  */
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,6 @@ export class AuthGuardService implements CanActivate {
       if (this.authService.hasAuthority(allowedRoles)) {
         return true;
       } else {
-        // TODO: access denied page
         this.router.navigate(['/access-denied'], {queryParams: {returnUrl: state.url}});
         return false;
       }
