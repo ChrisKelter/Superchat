@@ -11,12 +11,19 @@ import java.util.Date;
  */
 @Entity
 public class RefreshToken {
+    @GeneratedValue
     @Id
-    private String token;
-    @OneToOne
+    private int id;
+
+    @OneToOne(cascade = CascadeType.REMOVE)
     private User user;
+    private String token;
     @Temporal(TemporalType.TIMESTAMP)
     private Date expireDate;
+
+    public int getId() {
+        return id;
+    }
 
     public User getUser() {
         return user;
