@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import {MatDialogConfig, MatSnackBar, MatTableDataSource} from '@angular/material';
+import {Component, OnInit, ViewChild} from '@angular/core';
+import {MatTableDataSource} from '@angular/material/table';
+import {MatSnackBar} from '@angular/material/snack-bar';
+import {MatDialogConfig} from '@angular/material/dialog';
+import {MatPaginator} from '@angular/material/paginator';
+import {MatSort} from '@angular/material/sort';
 import {UserService} from '../data/user/user.service';
 import {User} from '../data/user/user';
 import {ConfirmDialogComponent} from '../confirm-dialog/confirm-dialog.component';
@@ -17,7 +21,9 @@ export class ManageUserComponent implements OnInit {
   };
   dialogConfig = new MatDialogConfig();
   dataSource;
-  displayedColumns: string[] = ['username', 'firstname', 'lastname', 'action'];
+  displayedColumns: string[] = ['username', 'firstName', 'lastName', 'action'];
+  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
     private userService: UserService,
@@ -36,7 +42,17 @@ export class ManageUserComponent implements OnInit {
   public loadUsers() {
     this.userService.getAllUsers().subscribe(users => {
       this.dataSource.data = users;
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
     });
+  }
+
+  public filterUsers(value: string) {
+    this.dataSource.filter = value.trim().toLowerCase();
+
+    if (this.dataSource.paginator) {
+      this.dataSource.paginator.firstPage();
+    }
   }
 
   public openAddUser() {
