@@ -1,5 +1,6 @@
 <h1 mat-dialog-title>
-  Neuer Benutzer
+  <ng-container *ngIf="newUser">Add User</ng-container>
+  <ng-container *ngIf="!newUser">Edit User</ng-container>
 </h1>
 
 <form [formGroup]="userFormGroup">

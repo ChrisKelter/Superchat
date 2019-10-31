@@ -46,30 +46,31 @@ export class ManageUserDialogComponent implements OnInit {
   }
 
   public doSave() {
-      this.user.username = this.userFormGroup.get('username').value;
-      this.user.password = this.userFormGroup.get('password').value;
-      this.user.firstName = this.userFormGroup.get('firstName').value;
-      this.user.lastName = this.userFormGroup.get('lastName').value;
-      this.user.roles = String(this.userFormGroup.get('roles').value).split(',');
-      this.user.enabled = this.userFormGroup.get('enabled').value;
+    this.user = new User();
+    this.user.username = this.userFormGroup.get('username').value;
+    this.user.password = this.userFormGroup.get('password').value;
+    this.user.firstName = this.userFormGroup.get('firstName').value;
+    this.user.lastName = this.userFormGroup.get('lastName').value;
+    this.user.roles = String(this.userFormGroup.get('roles').value).split(',');
+    this.user.enabled = this.userFormGroup.get('enabled').value;
 
-      if (this.newUser) {
-          this.userService.addUser(this.user).subscribe(resUser => {
-            if (resUser) {
-              this.dialogResult.success = true;
-              this.dialogResult.user = resUser;
-            }
-            this.dialogRef.close(this.dialogResult);
-          });
-      } else {
-        this.userService.editUser(this.user).subscribe(resUser => {
-          if (resUser) {
-            this.dialogResult.success = true;
-            this.dialogResult.user = resUser;
-          }
-          this.dialogRef.close(this.dialogResult);
-        });
-      }
+    if (this.newUser) {
+      this.userService.addUser(this.user).subscribe(resUser => {
+        if (resUser) {
+          this.dialogResult.success = true;
+          this.dialogResult.user = resUser;
+        }
+        this.dialogRef.close(this.dialogResult);
+      });
+    } else {
+      this.userService.editUser(this.user).subscribe(resUser => {
+        if (resUser) {
+          this.dialogResult.success = true;
+          this.dialogResult.user = resUser;
+        }
+        this.dialogRef.close(this.dialogResult);
+      });
+    }
   }
 
   public doAbort() {

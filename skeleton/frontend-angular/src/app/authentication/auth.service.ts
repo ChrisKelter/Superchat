@@ -1,10 +1,11 @@
-import { Injectable } from '@angular/core';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import {Injectable} from '@angular/core';
+import {JwtHelperService} from '@auth0/angular-jwt';
 import {Apollo} from 'apollo-angular';
 import gql from 'graphql-tag';
 import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
+import { login, refreshAccessToken } from './auth.queries';
 
 const ACCESS_TOKEN = 'access_token';
 const REFRESH_TOKEN = 'refresh_token';
@@ -19,7 +20,8 @@ const REFRESH_TOKEN = 'refresh_token';
 })
 export class AuthService {
 
-  constructor(private apollo: Apollo) { }
+  constructor(private apollo: Apollo) {
+  }
 
   /**
    * Retrieve JWT access token from sessionStorage
@@ -109,20 +111,13 @@ export class AuthService {
    * @param password of user to login
    * @return Observable<AuthData>
    */
-  public login(username: string, password: string): Observable<AuthData>  {
+  public login(username: string, password: string): Observable<AuthData> {
     return this.apollo.mutate({
-      mutation: gql`
-             mutation {
-                login(username: "${username}", password: "${password}") {
-                  success
-                  accessToken
-                  refreshToken
-                }
-              }
-        `,
+      mutation: login,
+      variables: {username, password}
     }).pipe(map(res => {
       // @ts-ignore
-      const authData =  Object.assign(new AuthData(), res.data.login);
+      const authData = Object.assign(new AuthData(), res.data.login);
       // save tokens
       if (authData.success) {
         this.setRefreshToken(authData.refreshToken);
@@ -136,13 +131,13 @@ export class AuthService {
   /**
    * Deletes all stored tokens and clears Apollo Client store
    */
-  public logout() {
+  public logout(): Promise<any> {
     // delete jwt token
     this.deleteAccessToken();
     this.deleteRefreshToken();
 
     // delete appolo client cache
-    this.apollo.getClient().clearStore();
+    return this.apollo.getClient().clearStore();
   }
 
   /**
@@ -150,16 +145,10 @@ export class AuthService {
    * saves access token and clears apollo client store
    */
   public refreshAccessToken(): Observable<AuthData> {
+
     return this.apollo.mutate({
-      mutation: gql `
-        mutation {
-          refreshAccessToken(refreshToken: "${this.getRefreshToken()}") {
-            success
-            accessToken
-            refreshToken
-          }
-        }
-      `,
+      mutation: refreshAccessToken,
+      variables: {refreshToken: this.getRefreshToken()}
     }).pipe(map(res => {
       // @ts-ignore
       const authData = Object.assign(new AuthData(), res.data.refreshAccessToken);
@@ -170,3 +159,4 @@ export class AuthService {
     }));
   }
 }
+
