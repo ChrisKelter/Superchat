@@ -1,10 +1,10 @@
 package selabws19.team2.graphqlskeleton.data.refreshtoken;
 
-
 import org.apache.commons.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.nio.charset.Charset;
 import java.util.Calendar;
@@ -29,27 +29,27 @@ public class RefreshTokenService {
 
     /**
      * Generates and saves a new {@link RefreshToken} for username
-     * @param username to generate {@link RefreshToken} for
+     * @param user to generate {@link RefreshToken} for
      * @return {@link RefreshToken}
      */
-    public RefreshToken generateRefreshToken(String username) {
+    public RefreshToken generateRefreshToken(User user) {
         Date expireDate = getExpireDate();
 
         RefreshToken refreshToken = new RefreshToken();
-        refreshToken.setUsername(username);
+        refreshToken.setUser(user);
         refreshToken.setExpireDate(expireDate);
-        refreshToken.setToken(generateToken(username, expireDate));
+        refreshToken.setToken(generateToken(user, expireDate));
         
         return save(refreshToken);
     }
 
     /**
      * Loads {@link RefreshToken} with specific username
-     * @param username of {@link RefreshToken}
+     * @param user of {@link RefreshToken}
      * @return {@link RefreshToken}
      */
-    public RefreshToken loadByUsername(String username) {
-        return refreshTokenRepository.findFirstByUsername(username);
+    public RefreshToken load(User user) {
+        return refreshTokenRepository.findFirstByUser(user);
     }
 
     /**
@@ -75,8 +75,8 @@ public class RefreshTokenService {
      * @param user username of {@link RefreshToken}
      * @return boolean
      */
-    public boolean refreshTokenExitsByUsername(String user) {
-        return refreshTokenRepository.existsRefreshTokenByUsername(user);
+    public boolean refreshTokenExitsByUser(User user) {
+        return refreshTokenRepository.existsRefreshTokenByUser(user);
     }
 
     /**
@@ -89,13 +89,13 @@ public class RefreshTokenService {
     }
 
     /**
-     * Saves new {@link RefreshToken} and deletes old {@link RefreshToken} if for {@link RefreshToken#username}
+     * Saves new {@link RefreshToken} and deletes old {@link RefreshToken} if for {@link RefreshToken#user}
      * a {@link RefreshToken} exists
      * @param refreshToken to save
      * @return {@link RefreshToken}
      */
     public RefreshToken save(RefreshToken refreshToken) {
-        delete(refreshToken.getUsername());
+        delete(refreshToken.getUser());
         return refreshTokenRepository.save(refreshToken);
     }
 
@@ -108,12 +108,12 @@ public class RefreshTokenService {
     }
 
     /**
-     * Deletes {@link RefreshToken} by username if {@link RefreshToken} for username exists
-     * @param username of {@link RefreshToken} to delete
+     * Deletes {@link RefreshToken} by user if {@link RefreshToken} for user exists
+     * @param user of {@link RefreshToken} to delete
      */
-    public void delete(String username) {
-        if (refreshTokenExitsByUsername(username)) {
-            refreshTokenRepository.delete(loadByUsername(username));
+    public void delete(User user) {
+        if (refreshTokenExitsByUser(user)) {
+            delete(load(user));
         }
     }
 
@@ -129,12 +129,12 @@ public class RefreshTokenService {
 
     /**
      * Generates a base64 encoded refresh token with username, expire date and random string
-     * @param username to add to token
+     * @param user to add to token
      * @param expireDate to add to token
      * @return String
      */
-    private String generateToken(String username, Date expireDate) {
-        String decodedData = username + getRandomString() + expireDate.getTime();
+    private String generateToken(User user, Date expireDate) {
+        String decodedData = user.getUsername() + getRandomString() + expireDate.getTime();
         Base64 base64 = new Base64();
         return new String(base64.encode(decodedData.getBytes()));
     }

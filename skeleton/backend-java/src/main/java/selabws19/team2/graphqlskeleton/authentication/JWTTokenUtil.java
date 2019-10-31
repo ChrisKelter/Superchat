@@ -6,12 +6,12 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.data.user.UserRole;
 
 import javax.jnlp.UnavailableServiceException;
+import javax.print.DocFlavor;
 import java.io.Serializable;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 
 /**
@@ -37,6 +37,16 @@ public class JWTTokenUtil implements Serializable {
      */
     public String getUsernameFromToken(String token) {
         return getClaimFromToken(token, Claims::getSubject);
+    }
+
+    /**
+     * Retrieve roles from JWT
+     * @param token which contains roles
+     * @return
+     */
+    public ArrayList<String> getRolesFromToken(String token) {
+        Claims claims = getAllClaimsFromToken(token);
+        return new ArrayList<String>(claims.get("roles", ArrayList.class));
     }
 
     /**
@@ -104,7 +114,7 @@ public class JWTTokenUtil implements Serializable {
                 .setClaims(claims)
                 .setSubject(subject)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + jwtValidity * 1000))
+                .setExpiration(new Date(System.currentTimeMillis() + jwtValidity * 60 * 1000))
                 .signWith(SignatureAlgorithm.HS512, secret)
                 .compact();
     }

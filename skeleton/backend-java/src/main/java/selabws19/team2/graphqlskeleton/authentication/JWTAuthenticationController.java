@@ -40,9 +40,6 @@ public class JWTAuthenticationController {
     @Autowired
     private UserService userService;
 
-    @Autowired
-    private FakeAuth fakeAuth;
-
     /**
      * Using the Spring Authentication Manager to authenticate the username and password.
      * Returns a new JWT if authentication was successful.
@@ -73,10 +70,7 @@ public class JWTAuthenticationController {
         if(refreshTokenService.refreshTokenExits(token)) {
             RefreshToken refreshToken = refreshTokenService.load(token);
             if(!refreshTokenService.isTokenExpired(refreshToken)) {
-                fakeAuth.authViaFakeUser();
-                User user = userService.load(refreshToken.getUsername());
-                fakeAuth.resetAuth();
-                return tokenUtil.generateToken(user);
+                return tokenUtil.generateToken(refreshToken.getUser());
             }
 
             throw new RefreshTokenExpiredException("Refresh token is expired");

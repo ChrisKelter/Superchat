@@ -13,6 +13,7 @@ import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenExpiredException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
+import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 /**
  * AuthenticationFetcher retrieves data for authentication
@@ -26,6 +27,9 @@ public class AuthenticationFetcher {
     @Autowired
     private RefreshTokenService refreshTokenService;
 
+    @Autowired
+    private UserService userService;
+
     private final Logger logger = LoggerFactory.getLogger(AuthenticationFetcher.class);
 
     public DataFetcher doLoginDataFetcher = environment -> {
@@ -34,7 +38,7 @@ public class AuthenticationFetcher {
 
         try {
             String accessToken = authenticationController.authenticateViaSpringSecurity(username, password);
-            RefreshToken refreshToken = refreshTokenService.generateRefreshToken(username);
+            RefreshToken refreshToken = refreshTokenService.generateRefreshToken(userService.load(username));
             return new AuthData(accessToken, refreshToken.getToken(), true);
         }
 

@@ -18,7 +18,8 @@ export class LoginComponent implements OnInit {
 
   constructor(private authService: AuthService,
               private router: Router,
-              private formBuilder: FormBuilder
+              private formBuilder: FormBuilder,
+              private apollo: Apollo
   ) {
     this.form = this.formBuilder.group({
       username: ['', Validators.required],
@@ -34,13 +35,15 @@ export class LoginComponent implements OnInit {
     const password = this.form.get('password').value;
     this.authService.deleteAccessToken();
 
-    this.authService.login(username, password).subscribe((data: AuthData) => {
-      this.loginData = data;
-      if (data.success) {
-        this.router.navigateByUrl('/welcome');
-      } else {
-        this.form.reset();
-      }
+    this.apollo.getClient().clearStore().then(() => {
+      this.authService.login(username, password).subscribe((data: AuthData) => {
+        this.loginData = data;
+        if (data.success) {
+          this.router.navigateByUrl('/welcome');
+        } else {
+          this.form.reset();
+        }
+      });
     });
   }
 
