@@ -9,6 +9,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 /**
  * Service for accessing and manipulating user data.
@@ -36,13 +37,8 @@ public class UserService implements Serializable {
 
     @PreAuthorize("hasAuthority('ADMIN')")
     public User setRoles(User user, List<String> roles) {
-        Set<UserRole> userRoles = new TreeSet<>();
-        for(String role : roles) {
-            userRoles.add(UserRole.valueOf(role));
-        }
-
+        Set<UserRole> userRoles = roles.stream().map(UserRole::valueOf).collect(Collectors.toSet());
         user.setRoles(userRoles);
-
         return save(user);
     }
 

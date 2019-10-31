@@ -82,7 +82,7 @@ export class TokenInterceptor implements HttpInterceptor {
           this.refreshTokenSubject.next(this.authService.getAccessToken());
           return next.handle(this.addToken(request, this.authService.getAccessToken()));
         } else {
-          this.authService.logout().then(_ =>
+          this.authService.logout().then(() =>
             this.router.navigateByUrl('/login'));
         }
       }));

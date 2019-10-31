@@ -1,6 +1,8 @@
 package selabws19.team2.graphqlskeleton.graphql.datafetchers;
 
 import graphql.schema.DataFetcher;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
@@ -15,6 +17,7 @@ import java.util.Map;
 
 /**
  * UserDataFetcher retrieve data from user
+ *
  * @author Christopher Kelter
  */
 @Component
@@ -24,6 +27,8 @@ public class UserDataFetcher {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    private final Logger logger = LoggerFactory.getLogger(UserDataFetcher.class);
 
 
     public DataFetcher getAuthUser = environment -> {
@@ -41,6 +46,8 @@ public class UserDataFetcher {
     };
 
     public DataFetcher createUser = environment -> {
+        logger.info("create user");
+
         Map<String, Object> data = environment.getArgument("input");
         String username = (String) data.get("username");
         String firstName = (String) data.get("firstName");
@@ -49,7 +56,7 @@ public class UserDataFetcher {
         boolean enabled = (boolean) data.get("enabled");
         List<String> roles = (List<String>) data.get("roles");
 
-        if(!userService.usernameExists(username)) {
+        if (!userService.usernameExists(username)) {
             User createUser = new User();
             createUser.setUsername(username);
             createUser.setFirstName(firstName);
@@ -58,10 +65,10 @@ public class UserDataFetcher {
             createUser.setEnabled(enabled);
 
             // sets the roles for user and saves in database
+            logger.info("new user created with username " + username);
             return userService.setRoles(createUser, roles);
-        }
-
-        else {
+        } else {
+            logger.info("user already existed");
             return null;    //username already exists
         }
     };
@@ -75,27 +82,22 @@ public class UserDataFetcher {
         boolean enabled = (boolean) data.get("enabled");
         List<String> roles = (List<String>) data.get("roles");
 
-        if(userService.usernameExists(username)) {
+        if (userService.usernameExists(username)) {
             User updateUser = userService.load(username);
             updateUser.setFirstName(firstName);
             updateUser.setLastName(lastName);
             updateUser.setEnabled(enabled);
-            if(!password.equals("null")) {
+            if (!(password == null || password.equals("null") || password.isEmpty())) {
                 updateUser.setPassword(passwordEncoder.encode(password));
             }
 
             User savedUser = userService.save(updateUser);
             try {
                 return userService.setRoles(savedUser, roles);
-            }
-
-            catch (AccessDeniedException e) {
+            } catch (AccessDeniedException e) {
                 return savedUser;   //save user without updated roles
             }
-        }
-
-        else
-        {
+        } else {
             return null;    //user does not exist
         }
     };
@@ -106,9 +108,7 @@ public class UserDataFetcher {
         try {
             userService.delete(user);
             return true;
-        }
-
-        catch (AccessDeniedException e) {
+        } catch (AccessDeniedException e) {
             return false;   //tried do delete own user
         }
     };
