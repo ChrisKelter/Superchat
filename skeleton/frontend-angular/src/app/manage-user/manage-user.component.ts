@@ -17,7 +17,6 @@ export class ManageUserComponent implements OnInit {
   };
   dialogConfig = new MatDialogConfig();
   dataSource;
-  users: User[];
   displayedColumns: string[] = ['username', 'firstname', 'lastname', 'action'];
 
   constructor(
@@ -36,8 +35,7 @@ export class ManageUserComponent implements OnInit {
 
   public loadUsers() {
     this.userService.getAllUsers().subscribe(users => {
-      this.users = users;
-      this.dataSource.data = this.users;
+      this.dataSource.data = users;
     });
   }
 
@@ -51,8 +49,8 @@ export class ManageUserComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageUserDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult.success) {
-        this.users.push(saveResult.user);
-        this.dataSource.data = this.users;
+        this.dataSource.data.push(saveResult.user);
+        this.dataSource._updateChangeSubscription();
         this.snackBar.open('Added new user successfully', '', this.snackBackConfig);
       } else {
         this.snackBar.open('Failed to add user', '', this.snackBackConfig);
@@ -70,7 +68,6 @@ export class ManageUserComponent implements OnInit {
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
         this.replaceUser(saveResult.user);
-        this.dataSource.data = this.users;
         this.snackBar.open('Updated user successfully', '', this.snackBackConfig);
       } else if (saveResult) {
         this.snackBar.open('Failed to update user', '', this.snackBackConfig);
@@ -79,8 +76,9 @@ export class ManageUserComponent implements OnInit {
   }
 
   private replaceUser(user: User) {
-    const index = this.users.findIndex(p => p.username === user.username);
-    this.users[index] = user;
+    const index = this.dataSource.data.findIndex(p => p.username === user.username);
+    this.dataSource.data[index] = user;
+    this.dataSource._updateChangeSubscription();
   }
 
   public doDelete(user: User) {
@@ -110,10 +108,12 @@ export class ManageUserComponent implements OnInit {
   }
 
   private removeUser(user: User) {
-    const index = this.users.indexOf(user);
+    const index = this.dataSource.data.findIndex(p => p.username === user.username);
     if (index >= 0) {
-      this.users.splice(index, 1);
-      this.dataSource = this.users;
+      this.dataSource.data.splice(index, 1);
+      this.dataSource._updateChangeSubscription();
+    } else {
+      this.snackBar.open('Failed to remove user from table, please refresh page', '', this.snackBackConfig);
     }
   }
 
