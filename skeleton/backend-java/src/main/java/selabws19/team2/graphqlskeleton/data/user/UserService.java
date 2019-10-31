@@ -1,5 +1,7 @@
 package selabws19.team2.graphqlskeleton.data.user;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
@@ -19,6 +21,8 @@ import java.util.stream.Collectors;
 public class UserService implements Serializable {
     @Autowired
     private UserRepository userRepository;
+
+    private Logger logger = LoggerFactory.getLogger(UserService.class);
 
     @PreAuthorize("hasAuthority('ADMIN') or #username eq authentication.name")
     public User load(String username) {
@@ -50,5 +54,6 @@ public class UserService implements Serializable {
     @PreAuthorize("hasAuthority('ADMIN') and #user.username ne authentication.name")
     public void delete(User user) {
         userRepository.delete(user);
+        logger.info("user deleted");
     }
 }

@@ -1,6 +1,8 @@
 package selabws19.team2.graphqlskeleton.data.refreshtoken;
 
 import org.apache.commons.codec.binary.Base64;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -28,6 +30,8 @@ public class RefreshTokenService implements Serializable {
     @Value("${jwt.refreshtoken.length}")
     private int refreshTokenLength;
 
+    private final Logger logger = LoggerFactory.getLogger(RefreshTokenService.class);
+
     /**
      * Generates and saves {@link RefreshToken} for username
      * @param user to generate {@link RefreshToken} for
@@ -39,7 +43,7 @@ public class RefreshTokenService implements Serializable {
         refreshToken.setUser(user);
         refreshToken.setExpireDate(expireDate);
         refreshToken.setToken(generateToken(user, expireDate));
-        
+
         return save(refreshToken);
     }
 
@@ -104,6 +108,7 @@ public class RefreshTokenService implements Serializable {
      */
     public void delete(RefreshToken refreshToken) {
         refreshTokenRepository.delete(refreshToken);
+        logger.info("Refresh token deleted");
     }
 
     /**
