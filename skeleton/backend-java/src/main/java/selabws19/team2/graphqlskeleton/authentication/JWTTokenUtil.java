@@ -6,12 +6,12 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
-import selabws19.team2.graphqlskeleton.data.user.UserRole;
 
-import javax.jnlp.UnavailableServiceException;
-import javax.print.DocFlavor;
 import java.io.Serializable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 /**

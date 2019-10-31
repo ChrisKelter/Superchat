@@ -6,8 +6,6 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
@@ -16,8 +14,6 @@ import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenNonExistenc
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
-
-import java.util.List;
 
 
 /**

@@ -10,7 +10,8 @@ import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 /**
  * UserDataFetcher retrieve data from user
