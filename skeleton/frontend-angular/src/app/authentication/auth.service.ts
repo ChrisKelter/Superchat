@@ -5,7 +5,7 @@ import gql from 'graphql-tag';
 import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
-import { login, refreshAccessToken } from './auth.queries';
+import {login, refreshAccessToken} from './auth.queries';
 
 const ACCESS_TOKEN = 'access_token';
 const REFRESH_TOKEN = 'refresh_token';
@@ -112,11 +112,10 @@ export class AuthService {
    * @return Observable<AuthData>
    */
   public login(username: string, password: string): Observable<AuthData> {
-    return this.apollo.mutate({
+    return this.apollo.mutate<Login>({
       mutation: login,
       variables: {username, password}
     }).pipe(map(res => {
-      // @ts-ignore
       const authData = Object.assign(new AuthData(), res.data.login);
       // save tokens
       if (authData.success) {
@@ -146,11 +145,10 @@ export class AuthService {
    */
   public refreshAccessToken(): Observable<AuthData> {
 
-    return this.apollo.mutate({
+    return this.apollo.mutate<RefreshAccessToken>({
       mutation: refreshAccessToken,
       variables: {refreshToken: this.getRefreshToken()}
     }).pipe(map(res => {
-      // @ts-ignore
       const authData = Object.assign(new AuthData(), res.data.refreshAccessToken);
       if (authData.success) {
         this.setAccessToken(authData.accessToken);  // save new JWT access token
@@ -160,3 +158,10 @@ export class AuthService {
   }
 }
 
+interface Login {
+  login: AuthData;
+}
+
+interface RefreshAccessToken {
+  refreshAccessToken: AuthData;
+}
