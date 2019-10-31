@@ -1,9 +1,8 @@
 package selabws19.team2.graphqlskeleton.data.refreshtoken;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
+import selabws19.team2.graphqlskeleton.data.user.User;
+
+import javax.persistence.*;
 import java.util.Date;
 
 /**
@@ -14,16 +13,17 @@ import java.util.Date;
 public class RefreshToken {
     @Id
     private String token;
-    private String username;
+    @OneToOne
+    private User user;
     @Temporal(TemporalType.TIMESTAMP)
     private Date expireDate;
 
-    public String getUsername() {
-        return username;
+    public User getUser() {
+        return user;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public String getToken() {
