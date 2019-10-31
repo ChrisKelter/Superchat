@@ -6,4 +6,5 @@
     - [x] Rollen-basierte Rechteverwaltung, Erkennung und Behandlung von nicht autorisierten Handlungen
     - [x] Zentrales Logging relevanter Vorgänge
     - [x] Unmittelbare Updates von UI-Views bei Änderungen von Daten oder bei der Ausführung Hintergrund-Prozessen
+2. Softwareprojekt
     
