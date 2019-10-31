@@ -58,11 +58,7 @@ export class ManageUserDialogComponent implements OnInit {
             if (resUser) {
               this.dialogResult.success = true;
               this.dialogResult.user = resUser;
-            } else {
-              this.dialogResult.success = false;
-              this.dialogResult.user = null;
             }
-
             this.dialogRef.close(this.dialogResult);
           });
       } else {
@@ -70,11 +66,7 @@ export class ManageUserDialogComponent implements OnInit {
           if (resUser) {
             this.dialogResult.success = true;
             this.dialogResult.user = resUser;
-          } else {
-            this.dialogResult.success = false;
-            this.dialogResult.user = null;
           }
-
           this.dialogRef.close(this.dialogResult);
         });
       }

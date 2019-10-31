@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
+import java.io.Serializable;
 import java.nio.charset.Charset;
 import java.util.Calendar;
 import java.util.Date;
@@ -17,7 +18,7 @@ import java.util.Random;
  * @author Christopher Kelter
  */
 @Service
-public class RefreshTokenService {
+public class RefreshTokenService implements Serializable {
     @Autowired
     private RefreshTokenRepository refreshTokenRepository;
 
@@ -28,14 +29,13 @@ public class RefreshTokenService {
     private int refreshTokenLength;
 
     /**
-     * Generates and saves a new {@link RefreshToken} for username
+     * Generates and saves {@link RefreshToken} for username
      * @param user to generate {@link RefreshToken} for
      * @return {@link RefreshToken}
      */
     public RefreshToken generateRefreshToken(User user) {
+        RefreshToken refreshToken = refreshTokenExits(user) ? load(user) : new RefreshToken();
         Date expireDate = getExpireDate();
-
-        RefreshToken refreshToken = new RefreshToken();
         refreshToken.setUser(user);
         refreshToken.setExpireDate(expireDate);
         refreshToken.setToken(generateToken(user, expireDate));
@@ -75,7 +75,7 @@ public class RefreshTokenService {
      * @param user username of {@link RefreshToken}
      * @return boolean
      */
-    public boolean refreshTokenExitsByUser(User user) {
+    public boolean refreshTokenExits(User user) {
         return refreshTokenRepository.existsRefreshTokenByUser(user);
     }
 
@@ -95,7 +95,6 @@ public class RefreshTokenService {
      * @return {@link RefreshToken}
      */
     public RefreshToken save(RefreshToken refreshToken) {
-        delete(refreshToken.getUser());
         return refreshTokenRepository.save(refreshToken);
     }
 
@@ -112,7 +111,7 @@ public class RefreshTokenService {
      * @param user of {@link RefreshToken} to delete
      */
     public void delete(User user) {
-        if (refreshTokenExitsByUser(user)) {
+        if (refreshTokenExits(user)) {
             delete(load(user));
         }
     }

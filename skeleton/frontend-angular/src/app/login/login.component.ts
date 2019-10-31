@@ -31,6 +31,7 @@ export class LoginComponent implements OnInit {
   }
 
   doLogin(): void {
+    this.form.disable();
     const username = this.form.get('username').value;
     const password = this.form.get('password').value;
     this.authService.deleteAccessToken();
@@ -41,6 +42,7 @@ export class LoginComponent implements OnInit {
         if (data.success) {
           this.router.navigateByUrl('/welcome');
         } else {
+          this.form.enable();
           this.form.reset();
         }
       });
