@@ -4,6 +4,11 @@ import {Router} from '@angular/router';
 import {User} from '../data/user/user';
 import {UserService} from '../data/user/user.service';
 
+/**
+ * SecuredComponent for displaying secured resources
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component({
   selector: 'app-secured',
   templateUrl: './secured.component.html',

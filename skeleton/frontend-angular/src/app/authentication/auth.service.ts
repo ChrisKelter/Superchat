@@ -63,6 +63,9 @@ export class AuthService {
     return jwtHelper.isTokenExpired(this.getAccessToken());
   }
 
+  /**
+   * Retrieve roles if JWT access token exists
+   */
   public getRoles(): string[] {
     if (this.getAccessToken()) {
       const jwtHelper = new JwtHelperService();
@@ -72,6 +75,11 @@ export class AuthService {
     return [];
   }
 
+  /**
+   * Checks if current user has specific authority / role. Return if user has role
+   * @param roles to check
+   * @return boolean
+   */
   public hasAuthority(roles: string[]): boolean {
     for (const role of roles) {
       if (!this.getRoles().includes(role)) {
