@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
-import { JwtHelperService } from '@auth0/angular-jwt';
+import {Injectable} from '@angular/core';
+import {JwtHelperService} from '@auth0/angular-jwt';
 import {Apollo} from 'apollo-angular';
-import gql from 'graphql-tag';
 import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
+import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
 
 const ACCESS_TOKEN = 'access_token';
 const REFRESH_TOKEN = 'refresh_token';
@@ -19,7 +19,8 @@ const REFRESH_TOKEN = 'refresh_token';
 })
 export class AuthService {
 
-  constructor(private apollo: Apollo) { }
+  constructor(private apollo: Apollo) {
+  }
 
   /**
    * Retrieve JWT access token from sessionStorage
@@ -63,6 +64,32 @@ export class AuthService {
   }
 
   /**
+   * Retrieve roles if JWT access token exists
+   */
+  public getRoles(): string[] {
+    if (this.getAccessToken()) {
+      const jwtHelper = new JwtHelperService();
+      const decodedToken = jwtHelper.decodeToken(this.getAccessToken());
+      return decodedToken.roles;
+    }
+    return [];
+  }
+
+  /**
+   * Checks if current user has specific authority / role. Return if user has role
+   * @param roles to check
+   * @return boolean
+   */
+  public hasAuthority(roles: string[]): boolean {
+    for (const role of roles) {
+      if (!this.getRoles().includes(role)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
    * Checks if current user is authenticated. Returns true if access token exists
    * @return boolean
    */
@@ -91,21 +118,12 @@ export class AuthService {
    * @param password of user to login
    * @return Observable<AuthData>
    */
-  public login(username: string, password: string): Observable<AuthData>  {
-    this.apollo.getClient().clearStore();
-    return this.apollo.mutate({
-      mutation: gql`
-             mutation {
-                login(username: "${username}", password: "${password}") {
-                  success
-                  accessToken
-                  refreshToken
-                }
-              }
-        `,
+  public login(username: string, password: string): Observable<AuthData> {
+    return this.apollo.mutate<Login>({
+      mutation: login,
+      variables: {username, password}
     }).pipe(map(res => {
-      // @ts-ignore
-      const authData =  Object.assign(new AuthData(), res.data.login);
+      const authData = Object.assign(new AuthData(), res.data.login);
       // save tokens
       if (authData.success) {
         this.setRefreshToken(authData.refreshToken);
@@ -119,13 +137,13 @@ export class AuthService {
   /**
    * Deletes all stored tokens and clears Apollo Client store
    */
-  public logout() {
+  public logout(): Promise<any> {
     // delete jwt token
     this.deleteAccessToken();
     this.deleteRefreshToken();
 
     // delete appolo client cache
-    this.apollo.getClient().clearStore();
+    return this.apollo.getClient().clearStore();
   }
 
   /**
@@ -133,21 +151,13 @@ export class AuthService {
    * saves access token and clears apollo client store
    */
   public refreshAccessToken(): Observable<AuthData> {
-    return this.apollo.mutate({
-      mutation: gql `
-        mutation {
-          refreshAccessToken(refreshToken: "${this.getRefreshToken()}") {
-            success
-            accessToken
-            refreshToken
-          }
-        }
-      `,
+
+    return this.apollo.mutate<RefreshAccessToken>({
+      mutation: refreshAccessToken,
+      variables: {refreshToken: this.getRefreshToken()}
     }).pipe(map(res => {
-      // @ts-ignore
       const authData = Object.assign(new AuthData(), res.data.refreshAccessToken);
       if (authData.success) {
-        this.apollo.getClient().clearStore(); // clear apollo store
         this.setAccessToken(authData.accessToken);  // save new JWT access token
       }
       return authData;

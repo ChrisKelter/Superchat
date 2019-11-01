@@ -1,10 +1,14 @@
 package selabws19.team2.graphqlskeleton.data.refreshtoken;
 
-import com.sun.org.apache.xml.internal.security.utils.Base64;
+import org.apache.commons.codec.binary.Base64;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.config.Config;
+import selabws19.team2.graphqlskeleton.data.user.User;
 
+import java.io.Serializable;
 import java.nio.charset.Charset;
 import java.util.Calendar;
 import java.util.Date;
@@ -16,33 +20,40 @@ import java.util.Random;
  * @author Christopher Kelter
  */
 @Service
-public class RefreshTokenService {
+public class RefreshTokenService implements Serializable {
     @Autowired
     private RefreshTokenRepository refreshTokenRepository;
 
+    @Value("${jwt.refreshtoken.validity}")
+    private int refreshTokenValidity;
+
+    @Value("${jwt.refreshtoken.length}")
+    private int refreshTokenLength;
+
+    private final Logger logger = LoggerFactory.getLogger(RefreshTokenService.class);
+
     /**
-     * Generates and saves a new {@link RefreshToken} for username
-     * @param username to generate {@link RefreshToken} for
+     * Generates and saves {@link RefreshToken} for username
+     * @param user to generate {@link RefreshToken} for
      * @return {@link RefreshToken}
      */
-    public RefreshToken generateRefreshToken(String username) {
+    public RefreshToken generateRefreshToken(User user) {
+        RefreshToken refreshToken = refreshTokenExits(user) ? load(user) : new RefreshToken();
         Date expireDate = getExpireDate();
-
-        RefreshToken refreshToken = new RefreshToken();
-        refreshToken.setUsername(username);
+        refreshToken.setUser(user);
         refreshToken.setExpireDate(expireDate);
-        refreshToken.setToken(generateToken(username, expireDate));
-        
+        refreshToken.setToken(generateToken(user, expireDate));
+
         return save(refreshToken);
     }
 
     /**
      * Loads {@link RefreshToken} with specific username
-     * @param username of {@link RefreshToken}
+     * @param user of {@link RefreshToken}
      * @return {@link RefreshToken}
      */
-    public RefreshToken loadByUsername(String username) {
-        return refreshTokenRepository.findFirstByUsername(username);
+    public RefreshToken load(User user) {
+        return refreshTokenRepository.findFirstByUser(user);
     }
 
     /**
@@ -68,8 +79,8 @@ public class RefreshTokenService {
      * @param user username of {@link RefreshToken}
      * @return boolean
      */
-    public boolean refreshTokenExitsByUsername(String user) {
-        return refreshTokenRepository.existsRefreshTokenByUsername(user);
+    public boolean refreshTokenExits(User user) {
+        return refreshTokenRepository.existsRefreshTokenByUser(user);
     }
 
     /**
@@ -82,13 +93,12 @@ public class RefreshTokenService {
     }
 
     /**
-     * Saves new {@link RefreshToken} and deletes old {@link RefreshToken} if for {@link RefreshToken#username}
+     * Saves new {@link RefreshToken} and deletes old {@link RefreshToken} if for {@link RefreshToken#user}
      * a {@link RefreshToken} exists
      * @param refreshToken to save
      * @return {@link RefreshToken}
      */
     public RefreshToken save(RefreshToken refreshToken) {
-        delete(refreshToken.getUsername());
         return refreshTokenRepository.save(refreshToken);
     }
 
@@ -98,15 +108,16 @@ public class RefreshTokenService {
      */
     public void delete(RefreshToken refreshToken) {
         refreshTokenRepository.delete(refreshToken);
+        logger.info("Refresh token deleted");
     }
 
     /**
-     * Deletes {@link RefreshToken} by username if {@link RefreshToken} for username exists
-     * @param username of {@link RefreshToken} to delete
+     * Deletes {@link RefreshToken} by user if {@link RefreshToken} for user exists
+     * @param user of {@link RefreshToken} to delete
      */
-    public void delete(String username) {
-        if (refreshTokenExitsByUsername(username)) {
-            refreshTokenRepository.delete(loadByUsername(username));
+    public void delete(User user) {
+        if (refreshTokenExits(user)) {
+            delete(load(user));
         }
     }
 
@@ -114,31 +125,32 @@ public class RefreshTokenService {
      * Generates random String
      * @return String
      */
-    private static String getRandomString() {
-        byte[] array = new byte[Config.REFRESH_TOKEN_LENGTH];
+    private String getRandomString() {
+        byte[] array = new byte[refreshTokenLength];
         new Random().nextBytes(array);
         return new String(array, Charset.forName("UTF-8"));
     }
 
     /**
      * Generates a base64 encoded refresh token with username, expire date and random string
-     * @param username to add to token
+     * @param user to add to token
      * @param expireDate to add to token
      * @return String
      */
-    private static String generateToken(String username, Date expireDate) {
-        String decodedData = username + getRandomString() + expireDate.getTime();
-        return Base64.encode(decodedData.getBytes());
+    private String generateToken(User user, Date expireDate) {
+        String decodedData = user.getUsername() + getRandomString() + expireDate.getTime();
+        Base64 base64 = new Base64();
+        return new String(base64.encode(decodedData.getBytes()));
     }
 
     /**
      * Creates {@link Date} for new {@link RefreshToken} which
-     * is {@link Config#REFRESH_TOKEN_VALIDITY} days in the future
+     * is ${jwt.refreshtoken.validity} days in the future
      * @return Date
      */
-    private static Date getExpireDate() {
+    private Date getExpireDate() {
         Calendar calendar = new GregorianCalendar();
-        calendar.add(Calendar.DATE, Config.REFRESH_TOKEN_VALIDITY);
+        calendar.add(Calendar.DATE, refreshTokenValidity);
         return calendar.getTime();
     }
 }

@@ -1,24 +1,49 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
-
-import { AppComponent } from './app.component';
-import { GraphQLModule } from './graphql.module';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
+import {AppComponent} from './app.component';
+import {GraphQLModule} from './graphql.module';
 import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { AppRoutingModule } from './app-routing.module';
-import { WelcomeComponent } from './welcome/welcome.component';
-import { LoginComponent } from './login/login.component';
-import {MatButtonModule, MatCardModule, MatFormFieldModule, MatInputModule, MatToolbarModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {AppRoutingModule} from './app-routing.module';
+import {WelcomeComponent} from './welcome/welcome.component';
+import {LoginComponent} from './login/login.component';
 import {TokenInterceptor} from './authentication/token-interseptor';
-import { SecuredComponent } from './secured/secured.component';
+import {SecuredComponent} from './secured/secured.component';
+import {ManageUserComponent} from './manage-user/manage-user.component';
+import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
+import {NotFoundComponent} from './error/not-found/not-found.component';
+import {ConfirmDialogComponent} from './confirm-dialog/confirm-dialog.component';
+import {AuthGuardService} from './authentication/auth-guard.service';
+import {AuthService} from './authentication/auth.service';
+import {MatDialogModule} from '@angular/material/dialog';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
+import {ManageUserDialogComponent} from './manage-user/manage-user-dialog/manage-user-dialog.component';
+import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import {MatInputModule} from '@angular/material/input';
+import {MatFormFieldModule} from '@angular/material/form-field';
+import {MatButtonModule} from '@angular/material/button';
+import {MatCardModule} from '@angular/material/card';
+import {MatIconModule} from '@angular/material/icon';
+import {MatMenuModule} from '@angular/material/menu';
+import {MatRadioModule} from '@angular/material/radio';
+import {MatTableModule} from '@angular/material/table';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatSelectModule} from '@angular/material/select';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatSortModule} from '@angular/material/sort';
 
 @NgModule({
   declarations: [
     AppComponent,
     WelcomeComponent,
     LoginComponent,
-    SecuredComponent
+    SecuredComponent,
+    ManageUserComponent,
+    AccessDeniedComponent,
+    NotFoundComponent,
+    ConfirmDialogComponent,
+    ManageUserDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -27,19 +52,35 @@ import { SecuredComponent } from './secured/secured.component';
     BrowserAnimationsModule,
     AppRoutingModule,
     MatCardModule,
-    ReactiveFormsModule,
     MatFormFieldModule,
     MatToolbarModule,
     MatInputModule,
-    MatButtonModule
+    MatButtonModule,
+    MatTableModule,
+    MatIconModule,
+    MatMenuModule,
+    MatRadioModule,
+    MatDialogModule,
+    MatSnackBarModule,
+    MatSlideToggleModule,
+    ReactiveFormsModule,
+    MatSelectModule,
+    MatPaginatorModule,
+    MatSortModule
   ],
   providers: [
+    AuthGuardService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
       multi: true
-    }
+    },
+    AuthService
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  entryComponents: [
+    ConfirmDialogComponent,
+    ManageUserDialogComponent
+  ]
 })
 export class AppModule { }

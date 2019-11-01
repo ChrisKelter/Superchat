@@ -1,20 +1,24 @@
 type Query {
-  authUser: User
-  userByUsername(username: ID): User
+    authUser: User
+    userByUsername(username: ID): User
+    allUsers: [User]
 }
 
 type Mutation {
     login(username: String!, password: String!): AuthData
     refreshAccessToken(refreshToken: String!): AuthData
+    createUser(input: UserInput): User
+    updateUser(input: UserInput): User
+    deleteUser(username: String): Boolean
 }
 
 type User {
-    username: ID
+    username: ID!
     password: String
     firstName: String
     lastName: String
-    enabled: Boolean
-    roles: [String]
+    enabled: Boolean!
+    roles: [UserRole]
 }
 
 type AuthData {
@@ -23,5 +27,18 @@ type AuthData {
     refreshToken: String
 }
 
+input UserInput {
+    username: ID
+    password: String
+    firstName: String
+    lastName: String
+    enabled: Boolean
+    roles: [UserRole]
+}
 
+enum UserRole{
+    ADMIN,
+    TEACHER,
+    STUDENT
+}
 

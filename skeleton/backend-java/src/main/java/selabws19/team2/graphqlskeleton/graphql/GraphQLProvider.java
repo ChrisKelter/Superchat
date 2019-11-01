@@ -71,10 +71,14 @@ public class GraphQLProvider {
                 .type(newTypeWiring("Query")
                         .dataFetcher("authUser", userDataFetcher.getAuthUser)
                         .dataFetcher("userByUsername", userDataFetcher.getUserByUsername)
+                        .dataFetcher("allUsers", userDataFetcher.getAllUsers)
                 )
                 .type(newTypeWiring("Mutation")
                         .dataFetcher("login", authenticationFetcher.doLoginDataFetcher)
                         .dataFetcher("refreshAccessToken", authenticationFetcher.doRefreshAccessToken)
+                        .dataFetcher("createUser", userDataFetcher.createUser)
+                        .dataFetcher("updateUser", userDataFetcher.updateUser)
+                        .dataFetcher("deleteUser", userDataFetcher.deleteUser)
                 )
                 .build();
     }

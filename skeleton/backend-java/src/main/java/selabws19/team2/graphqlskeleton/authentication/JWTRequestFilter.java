@@ -8,12 +8,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import javax.servlet.FilterChain;
@@ -21,7 +19,6 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.List;
 
 
 /**
@@ -48,6 +45,7 @@ public class JWTRequestFilter extends OncePerRequestFilter {
 
         String username = null;
         String jwtToken = null;
+        String[] userRoles = null;
 
 
         if (requestTokenHeader != null && requestTokenHeader.startsWith("Bearer ")) {
@@ -55,6 +53,7 @@ public class JWTRequestFilter extends OncePerRequestFilter {
 
             try {
                 username = tokenUtil.getUsernameFromToken(jwtToken);
+                userRoles = tokenUtil.getRolesFromToken(jwtToken).toArray(new String[0]);
             }
 
             catch (IllegalArgumentException e) {
@@ -76,29 +75,14 @@ public class JWTRequestFilter extends OncePerRequestFilter {
         }
 
         // validate token
-        if(username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            // use auth fake with ADMIN privileges to get user Data
-            authViaFakeUser();
-            User user = userService.getUserByUsername(username);
-            SecurityContextHolder.getContext().setAuthentication(null); //remove fake auth user
-
+        if(username != null && userRoles != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             //if token is valid configure Spring Security to manually set authentication
             if (tokenUtil.validateToken(jwtToken, username)) {
-                Authentication authentication = new UsernamePasswordAuthenticationToken(user.getUsername(), null,
-                        AuthorityUtils.createAuthorityList(user.getRolesStringArray()));
+                Authentication authentication = new UsernamePasswordAuthenticationToken(username, null,
+                        AuthorityUtils.createAuthorityList(userRoles));
                 SecurityContextHolder.getContext().setAuthentication(authentication);
             }
         }
         filterChain.doFilter(request, response);
-    }
-
-    /**
-     * Configures a fake user with ADMIN privileges
-     */
-    private void authViaFakeUser() {
-        List<GrantedAuthority> grantedAuths = AuthorityUtils.commaSeparatedStringToAuthorityList("ADMIN,TEACHER,PLAYER");
-        Authentication auth = new UsernamePasswordAuthenticationToken("login", null, grantedAuths);
-        SecurityContextHolder.getContext().setAuthentication(auth);
-
     }
 }

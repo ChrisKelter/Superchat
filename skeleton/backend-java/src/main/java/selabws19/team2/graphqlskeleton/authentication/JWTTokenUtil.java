@@ -3,10 +3,12 @@ package selabws19.team2.graphqlskeleton.authentication;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.config.Config;
+import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +24,11 @@ import java.util.function.Function;
 public class JWTTokenUtil implements Serializable {
     private static final long serialVersionUID = -2550185165626007488L;
 
-    private String secret = Config.JWT_TOKEN_SECRET;
+    @Value("${jwt.accesstoken.secret}")
+    private String secret;
+
+    @Value("${jwt.accesstoken.validity}")
+    private int jwtValidity;
 
     /**
      * Retrieve username from JWT
@@ -31,6 +37,16 @@ public class JWTTokenUtil implements Serializable {
      */
     public String getUsernameFromToken(String token) {
         return getClaimFromToken(token, Claims::getSubject);
+    }
+
+    /**
+     * Retrieve roles from JWT
+     * @param token which contains roles
+     * @return
+     */
+    public ArrayList<String> getRolesFromToken(String token) {
+        Claims claims = getAllClaimsFromToken(token);
+        return new ArrayList<String>(claims.get("roles", ArrayList.class));
     }
 
     /**
@@ -75,12 +91,13 @@ public class JWTTokenUtil implements Serializable {
 
     /**
      * Generates and returns token for user
-     * @param username of user
+     * @param user data to add to token
      * @return String
      */
-    public String generateToken(String username) {
+    public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
-        return doGenerateToken(claims, username);
+        claims.put("roles", user.getRoles());
+        return doGenerateToken(claims, user.getUsername());
     }
 
     /**
@@ -97,7 +114,7 @@ public class JWTTokenUtil implements Serializable {
                 .setClaims(claims)
                 .setSubject(subject)
                 .setIssuedAt(new Date(System.currentTimeMillis()))
-                .setExpiration(new Date(System.currentTimeMillis() + Config.JWT_TOKEN_VALIDITY * 1000))
+                .setExpiration(new Date(System.currentTimeMillis() + jwtValidity * 60 * 1000))
                 .signWith(SignatureAlgorithm.HS512, secret)
                 .compact();
     }

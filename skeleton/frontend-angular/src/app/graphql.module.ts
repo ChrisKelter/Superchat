@@ -1,11 +1,19 @@
 import {NgModule} from '@angular/core';
-import {ApolloModule, APOLLO_OPTIONS} from 'apollo-angular';
-import {HttpLinkModule, HttpLink} from 'apollo-angular-link-http';
+import {APOLLO_OPTIONS, ApolloModule} from 'apollo-angular';
+import {HttpLink, HttpLinkModule} from 'apollo-angular-link-http';
 import {InMemoryCache} from 'apollo-cache-inmemory';
-import { HttpClientModule } from '@angular/common/http';
+import {HttpClientModule} from '@angular/common/http';
 
-
+/**
+ * Entry point of GraphQL server
+ */
 const uri = 'http://localhost:8080/graphql';
+
+
+/**
+ * Creates apollo client
+ * @param httpLink for apollo client
+ */
 export function createApollo(httpLink: HttpLink) {
   return {
     link: httpLink.create({uri}),
@@ -13,6 +21,9 @@ export function createApollo(httpLink: HttpLink) {
   };
 }
 
+/**
+ * Creates the apollo client
+ */
 @NgModule({
   exports: [ApolloModule, HttpLinkModule, HttpClientModule],
   providers: [

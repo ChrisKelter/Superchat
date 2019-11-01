@@ -2,6 +2,7 @@ package selabws19.team2.graphqlskeleton.data.user;
 
 import org.hibernate.annotations.Fetch;
 import org.hibernate.annotations.FetchMode;
+import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 
 import javax.persistence.*;
 import java.util.Set;
@@ -20,12 +21,18 @@ public class User {
     private String lastName;
     private boolean enabled;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
+    private RefreshToken refreshToken;
+
     @Fetch(FetchMode.SELECT)
     @ElementCollection(targetClass = UserRole.class, fetch = FetchType.EAGER)
     @CollectionTable(name = "User_UserRole")
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
 
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
     public String getUsername() {
         return username;

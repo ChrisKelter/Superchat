@@ -1,0 +1,36 @@
+<h1 mat-dialog-title>
+  <ng-container *ngIf="newUser">Add User</ng-container>
+  <ng-container *ngIf="!newUser">Edit User</ng-container>
+</h1>
+
+<form [formGroup]="userFormGroup">
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Username" type="text" name="username" id="username" formControlName="username">
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Password" type="text" name="password" id="password" formControlName="password">
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Firstname" type="text" name="firstname" id="firstname" formControlName="firstName">
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Lastname" type="text" name="lastname" id="lastname" formControlName="lastName">
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <mat-label>Roles</mat-label>
+    <mat-select multiple formControlName="roles">
+      <mat-option  *ngFor="let role of roles" [value]="role">{{role}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-slide-toggle name="enabled" id="enabled" formControlName="enabled" color="primary">Enabled</mat-slide-toggle>
+
+  <mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="doSave()">Speichern</button>
+    <button mat-raised-button (click)="doAbort()">Abbrechen</button>
+  </mat-dialog-actions>
+</form>

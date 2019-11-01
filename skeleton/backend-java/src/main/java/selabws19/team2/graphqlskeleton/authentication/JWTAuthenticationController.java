@@ -12,6 +12,8 @@ import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenExpiredException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
+import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 
 /**
@@ -31,6 +33,9 @@ public class JWTAuthenticationController {
     @Autowired
     private JWTTokenUtil tokenUtil;
 
+    @Autowired
+    private UserService userService;
+
     /**
      * Using the Spring Authentication Manager to authenticate the username and password.
      * Returns a new JWT if authentication was successful.
@@ -46,7 +51,10 @@ public class JWTAuthenticationController {
 
         // if authentication was successful update security context
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        return tokenUtil.generateToken(username);
+
+        //load user data
+        User user = userService.load(username);
+        return tokenUtil.generateToken(user);
     }
 
     /**
@@ -58,7 +66,7 @@ public class JWTAuthenticationController {
         if(refreshTokenService.refreshTokenExits(token)) {
             RefreshToken refreshToken = refreshTokenService.load(token);
             if(!refreshTokenService.isTokenExpired(refreshToken)) {
-                return tokenUtil.generateToken(refreshToken.getUsername());
+                return tokenUtil.generateToken(refreshToken.getUser());
             }
 
             throw new RefreshTokenExpiredException("Refresh token is expired");
