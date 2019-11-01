@@ -10,10 +10,13 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.data.user.UserRole;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * UserDataFetcher retrieve data from user

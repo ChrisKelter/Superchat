@@ -1,7 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {User} from '../../data/user/user';
+import {User, UserRole} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
 
 @Component({
@@ -11,7 +11,7 @@ import {UserService} from '../../data/user/user.service';
 })
 export class ManageUserDialogComponent implements OnInit {
   userFormGroup: FormGroup;
-  roles = ['ADMIN', 'TEACHER', 'STUDENT'];
+  roles = Object.values(UserRole).filter(r => isNaN(Number(r)));
   user: User;
   newUser: boolean;
 
@@ -51,7 +51,7 @@ export class ManageUserDialogComponent implements OnInit {
     this.user.password = this.userFormGroup.get('password').value;
     this.user.firstName = this.userFormGroup.get('firstName').value;
     this.user.lastName = this.userFormGroup.get('lastName').value;
-    this.user.roles = String(this.userFormGroup.get('roles').value).split(',');
+    this.user.roles = this.userFormGroup.get('roles').value;
     this.user.enabled = this.userFormGroup.get('enabled').value;
 
     if (this.newUser) {
