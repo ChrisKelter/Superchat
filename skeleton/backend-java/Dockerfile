@@ -1,7 +1,7 @@
-FROM openjdk:8-alpine as builder
+FROM gradle:jdk8 as builder
 WORKDIR /app
 COPY . /app
-RUN ./gradlew build -x test
+RUN gradle build -x test
 
 FROM openjdk:8-jre-alpine
 WORKDIR /app
