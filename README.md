@@ -1,4 +1,5 @@
 # SE Lab - Team 2
+by Oskar Neuhuber, Christopher Kelter, Lukas Dötlinger, Davide De Sclavis und Manuel Buchauer
 
 # Technologien und Frameworks
 - **Buildprozess**: Gradle
