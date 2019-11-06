@@ -48,7 +48,7 @@ export interface CreateUser {
   createUser: User;
 }
 
-export const createUSer = gql`
+export const createUser = gql`
       mutation createUser($user:UserInput){
         createUser(input: $user) {
          username
