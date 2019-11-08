@@ -8,7 +8,7 @@ import {
   AllUsers,
   AuthUser,
   authUser,
-  createUSer,
+  createUser,
   CreateUser,
   deleteUser,
   DeleteUser,
@@ -89,7 +89,7 @@ export class UserService {
   public addUser(user: User) {
     return this.apollo
       .mutate<CreateUser>({
-        mutation: createUSer,
+        mutation: createUser,
         variables: {user}
       }).pipe(map(res => {
         return res.data.createUser;

@@ -1,0 +1,12 @@
+version: '3.7'
+services:
+  backend:
+    build: backend-java
+    image: skeleton-backend
+    ports:
+      - '8080:8080'
+  frontend:
+    build: frontend-angular
+    image: skeleton-frontend
+    ports:
+      - '80:80'

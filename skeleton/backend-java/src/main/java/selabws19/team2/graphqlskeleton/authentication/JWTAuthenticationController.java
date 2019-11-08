@@ -63,7 +63,7 @@ public class JWTAuthenticationController {
      * @return String
      */
     public String generateNewAccessToken(String token) throws RefreshTokenExpiredException, RefreshTokenNonExistenceException {
-        if(refreshTokenService.refreshTokenExits(token)) {
+        if (refreshTokenService.refreshTokenExists(token)) {
             RefreshToken refreshToken = refreshTokenService.load(token);
             if(!refreshTokenService.isTokenExpired(refreshToken)) {
                 return tokenUtil.generateToken(refreshToken.getUser());

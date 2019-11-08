@@ -32,6 +32,8 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {MatSelectModule} from '@angular/material/select';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
+import {ChannelListComponent} from './channel/channel-list/channel-list.component';
+import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
 
 @NgModule({
   declarations: [
@@ -43,7 +45,9 @@ import {MatSortModule} from '@angular/material/sort';
     AccessDeniedComponent,
     NotFoundComponent,
     ConfirmDialogComponent,
-    ManageUserDialogComponent
+    ManageUserDialogComponent,
+    ChannelListComponent,
+    ManageChannelDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -80,7 +84,8 @@ import {MatSortModule} from '@angular/material/sort';
   bootstrap: [AppComponent],
   entryComponents: [
     ConfirmDialogComponent,
-    ManageUserDialogComponent
+    ManageUserDialogComponent,
+    ManageChannelDialogComponent
   ]
 })
 export class AppModule { }

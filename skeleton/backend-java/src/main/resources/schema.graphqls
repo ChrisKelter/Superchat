@@ -2,7 +2,19 @@ type Query {
     authUser: User
     userByUsername(username: ID): User
     allUsers: [User]
+    channelByName(name:ID):Channel
+    allChannels: [Channel]
 }
+
+type Channel {
+    name:ID
+    creator:User
+    users:[User]
+}
+input ChannelInput {
+    name:ID
+}
+
 
 type Mutation {
     login(username: String!, password: String!): AuthData
@@ -10,10 +22,13 @@ type Mutation {
     createUser(input: UserInput): User
     updateUser(input: UserInput): User
     deleteUser(username: String): Boolean
+    createChannel(input:ChannelInput):Channel
+    deleteChannel(name:ID):Channel
 }
 
+
 type User {
-    username: ID!
+username: ID!
     password: String
     firstName: String
     lastName: String

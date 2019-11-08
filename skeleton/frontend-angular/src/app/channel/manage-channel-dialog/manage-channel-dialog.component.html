@@ -1,0 +1,15 @@
+<h1 mat-dialog-title>
+  <ng-container *ngIf="isNew">Add Channel</ng-container>
+  <ng-container *ngIf="!isNew">Edit Channel</ng-container>
+</h1>
+
+<form [formGroup]="formGroup">
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Channel Name" type="text" name="name" id="name" formControlName="name">
+  </mat-form-field>
+
+  <mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="doSave()">Save</button>
+    <button mat-raised-button (click)="doAbort()">Cancel</button>
+  </mat-dialog-actions>
+</form>

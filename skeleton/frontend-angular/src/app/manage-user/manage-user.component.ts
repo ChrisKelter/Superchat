@@ -1,13 +1,12 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatSnackBar} from '@angular/material/snack-bar';
-import {MatDialogConfig} from '@angular/material/dialog';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
 import {UserService} from '../data/user/user.service';
 import {User} from '../data/user/user';
 import {ConfirmDialogComponent} from '../confirm-dialog/confirm-dialog.component';
-import {MatDialog} from '@angular/material/dialog';
 import {ManageUserDialogComponent} from './manage-user-dialog/manage-user-dialog.component';
 
 /**
@@ -25,7 +24,7 @@ export class ManageUserComponent implements OnInit {
     duration: 5000
   };
   dialogConfig = new MatDialogConfig();
-  dataSource;
+  dataSource: MatTableDataSource<User>;
   displayedColumns: string[] = ['username', 'firstName', 'lastName', 'action'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;

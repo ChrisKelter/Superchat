@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
-import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -38,7 +38,7 @@ public class RefreshTokenService implements Serializable {
      * @return {@link RefreshToken}
      */
     public RefreshToken generateRefreshToken(User user) {
-        RefreshToken refreshToken = refreshTokenExits(user) ? load(user) : new RefreshToken();
+        RefreshToken refreshToken = refreshTokenExists(user) ? load(user) : new RefreshToken();
         Date expireDate = getExpireDate();
         refreshToken.setUser(user);
         refreshToken.setExpireDate(expireDate);
@@ -79,7 +79,7 @@ public class RefreshTokenService implements Serializable {
      * @param user username of {@link RefreshToken}
      * @return boolean
      */
-    public boolean refreshTokenExits(User user) {
+    public boolean refreshTokenExists(User user) {
         return refreshTokenRepository.existsRefreshTokenByUser(user);
     }
 
@@ -88,7 +88,7 @@ public class RefreshTokenService implements Serializable {
      * @param token to check if exists
      * @return boolean
      */
-    public boolean refreshTokenExits(String token) {
+    public boolean refreshTokenExists(String token) {
         return refreshTokenRepository.existsRefreshTokenByToken(token);
     }
 
@@ -116,7 +116,7 @@ public class RefreshTokenService implements Serializable {
      * @param user of {@link RefreshToken} to delete
      */
     public void delete(User user) {
-        if (refreshTokenExits(user)) {
+        if (refreshTokenExists(user)) {
             delete(load(user));
         }
     }
@@ -128,7 +128,7 @@ public class RefreshTokenService implements Serializable {
     private String getRandomString() {
         byte[] array = new byte[refreshTokenLength];
         new Random().nextBytes(array);
-        return new String(array, Charset.forName("UTF-8"));
+        return new String(array, StandardCharsets.UTF_8);
     }
 
     /**

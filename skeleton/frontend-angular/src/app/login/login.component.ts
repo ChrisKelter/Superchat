@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {AuthService} from '../authentication/auth.service';
 import {AuthData} from '../authentication/AuthData';
-import {Router} from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Apollo} from 'apollo-angular';
 
@@ -22,7 +22,8 @@ export class LoginComponent implements OnInit {
   constructor(private authService: AuthService,
               private router: Router,
               private formBuilder: FormBuilder,
-              private apollo: Apollo
+              private apollo: Apollo,
+              private route: ActivatedRoute
   ) {
     this.form = this.formBuilder.group({
       username: ['', Validators.required],
@@ -31,6 +32,9 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
+    if (this.authService.isAuthenticated()) {
+      this.navigate();
+    }
   }
 
   doLogin(): void {
@@ -43,7 +47,7 @@ export class LoginComponent implements OnInit {
       this.authService.login(username, password).subscribe((data: AuthData) => {
         this.loginData = data;
         if (data.success) {
-          this.router.navigateByUrl('/welcome');
+          this.navigate();
         } else {
           this.form.enable();
           this.form.reset();
@@ -52,4 +56,11 @@ export class LoginComponent implements OnInit {
     });
   }
 
+  private navigate() {
+    this.route.queryParams.subscribe(params => {
+      const returnUrl = params.returnUrl;
+      const url = returnUrl != null && returnUrl !== '/' ? returnUrl : '/welcome';
+      this.router.navigateByUrl(url);
+    });
+  }
 }

@@ -11,6 +11,7 @@ import graphql.schema.idl.TypeDefinitionRegistry;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.data.channel.ChannelDataFetcher;
 import selabws19.team2.graphqlskeleton.graphql.datafetchers.AuthenticationFetcher;
 import selabws19.team2.graphqlskeleton.graphql.datafetchers.UserDataFetcher;
 
@@ -36,6 +37,9 @@ public class GraphQLProvider {
 
     @Autowired
     private UserDataFetcher userDataFetcher;
+
+    @Autowired
+    private ChannelDataFetcher channelDataFetcher;
 
     @Bean
     public GraphQL graphQL() {
@@ -72,6 +76,8 @@ public class GraphQLProvider {
                         .dataFetcher("authUser", userDataFetcher.getAuthUser)
                         .dataFetcher("userByUsername", userDataFetcher.getUserByUsername)
                         .dataFetcher("allUsers", userDataFetcher.getAllUsers)
+                        .dataFetcher("allChannels", channelDataFetcher.getAllChannels)
+                        .dataFetcher("channelByName", channelDataFetcher.getChannelByName)
                 )
                 .type(newTypeWiring("Mutation")
                         .dataFetcher("login", authenticationFetcher.doLoginDataFetcher)
@@ -79,6 +85,8 @@ public class GraphQLProvider {
                         .dataFetcher("createUser", userDataFetcher.createUser)
                         .dataFetcher("updateUser", userDataFetcher.updateUser)
                         .dataFetcher("deleteUser", userDataFetcher.deleteUser)
+                        .dataFetcher("createChannel", channelDataFetcher.createChannel)
+                        .dataFetcher("deleteChannel", channelDataFetcher.deleteChannel)
                 )
                 .build();
     }
