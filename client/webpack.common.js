@@ -6,13 +6,12 @@ const { CleanWebpackPlugin } = require('clean-webpack-plugin')
 module.exports = {
   entry: path.resolve(__dirname, 'src', 'main.ts'),
   resolve: {
-    extensions: [ '.ts', '.tsx', '.js', '.jsx' ]
+    extensions: [ '.ts', '.tsx', '.js', '.mjs', '.jsx' ]
   },
   module: {
     rules: [
       {
         test: /\.(ts|tsx)$/,
-        exclude: /node_modules/,
         use: [
           'ts-loader', 
           'angular2-template-loader'
@@ -26,18 +25,26 @@ module.exports = {
         }
       },
       {
+        test: /\.mjs$/,
+        include: /node_modules/,
+        type: 'javascript/auto',
+      },
+      {
         test: /\.html$/,
         use: 'html-loader'
       },
       {
-        test: /\.(css|scss)$/,
+        test: /\.css$/,
         use: [
           'to-string-loader', 
           'css-loader',
-          'sass-loader',
-          'style-loader'
         ],
       },
+      {
+        test: /\.(graphql|gql)$/,
+        exclude: /node_modules/,
+        loader: 'graphql-tag/loader'
+      }
     ]
   },
   output: {

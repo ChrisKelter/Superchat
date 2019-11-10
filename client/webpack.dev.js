@@ -8,6 +8,5 @@ module.exports = merge(common, {
     contentBase: './dist',
     hot: true,
     historyApiFallback: true,
-    https: true
   }
 })
