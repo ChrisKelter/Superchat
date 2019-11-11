@@ -23,7 +23,8 @@ type Mutation {
     updateUser(input: UserInput): User
     deleteUser(username: String): Boolean
     createChannel(input:ChannelInput):Channel
-    deleteChannel(name:ID):Channel
+    updateChannel(input:ChannelInput):Channel
+    deleteChannel(name:ID):Boolean
 }
 
 
@@ -53,7 +54,7 @@ input UserInput {
 
 enum UserRole{
     ADMIN,
-    TEACHER,
-    STUDENT
+    CHANNEL_EDITOR,
+    USER
 }
 

@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.io.Serializable;
@@ -54,5 +56,10 @@ public class UserService implements Serializable {
     public void delete(User user) {
         userRepository.delete(user);
         logger.info("user deleted");
+    }
+
+    public User loadAuthenticated(){
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            return load(auth.getName());
     }
 }

@@ -33,3 +33,26 @@ export const createChannel = gql`
     }
   }
 `;
+
+export interface DeleteChannel {
+  deleteChannel: boolean;
+}
+export const deleteChannel = gql`
+  mutation deleteChannel($channelName:ID){
+    deleteChannel(name:$channelName)
+  }
+`;
+
+export interface UpdateChannel {
+  updateChannel: Channel;
+}
+
+export const updateChannel = gql`
+  mutation updateChannel($channel:ChannelInput){
+    updateChannel(input:$channel){
+      name
+    }
+  }
+`;
+
+

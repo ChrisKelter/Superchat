@@ -14,6 +14,6 @@ export class User {
 
 export enum UserRole {
   ADMIN,
-  TEACHER,
-  STUDENT
+  CHANNEL_EDITOR,
+  USER
 }

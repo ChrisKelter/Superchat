@@ -17,7 +17,13 @@ const uri = 'http://localhost:8080/graphql';
 export function createApollo(httpLink: HttpLink) {
   return {
     link: httpLink.create({uri}),
-    cache: new InMemoryCache()
+    cache: new InMemoryCache(),
+    // globally disable cache (https://stackoverflow.com/questions/47879016/how-to-disable-cache-in-apollo-link-or-apollo-client)
+    defaultOptions: {
+      query: {
+        fetchPolicy: 'network-only'
+      }
+    }
   };
 }
 
@@ -34,4 +40,5 @@ export function createApollo(httpLink: HttpLink) {
     },
   ],
 })
-export class GraphQLModule {}
+export class GraphQLModule {
+}

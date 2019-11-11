@@ -9,20 +9,20 @@
     </mat-card-content>
   </mat-card>
 
-  <!-- TEACHER -->
-  <mat-card *ngIf="authService.hasAuthority(['TEACHER'])">
+  <!-- CHANNEL_EDITOR -->
+  <mat-card *ngIf="authService.hasAuthority(['CHANNEL_EDITOR'])">
     <mat-card-header>
-      <mat-card-title>You have TEACHER authority</mat-card-title>
+      <mat-card-title>You have CHANNEL_EDITOR authority</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       You can see this content because you have the specific authority
     </mat-card-content>
   </mat-card>
 
-  <!-- STUDENT -->
-  <mat-card *ngIf="authService.hasAuthority(['STUDENT'])">
+  <!-- USER -->
+  <mat-card *ngIf="authService.hasAuthority(['USER'])">
     <mat-card-header>
-      <mat-card-title>You have STUDENT authority</mat-card-title>
+      <mat-card-title>You have USER authority</mat-card-title>
     </mat-card-header>
     <mat-card-content>
       You can see this content because you have the specific authority

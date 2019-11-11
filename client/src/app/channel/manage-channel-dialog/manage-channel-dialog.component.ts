@@ -48,6 +48,14 @@ export class ManageChannelDialogComponent implements OnInit {
         }
         this.dialogRef.close(this.dialogResult);
       });
+    } else {
+      this.channelService.editChannel(this.channel).subscribe(resChannel => {
+        if (resChannel) {
+          this.dialogResult.success = true;
+          this.dialogResult.channel = resChannel;
+        }
+        this.dialogRef.close(this.dialogResult);
+      });
     }
   }
 

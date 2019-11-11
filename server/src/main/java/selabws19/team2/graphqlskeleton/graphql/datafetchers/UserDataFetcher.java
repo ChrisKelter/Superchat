@@ -5,8 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
@@ -32,8 +30,7 @@ public class UserDataFetcher {
 
 
     public DataFetcher getAuthUser = environment -> {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return userService.load(auth.getName());
+        return userService.loadAuthenticated();
     };
 
     public DataFetcher getUserByUsername = environment -> {
