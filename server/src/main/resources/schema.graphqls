@@ -10,9 +10,11 @@ type Channel {
     name:ID
     creator:User
     users:[User]
+    isPublic:Boolean
 }
 input ChannelInput {
     name:ID
+    isPublic:Boolean
 }
 
 
@@ -29,7 +31,7 @@ type Mutation {
 
 
 type User {
-username: ID!
+    username: ID!
     password: String
     firstName: String
     lastName: String

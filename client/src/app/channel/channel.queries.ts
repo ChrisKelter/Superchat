@@ -9,6 +9,7 @@ export const getAllChannels = gql`
   query allChannels{
     allChannels{
       name
+      isPublic
       users {
         username
       }
@@ -27,6 +28,7 @@ export const createChannel = gql`
   mutation createChannel($channel:ChannelInput){
     createChannel(input:$channel){
       name
+      isPublic
       creator{
         username
       }
@@ -51,6 +53,7 @@ export const updateChannel = gql`
   mutation updateChannel($channel:ChannelInput){
     updateChannel(input:$channel){
       name
+      isPublic
     }
   }
 `;

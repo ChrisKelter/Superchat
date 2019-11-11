@@ -30,6 +30,8 @@ public class Channel {
 
     private boolean deleted;
 
+    private boolean isPublic;
+
     @ManyToMany
     private Set<User> users;
 
@@ -63,5 +65,13 @@ public class Channel {
 
     public void setModerators(Set<User> moderators) {
         this.moderators = moderators;
+    }
+
+    public boolean isPublic() {
+        return isPublic;
+    }
+
+    public void setPublic(boolean aPublic) {
+        isPublic = aPublic;
     }
 }

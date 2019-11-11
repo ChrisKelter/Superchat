@@ -40,11 +40,13 @@ public class ChannelDataFetcher {
     public DataFetcher createChannel = environment -> {
         Map<String, Object> data = environment.getArgument("input");
         String name = (String) data.get("name");
+        Boolean isPublic = (Boolean) data.get("isPublic");
         User creator = userService.loadAuthenticated();
 
         if (!channelService.exists(name)) {
             Channel newChannel = new Channel();
             newChannel.setName(name);
+            newChannel.setPublic(isPublic);
             newChannel.setCreator(creator);
             newChannel.setModerators(Collections.singleton(creator));
             newChannel.setUsers(Collections.singleton(creator));
@@ -65,11 +67,13 @@ public class ChannelDataFetcher {
     public DataFetcher updateChannel = environment -> {
         Map<String, Object> data = environment.getArgument("input");
         String name = (String) data.get("name");
+        Boolean isPublic = (Boolean) data.get("isPublic");
         User creator = userService.loadAuthenticated();
 
         if (channelService.exists(name)) {
             Channel editChannel = channelService.load(name);
             editChannel.setName(name);
+            editChannel.setPublic(isPublic);
             try{
                 Channel savedChannel = channelService.save(editChannel);
                 logger.info("Channel '{}' updated by '{}'", name, creator.getUsername());
