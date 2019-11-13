@@ -1,0 +1,32 @@
+package selabws19.team2.graphqlskeleton.data.message;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Collection;
+
+@Service
+public class MessageService {
+
+    @Autowired
+    private MessageRepository messageRepository;
+
+    private Logger logger = LoggerFactory.getLogger(MessageService.class);
+
+    Collection<Message> getAllMessages(){
+        return messageRepository.findAll();
+    }
+
+    Message save(Message message){
+        logger.info("message" + message.getText() + "saved");
+        return messageRepository.save(message);
+    }
+
+    void delete(Message message){
+        logger.info("message" + message.getText() + "deleted");
+        messageRepository.delete(message);
+    }
+
+}
