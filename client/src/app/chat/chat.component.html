@@ -1,0 +1,35 @@
+<mat-toolbar>
+  <span>Chat</span>
+  <span class="fill-remaining-space"></span>
+</mat-toolbar>
+
+<div class="main-container">
+  <mat-form-field>
+    <mat-icon matSuffix>search</mat-icon>
+    <mat-label>Search for channels</mat-label>
+    <input matInput (keyup)="filterMessage($event.target.value)" placeholder="Search for chat">
+  </mat-form-field>
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <!-- Channel Name Column -->
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Message-Id</th>
+        <td mat-cell *matCellDef="let message"> {{message.id}} </td>
+      </ng-container>
+
+      <!-- Channel Creator Column -->
+      <ng-container matColumnDef="creator">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Creator</th>
+        <td mat-cell *matCellDef="let message"> {{message.creator.username}} </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    <mat-paginator *ngIf="dataSource.data.length>5" [pageSizeOptions]="[5, 10, 20]"
+                   showFirstLastButtons></mat-paginator>
+  </div>
+</div>
+
+
+

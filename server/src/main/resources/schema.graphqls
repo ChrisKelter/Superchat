@@ -4,6 +4,7 @@ type Query {
     allUsers: [User]
     channelByName(name:ID):Channel
     allChannels: [Channel]
+    allMessages: [Message]
 }
 
 type Channel {
@@ -11,6 +12,14 @@ type Channel {
     creator:User
     users:[User]
 }
+
+type Message {
+    id: ID
+    text: String
+    timestamp: String
+    creator: User
+}
+
 input ChannelInput {
     name:ID
 }

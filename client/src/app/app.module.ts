@@ -34,6 +34,7 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
+import {ChatComponent} from './chat/chat.component';
 
 @NgModule({
   declarations: [
@@ -47,6 +48,7 @@ import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/mana
     ConfirmDialogComponent,
     ManageUserDialogComponent,
     ChannelListComponent,
+    ChatComponent,
     ManageChannelDialogComponent
   ],
   imports: [
