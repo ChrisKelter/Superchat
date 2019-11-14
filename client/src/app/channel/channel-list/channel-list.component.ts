@@ -34,7 +34,7 @@ export class ChannelListComponent implements OnInit {
 
   ngOnInit() {
     this.loadChannels();
-    if (this.authService.hasAuthority([UserRole[UserRole.CHANNEL_EDITOR]])) {
+    if (this.authService.hasAuthority([UserRole.CHANNEL_EDITOR])) {
       this.displayedColumns.push('action');
     }
   }

@@ -50,9 +50,9 @@ describe('AuthService', () => {
     const service: AuthService = TestBed.get(AuthService);
     service.setAccessToken(ACCESS_TOKEN);
     expect(service.hasAuthority([
-      UserRole[UserRole.ADMIN],
-      UserRole[UserRole.CHANNEL_EDITOR],
-      UserRole[UserRole.USER]])).toBeTruthy();
+      UserRole.ADMIN,
+      UserRole.CHANNEL_EDITOR,
+      UserRole.USER])).toBeTruthy();
   });
 
   it('should retrieve roles', () => {
@@ -60,9 +60,9 @@ describe('AuthService', () => {
     service.setAccessToken(ACCESS_TOKEN);
     const roles: string[] = service.getRoles();
     expect(roles.length).toBe(3);
-    expect(roles).toContain(UserRole[UserRole.ADMIN]);
-    expect(roles).toContain(UserRole[UserRole.CHANNEL_EDITOR]);
-    expect(roles).toContain(UserRole[UserRole.USER]);
+    expect(roles).toContain(UserRole.ADMIN);
+    expect(roles).toContain(UserRole.CHANNEL_EDITOR);
+    expect(roles).toContain(UserRole.USER);
   });
 
   it('should be expired', () => {

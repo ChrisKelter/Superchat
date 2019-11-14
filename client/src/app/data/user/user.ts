@@ -13,7 +13,7 @@ export class User {
 }
 
 export enum UserRole {
-  ADMIN,
-  CHANNEL_EDITOR,
-  USER
+  ADMIN = 'ADMIN',
+  CHANNEL_EDITOR = 'CHANNEL_EDITOR',
+  USER = 'USER'
 }

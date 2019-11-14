@@ -1,7 +1,7 @@
 <mat-toolbar>
   <span>Channels</span>
   <span class="fill-remaining-space"></span>
-  <button *ngIf="authService.hasAuthority(['ADMIN'])" mat-flat-button (click)="openAddChannel()">
+  <button *ngIf="authService.isChannelEditor()" mat-flat-button (click)="openAddChannel()">
     <mat-icon>add</mat-icon>
     Add Channel
   </button>
