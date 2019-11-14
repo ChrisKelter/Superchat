@@ -3,6 +3,7 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {User, UserRole} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
+import {AuthService} from '../../authentication/auth.service';
 
 /**
  * Dialog for adding and updating user data
@@ -29,6 +30,7 @@ export class ManageUserDialogComponent implements OnInit {
   constructor(private dialogRef: MatDialogRef<ManageUserDialogComponent>,
               private formBuilder: FormBuilder,
               private userService: UserService,
+              private authService: AuthService,
               @Inject(MAT_DIALOG_DATA) public data
   ) {
     this.user = Object.assign(new User(), this.data.user);
@@ -76,6 +78,9 @@ export class ManageUserDialogComponent implements OnInit {
         if (resUser) {
           this.dialogResult.success = true;
           this.dialogResult.user = resUser;
+          if (resUser.username === this.authService.getUsername()) {
+            this.authService.refreshAccessToken().subscribe();
+          }
         }
         this.dialogRef.close(this.dialogResult);
       });

@@ -5,6 +5,7 @@ import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
 import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
+import {UserRole} from '../data/user/user';
 
 const ACCESS_TOKEN = 'access_token';
 const REFRESH_TOKEN = 'refresh_token';
@@ -63,6 +64,13 @@ export class AuthService {
     return jwtHelper.isTokenExpired(this.getAccessToken());
   }
 
+  public getUsername(): string {
+    if (this.isAuthenticated()) {
+      const jwtHelper = new JwtHelperService();
+      return jwtHelper.decodeToken(this.getAccessToken()).sub;
+    }
+  }
+
   /**
    * Retrieve roles if JWT access token exists
    */
@@ -80,7 +88,7 @@ export class AuthService {
    * @param roles to check
    * @return boolean
    */
-  public hasAuthority(roles: string[]): boolean {
+  public hasAuthority(roles: UserRole[]): boolean {
     for (const role of roles) {
       if (!this.getRoles().includes(role)) {
         return false;
@@ -162,5 +170,9 @@ export class AuthService {
       }
       return authData;
     }));
+  }
+
+  isChannelEditor() {
+    return this.hasAuthority([UserRole.CHANNEL_EDITOR]);
   }
 }

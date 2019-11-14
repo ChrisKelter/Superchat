@@ -4,18 +4,10 @@ export class Channel {
   name: string;
   users: User[];
   creator: User;
+  isPublic: boolean;
   messages: Message[];
 }
 
 export class Message {
-  sender: User;
-  content: MessageContent;
-  timestamp: number;
-}
-
-abstract class MessageContent {
-}
-
-class TextMessage implements MessageContent {
-  text: string;
+  // TODO
 }

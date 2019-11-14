@@ -87,6 +87,7 @@ public class GraphQLProvider {
                         .dataFetcher("deleteUser", userDataFetcher.deleteUser)
                         .dataFetcher("createChannel", channelDataFetcher.createChannel)
                         .dataFetcher("deleteChannel", channelDataFetcher.deleteChannel)
+                        .dataFetcher("updateChannel", channelDataFetcher.updateChannel)
                 )
                 .build();
     }
