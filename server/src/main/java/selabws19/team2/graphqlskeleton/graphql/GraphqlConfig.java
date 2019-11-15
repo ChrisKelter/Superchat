@@ -10,13 +10,25 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.servlet.http.Part;
 
+/**
+ * Configuration to initialize upload with GraphQL
+ * <a href="https://stackoverflow.com/questions/57372259/how-to-upload-files-with-graphql-java">Source</a>
+ */
 @Configuration
 public class GraphqlConfig {
+    /**
+     * Configure GraphQLScalarType for Upload
+     * @return GraphQLScalarType
+     */
     @Bean
     public GraphQLScalarType uploadScalarDefine() {
         return ApolloScalars.Upload;
     }
 
+    /**
+     * Register configured jackson deserializer for javax.servlet.http.Part to ObjectMapper
+     * @return ObjectMapper
+     */
     @Bean
     public ObjectMapper objectMapper() {
         ObjectMapper objectMapper = new ObjectMapper();

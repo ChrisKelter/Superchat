@@ -11,6 +11,11 @@ import javax.servlet.http.Part;
 import java.io.IOException;
 import java.util.List;
 
+/**
+ * TestResolver is just a Query and MutationResolver for tests
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component
 public class TestResolver implements GraphQLMutationResolver, GraphQLQueryResolver {
     @Autowired

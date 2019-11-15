@@ -13,9 +13,9 @@ import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 /**
- * AuthenticationFetcher retrieves data for authentication
+ * AuthenticationResolver bridges between persistence and graphql
  * @author Christopher Kelter
- * @version 1.0
+ * @version 1.1
  */
 @Component
 public class AuthenticationResolver implements GraphQLMutationResolver {
@@ -40,12 +40,8 @@ public class AuthenticationResolver implements GraphQLMutationResolver {
             return new AuthData(accessToken, refreshToken.getToken(), true);
         }
 
-        catch (DisabledException e) {
-            return new AuthData("user is disabled", false);
-        }
-
-        catch (BadCredentialsException e) {
-            return new AuthData("bad credentials", false);
+        catch (DisabledException | BadCredentialsException e) {
+            return new AuthData(e.getMessage(), false);
         }
     }
 

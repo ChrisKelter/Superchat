@@ -12,6 +12,11 @@ import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * UserResolver bridges between persistence and graphql
+ * @author Christopher Kelter
+ * @version 1.1
+ */
 @Component
 public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolver {
     private final Logger logger = LoggerFactory.getLogger(UserResolver.class);

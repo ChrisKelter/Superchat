@@ -16,14 +16,22 @@ import javax.annotation.PostConstruct;
 import java.io.IOException;
 import java.net.URL;
 
+/**
+ * GraphQLProvider is the entry point of the GraphQL Server
+ * Creates an GraphQL instance, reads the schema file and
+ * registers resolvers for requests
+ * <a href="https://www.graphql-java.com/tutorials/getting-started-with-spring-boot/">Source</a>
+ * @author Christopher Kelter
+ * @version 1.1
+ */
 @Component
 public class GraphQLProvider {
+    private GraphQL graphQL;
+
     private final UserResolver userResolver;
     private final AuthenticationResolver authenticationResolver;
     private final ChannelResolver channelResolver;
     private final TestResolver testResolver;
-
-    private GraphQL graphQL;
 
     public GraphQLProvider(
             UserResolver userResolver,

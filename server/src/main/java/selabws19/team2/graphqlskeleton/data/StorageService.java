@@ -3,7 +3,6 @@ package selabws19.team2.graphqlskeleton.data;
 import org.apache.commons.io.FilenameUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
@@ -18,7 +17,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
 /**
- *
+ * Service for storing, retrieving and deleting files
  * @author Christopher Kelter
  * @version 1.0
  */
@@ -75,11 +74,20 @@ public class StorageService {
         logger.info("Deleted file '{}'", filename);
     }
 
+    /**
+     * Deletes all files from {@link StorageService#rootLocation}
+     */
     public void deleteAll() {
         FileSystemUtils.deleteRecursively(rootLocation.toFile());
         logger.info("Deleted all files in '{}'", this.rootLocationString);
     }
 
+    /**
+     * Initialize {@link StorageService} and deletes all files form {@link StorageService#rootLocation} if
+     * {@link StorageService#initDelete} is set to true and creates the directory {@link StorageService#rootLocation}
+     * if it does not exist
+     * @throws IOException
+     */
     public void initStorageService() throws IOException {
         if (initDelete) {
             deleteAll();
