@@ -5,6 +5,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import selabws19.team2.graphqlskeleton.data.StorageService;
 
+/**
+ * Configuration to initialize {@link StorageService}
+ */
 @Configuration
 public class StorageConfig {
     @Bean

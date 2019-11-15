@@ -1,6 +1,8 @@
 package selabws19.team2.graphqlskeleton.data;
 
 import org.apache.commons.io.FilenameUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -15,8 +17,15 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
+/**
+ *
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Service
 public class StorageService {
+    private final Logger logger = LoggerFactory.getLogger(StorageService.class);
+
     @Value("${storage.location}")
     private String rootLocationString;
 
@@ -30,27 +39,45 @@ public class StorageService {
         this.rootLocation = Paths.get(rootLocationString);
     }
 
+    /**
+     * Stores a new file in {@link StorageService#rootLocation} and returns stored name
+     * @param part is file to store
+     * @return String
+     * @throws IOException
+     */
     public String store(Part part) throws IOException {
-        System.out.println(part.getSubmittedFileName());
         String filename = FilenameUtils.getBaseName(part.getSubmittedFileName());
         String extension = FilenameUtils.getExtension(part.getSubmittedFileName());
         Path file = Files.createTempFile(rootLocation, filename + "-", "." + extension);
 
         InputStream input = part.getInputStream();
         Files.copy(input, file, StandardCopyOption.REPLACE_EXISTING);
+        logger.info("Stored new file '{}'", file.getFileName().toString());
         return file.getFileName().toString();
     }
 
+    /**
+     * Loads file from  {@link StorageService#rootLocation}
+     * @param filename of file to load
+     * @return Path
+     */
     public Path load(String filename) {
         return this.rootLocation.resolve(filename);
     }
 
+    /**
+     * Deletes file from {@link StorageService#rootLocation}
+     * @param filename of file to delete
+     * @throws IOException
+     */
     public void delete(String filename) throws IOException {
         Files.delete(rootLocation.resolve(filename));
+        logger.info("Deleted file '{}'", filename);
     }
 
     public void deleteAll() {
         FileSystemUtils.deleteRecursively(rootLocation.toFile());
+        logger.info("Deleted all files in '{}'", this.rootLocationString);
     }
 
     public void initStorageService() throws IOException {
@@ -59,5 +86,6 @@ public class StorageService {
         }
 
         Files.createDirectories(rootLocation);
+        logger.info("Initialized StorageService");
     }
 }

@@ -21,7 +21,6 @@ public class TestResolver implements GraphQLMutationResolver, GraphQLQueryResolv
         List<Part> attachmentParts = env.getArgument("files");
         int i = 1;
         for (Part part : attachmentParts) {
-            String uploadName = "copy" + i;
             try {
                 storageService.store(part);
             } catch (IOException e) {
