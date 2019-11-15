@@ -17,7 +17,6 @@ input ChannelInput {
     isPublic:Boolean
 }
 
-
 type Mutation {
     login(username: String!, password: String!): AuthData
     refreshAccessToken(refreshToken: String!): AuthData
@@ -59,4 +58,3 @@ enum UserRole{
     CHANNEL_EDITOR,
     USER
 }
-
