@@ -6,6 +6,7 @@ type Query {
     allUsers: [User]
     channelByName(name:ID):Channel
     allChannels: [Channel]
+    sendTestMail: Boolean
 }
 
 type Channel {

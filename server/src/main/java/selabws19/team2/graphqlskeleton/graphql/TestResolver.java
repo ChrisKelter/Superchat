@@ -6,7 +6,10 @@ import graphql.schema.DataFetchingEnvironment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.StorageService;
+import selabws19.team2.graphqlskeleton.email.Email;
+import selabws19.team2.graphqlskeleton.email.EmailService;
 
+import javax.mail.MessagingException;
 import javax.servlet.http.Part;
 import java.io.IOException;
 import java.util.List;
@@ -20,6 +23,9 @@ import java.util.List;
 public class TestResolver implements GraphQLMutationResolver, GraphQLQueryResolver {
     @Autowired
     private StorageService storageService;
+
+    @Autowired
+    private EmailService emailService;
 
     public Boolean testMultiFilesUpload(List<Part> parts, DataFetchingEnvironment env) {
         // get file parts from DataFetchingEnvironment, the parts parameter is not use
@@ -35,5 +41,17 @@ public class TestResolver implements GraphQLMutationResolver, GraphQLQueryResolv
         }
         return true;
 
+    }
+
+    public void sendTestMail() {
+        Email email = new Email();
+        email.setAddressTo("christopher@kelter.at");
+        email.setSubject("Testmail");
+        email.setContent("Dies ist eine Testemail gesendet von Spring Boot GraphQL");
+        try {
+            emailService.send(email);
+        } catch (MessagingException e) {
+            e.printStackTrace();
+        }
     }
 }
