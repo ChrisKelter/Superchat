@@ -1,3 +1,5 @@
+scalar Upload
+
 type Query {
     authUser: User
     userByUsername(username: ID): User
@@ -26,6 +28,7 @@ type Mutation {
     createChannel(input:ChannelInput):Channel
     updateChannel(input:ChannelInput):Channel
     deleteChannel(name:ID):Boolean
+    testMultiFilesUpload(files: [Upload!]!): Boolean
 }
 
 

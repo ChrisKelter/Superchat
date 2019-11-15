@@ -1,6 +1,7 @@
 package selabws19.team2.graphqlskeleton.data.user;
 
-import graphql.schema.DataFetcher;
+import com.coxautodev.graphql.tools.GraphQLMutationResolver;
+import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,26 +11,25 @@ import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @Component
-public class UserController {
-    private final Logger logger = LoggerFactory.getLogger(UserController.class);
+public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolver {
+    private final Logger logger = LoggerFactory.getLogger(UserResolver.class);
     @Autowired
     private UserService userService;
 
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public User getAuthUser() {
+    public User authUser() {
         return userService.loadAuthenticated();
     }
 
-    public User getUserByUsername(String username) {
+    public User userByUsername(String username) {
         return userService.load(username);
     };
 
-    public List<User> getAllUsers() {
+    public List<User> allUsers() {
         return new ArrayList<>(userService.getAllUsers());
     };
 

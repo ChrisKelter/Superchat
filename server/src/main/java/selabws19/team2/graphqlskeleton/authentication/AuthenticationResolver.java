@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.authentication;
 
+import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -17,13 +18,13 @@ import selabws19.team2.graphqlskeleton.data.user.UserService;
  * @version 1.0
  */
 @Component
-public class AuthenticationController {
-    private final Logger logger = LoggerFactory.getLogger(AuthenticationController.class);
+public class AuthenticationResolver implements GraphQLMutationResolver {
+    private final Logger logger = LoggerFactory.getLogger(AuthenticationResolver.class);
     private final JWTAuthentication authenticationController;
     private final RefreshTokenService refreshTokenService;
     private final UserService userService;
 
-    public AuthenticationController(
+    public AuthenticationResolver(
             JWTAuthentication authenticationController,
             RefreshTokenService refreshTokenService,
             UserService userService) {
@@ -32,7 +33,7 @@ public class AuthenticationController {
         this.userService = userService;
     }
 
-    public AuthData doLogin(String username, String password) {
+    public AuthData login(String username, String password) {
         try {
             String accessToken = authenticationController.authenticateViaSpringSecurity(username, password);
             RefreshToken refreshToken = refreshTokenService.generateRefreshToken(userService.load(username));
@@ -48,7 +49,7 @@ public class AuthenticationController {
         }
     }
 
-    public AuthData doRefreshAccessToken(String token) {
+    public AuthData refreshAccessToken(String token) {
         try {
             String accessToken = authenticationController.generateNewAccessToken(token);
             return new AuthData(accessToken, token, true);

@@ -1,0 +1,69 @@
+package selabws19.team2.graphqlskeleton.graphql;
+
+import com.coxautodev.graphql.tools.SchemaParser;
+import com.google.common.base.Charsets;
+import com.google.common.io.Resources;
+import graphql.GraphQL;
+import graphql.schema.GraphQLSchema;
+import graphql.servlet.core.ApolloScalars;
+import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.authentication.AuthenticationResolver;
+import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
+import selabws19.team2.graphqlskeleton.data.user.UserResolver;
+
+import javax.annotation.PostConstruct;
+import java.io.IOException;
+import java.net.URL;
+
+@Component
+public class GraphQLProvider {
+    private final UserResolver userResolver;
+    private final AuthenticationResolver authenticationResolver;
+    private final ChannelResolver channelResolver;
+    private final TestResolver testResolver;
+
+    private GraphQL graphQL;
+
+    public GraphQLProvider(
+            UserResolver userResolver,
+            AuthenticationResolver authenticationResolver,
+            ChannelResolver channelResolver,
+            TestResolver testResolver
+    ) {
+        this.userResolver = userResolver;
+        this.authenticationResolver = authenticationResolver;
+        this.channelResolver = channelResolver;
+        this.testResolver = testResolver;
+    }
+
+    @Bean
+    public GraphQL graphQL() {
+        return graphQL;
+    }
+
+    @PostConstruct
+    public void init() throws IOException {
+        URL url = Resources.getResource("schema.graphqls");
+        String sdl = Resources.toString(url, Charsets.UTF_8);
+        GraphQLSchema graphQLSchema = buildSchema(sdl);
+        this.graphQL = GraphQL.newGraphQL(graphQLSchema).build();
+    }
+
+    private GraphQLSchema buildSchema(String sdl) {
+        return SchemaParser.newParser()
+                .schemaString(sdl)
+                .scalars(ApolloScalars.Upload)
+                .resolvers(
+                        userResolver,
+                        authenticationResolver,
+                        channelResolver,
+                        testResolver
+                )
+                .build()
+                .makeExecutableSchema();
+    }
+
+
+
+}
