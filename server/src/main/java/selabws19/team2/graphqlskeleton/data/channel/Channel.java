@@ -12,30 +12,28 @@ import java.util.Set;
  * Entity that represents a channel
  *
  * <a href ="https://thoughts-on-java.org/implement-soft-delete-hibernate">Soft deletion source</a>
+ *
  * @author Oskar Neuhuber
  */
-@Entity
+@MappedSuperclass
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE name = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
-public class Channel {
+public abstract class Channel {
     @Id
     @Column(length = 20)
     private String name;
 
     @ManyToOne
-    private User creator;
+    User creator;
 
-    @ManyToMany
-    private Set<User> moderators;
+    boolean deleted;
 
-    private boolean deleted;
+    abstract Set<User> getUsers();
+    abstract Set<User> getModerators();
+    abstract boolean isPublic();
 
-    private boolean isPublic;
 
-    @ManyToMany
-    private Set<User> users;
-
-    public String getName() {
+    public String getName(){
         return name;
     }
 
@@ -51,27 +49,5 @@ public class Channel {
         this.creator = creator;
     }
 
-    public Set<User> getUsers() {
-        return users;
-    }
 
-    public void setUsers(Set<User> users) {
-        this.users = users;
-    }
-
-    public Set<User> getModerators() {
-        return moderators;
-    }
-
-    public void setModerators(Set<User> moderators) {
-        this.moderators = moderators;
-    }
-
-    public boolean isPublic() {
-        return isPublic;
-    }
-
-    public void setPublic(boolean aPublic) {
-        isPublic = aPublic;
-    }
 }
