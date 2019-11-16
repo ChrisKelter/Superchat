@@ -1,29 +1,27 @@
 package selabws19.team2.graphqlskeleton.data.channel;
 
-import net.bytebuddy.implementation.bind.annotation.Super;
-import selabws19.team2.graphqlskeleton.data.user.User;
+import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
-import java.util.Set;
 
 @Entity
-public class SubChannel extends Channel {
+@SQLDelete(sql = "UPDATE SUB_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
+@Where(clause = "deleted = false")
+public class SubChannel extends AbstractChannel {
+
     @ManyToOne
-    SuperChannel superChannel;
+    private Channel channel;
 
     @Override
-    Set<User> getUsers() {
-        return superChannel.getUsers();
-    }
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
 
-    @Override
-    Set<User> getModerators() {
-        return superChannel.getModerators();
-    }
+        SubChannel channel = (SubChannel) o;
 
-    @Override
-    public boolean isPublic() {
-        return superChannel.isPublic();
+        return id == channel.id;
     }
 }

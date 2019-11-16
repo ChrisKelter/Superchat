@@ -10,7 +10,7 @@ import java.io.Serializable;
 import java.util.Collection;
 
 /**
- * Service for accessing and manipulating channel data.
+ * Service for accessing and manipulating Channel data.
  *
  * @author Neuhuber Oskar
  */
@@ -29,13 +29,12 @@ public class ChannelService implements Serializable {
         return channelRepository.findById(id).orElse(null);
     }
 
-    Collection<Channel> getAllChannels() {
+    Collection<Channel> getAll() {
         return channelRepository.findAll();
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     Channel save(Channel channel) {
-        logger.info("channel {} created", channel.getName());
         return channelRepository.save(channel);
     }
 
@@ -46,5 +45,8 @@ public class ChannelService implements Serializable {
 
     boolean exists(int id){
         return channelRepository.existsById(id);
+    }
+    boolean exists(String name){
+        return channelRepository.existsByName(name);
     }
 }

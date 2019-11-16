@@ -1,60 +1,89 @@
 package selabws19.team2.graphqlskeleton.data.channel;
 
-import org.checkerframework.common.aliasing.qual.Unique;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import javax.persistence.*;
+import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Entity that represents a channel
- *
- * <a href ="https://thoughts-on-java.org/implement-soft-delete-hibernate">Soft deletion source</a>
- *
- * @author Oskar Neuhuber
- */
-@MappedSuperclass
+
+@Entity
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
-public abstract class Channel {
-    @GeneratedValue
-    @Id
-    private int id;
+public class Channel extends AbstractChannel {
 
-    @Unique
-    private String name;
+    private boolean isPublic;
 
-    @ManyToOne
-    private User creator;
+    @ManyToMany(fetch = FetchType.EAGER)
+    private Set<User> moderators = new HashSet<>();
 
-    boolean deleted;
+    @ManyToMany(fetch = FetchType.EAGER)
+    private Set<User> users = new HashSet<>();
 
-    abstract Set<User> getUsers();
-    abstract Set<User> getModerators();
-    abstract boolean isPublic();
+    @ManyToMany(fetch = FetchType.EAGER)
+    private Set<User> invited;
 
-    public int getId() {
-        return id;
+    @OneToMany(fetch = FetchType.EAGER)
+    private Set<SubChannel> subChannels = new HashSet<>();
+
+
+    boolean getIsPublic() {
+        return isPublic;
     }
 
-    public String getName(){
-        return name;
+    public void setIsPublic(boolean aPublic) {
+        isPublic = aPublic;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    Set<User> getUsers() {
+        return users;
     }
 
-    public User getCreator() {
-        return creator;
+    public Set<User> getModerators() {
+        return moderators;
     }
 
-    public void setCreator(User creator) {
-        this.creator = creator;
+    public Set<SubChannel> getSubChannels() {
+        return subChannels;
     }
 
 
+    public boolean addModerator(User moderator) {
+        boolean wasAdded = moderators.add(moderator);
+        users.add(moderator);
+        return wasAdded;
+    }
+
+    public boolean addUser(User user) {
+        return this.users.add(user);
+    }
+
+    public boolean removeUser(User user) {
+        return this.users.remove(user);
+    }
+
+    public Set<User> getInvited() {
+        return invited;
+    }
+
+    public boolean invite(User user) {
+        return this.invited.add(user);
+    }
+
+    public boolean unInvite(User user) {
+        return this.invited.remove(user);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        Channel channel = (Channel) o;
+
+        return id == channel.id;
+    }
 }

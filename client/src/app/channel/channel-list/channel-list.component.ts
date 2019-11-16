@@ -56,10 +56,6 @@ export class ChannelListComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageChannelDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
-        this.loadChannels()
-        this.dataSource.data.push(saveResult.channel);
-        this.dataSource._updateChangeSubscription();
-        // actually only above or below needed
         this.loadChannels();
       }
     });
