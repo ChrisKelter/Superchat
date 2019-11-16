@@ -41,9 +41,8 @@ public class UserService implements Serializable {
     }
 
     @PreAuthorize("hasAuthority('ADMIN')")
-    public User setRoles(User user, List<String> roles) {
-        Set<UserRole> userRoles = roles.stream().map(UserRole::valueOf).collect(Collectors.toSet());
-        user.setRoles(userRoles);
+    public User setRoles(User user, Set<UserRole> roles) {
+        user.setRoles(roles);
         return save(user);
     }
 

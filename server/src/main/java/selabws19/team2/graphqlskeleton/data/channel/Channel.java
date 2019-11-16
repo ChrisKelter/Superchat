@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.data.channel;
 
+import org.checkerframework.common.aliasing.qual.Unique;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
@@ -16,15 +17,18 @@ import java.util.Set;
  * @author Oskar Neuhuber
  */
 @MappedSuperclass
-@SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE name = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public abstract class Channel {
+    @GeneratedValue
     @Id
-    @Column(length = 20)
+    private int id;
+
+    @Unique
     private String name;
 
     @ManyToOne
-    User creator;
+    private User creator;
 
     boolean deleted;
 
@@ -32,6 +36,9 @@ public abstract class Channel {
     abstract Set<User> getModerators();
     abstract boolean isPublic();
 
+    public int getId() {
+        return id;
+    }
 
     public String getName(){
         return name;

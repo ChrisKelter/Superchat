@@ -1,4 +1,4 @@
-import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {MatPaginator} from '@angular/material/paginator';
@@ -9,7 +9,6 @@ import {AuthService} from '../../authentication/auth.service';
 import {ManageChannelDialogComponent} from '../manage-channel-dialog/manage-channel-dialog.component';
 import {ConfirmDialogComponent} from '../../confirm-dialog/confirm-dialog.component';
 import {UserRole} from '../../data/user/user';
-import {ManageUserDialogComponent} from '../../manage-user/manage-user-dialog/manage-user-dialog.component';
 
 
 @Component({
@@ -57,6 +56,7 @@ export class ChannelListComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageChannelDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
+        this.loadChannels()
         this.dataSource.data.push(saveResult.channel);
         this.dataSource._updateChangeSubscription();
         // actually only above or below needed
@@ -87,7 +87,7 @@ export class ChannelListComponent implements OnInit {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, dialogConfig);
     dialogRef.afterClosed().subscribe(confirmed => {
       if (confirmed) {
-        this.channelService.delete(channel.name).subscribe(deleted => {
+        this.channelService.delete(channel.id).subscribe(deleted => {
           if (deleted) {
             this.loadChannels();
             console.log('Deleted successfully');

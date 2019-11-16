@@ -9,9 +9,9 @@ import {
   createChannel,
   DeleteChannel,
   deleteChannel,
-  UpdateChannel,
+  getAllChannels,
   updateChannel,
-  getAllChannels
+  UpdateChannel
 } from './channel.queries';
 
 @Injectable({
@@ -38,10 +38,10 @@ export class ChannelService {
     }).pipe(map(res => res.data.createChannel));
   }
 
-  public delete(channelName: string) {
+  public delete(id: number) {
     return this.apollo.mutate<DeleteChannel>({
       mutation: deleteChannel,
-      variables: {channelName}
+      variables: {id}
     }).pipe(map(res => res.data.deleteChannel));
   }
 

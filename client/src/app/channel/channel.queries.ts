@@ -8,6 +8,7 @@ export interface AllChannels {
 export const getAllChannels = gql`
   query allChannels{
     allChannels{
+      id
       name
       isPublic
       users {
@@ -39,9 +40,10 @@ export const createChannel = gql`
 export interface DeleteChannel {
   deleteChannel: boolean;
 }
+
 export const deleteChannel = gql`
-  mutation deleteChannel($channelName:ID){
-    deleteChannel(name:$channelName)
+  mutation deleteChannel($id:ID){
+    deleteChannel(id:$id)
   }
 `;
 
@@ -52,6 +54,7 @@ export interface UpdateChannel {
 export const updateChannel = gql`
   mutation updateChannel($channel:ChannelInput){
     updateChannel(input:$channel){
+      id
       name
       isPublic
     }
