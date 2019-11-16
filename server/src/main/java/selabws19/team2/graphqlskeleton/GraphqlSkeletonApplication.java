@@ -9,5 +9,4 @@ public class GraphqlSkeletonApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(GraphqlSkeletonApplication.class, args);
 	}
-
 }

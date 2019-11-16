@@ -23,7 +23,7 @@ import selabws19.team2.graphqlskeleton.data.user.UserService;
  * @author Christopher Kelter
  */
 @Component
-public class JWTAuthenticationController {
+public class JWTAuthentication {
     @Autowired
     private AuthenticationManager authenticationManager;
 
