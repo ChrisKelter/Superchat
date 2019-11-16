@@ -29,9 +29,7 @@ export class ManageChannelDialogComponent implements OnInit {
       }
     );
 
-    if (!this.isNew) {
-      this.formGroup.get('name').disable();
-    } else {
+    if (this.isNew) {
       this.formGroup.get('isPublic').setValue(true);
     }
   }
@@ -41,6 +39,7 @@ export class ManageChannelDialogComponent implements OnInit {
 
   public doSave() {
     this.channel = new Channel();
+    this.channel.id = this.data.channel.id;
     this.channel.name = this.formGroup.get('name').value;
     this.channel.isPublic = this.formGroup.get('isPublic').value;
 

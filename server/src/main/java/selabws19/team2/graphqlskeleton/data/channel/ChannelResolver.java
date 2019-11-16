@@ -46,7 +46,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         if (!channelService.exists(channel.getName())) {
             Channel newChannel = new Channel();
             newChannel.setName(channel.getName());
-            newChannel.setPublic(channel.isPublic());
+            newChannel.setIsPublic(channel.getIsPublic());
             newChannel.setCreator(creator);
             newChannel.setModerators(Collections.singleton(creator));
             newChannel.setUsers(Collections.singleton(creator));
@@ -67,10 +67,10 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public Channel updateChannel(Channel channel) {
         User creator = userService.loadAuthenticated();
 
-        if (channelService.exists(channel.getName())) {
-            Channel editChannel = channelService.load(channel.getName());
+        if (channelService.exists(channel.getId())) {
+            Channel editChannel = channelService.load(channel.getId());
             editChannel.setName(channel.getName());
-            editChannel.setPublic(channel.isPublic());
+            editChannel.setIsPublic(channel.getIsPublic());
             try{
                 Channel savedChannel = channelService.save(editChannel);
                 logger.info("Channel '{}' updated by '{}'", channel.getName(), creator.getUsername());
@@ -85,20 +85,20 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
-    public boolean deleteChannel(String name) {
-        Channel toDelete = channelService.load(name);
+    public boolean deleteChannel(int id) {
+        Channel toDelete = channelService.load(id);
         User currentUser = userService.loadAuthenticated();
         if (toDelete!=null && toDelete.getModerators().contains(currentUser)) {
             try {
                 channelService.delete(toDelete);
-                logger.info("Channel '{}' was deleted by '{}'", name, currentUser.getUsername());
+                logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
                 return true;
             } catch (AccessDeniedException e) {
-                logger.info("'{}' tried to delete channel '{}'", currentUser.getUsername(), name);
+                logger.info("'{}' tried to delete channel with insufficient rights '{}'", currentUser.getUsername(), id);
                 return false;
             }
         } else {
-            logger.info("'{}' tried to delete channel '{}'", currentUser.getUsername(), name);
+            logger.info("'{}' tried to delete channel '{}'", currentUser.getUsername(), id);
             return false;
         }
     }

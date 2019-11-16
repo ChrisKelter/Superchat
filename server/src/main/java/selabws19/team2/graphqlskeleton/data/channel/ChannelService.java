@@ -25,6 +25,10 @@ public class ChannelService implements Serializable {
         return channelRepository.findFirstByName(name);
     }
 
+    Channel load(int id){
+        return channelRepository.findById(id).orElse(null);
+    }
+
     Collection<Channel> getAllChannels() {
         return channelRepository.findAll();
     }
@@ -38,10 +42,9 @@ public class ChannelService implements Serializable {
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     void delete(Channel channel) {
         channelRepository.delete(channel);
-        logger.info("channel {} deleted", channel.getName());
     }
 
-    boolean exists(String name) {
-        return channelRepository.existsByName(name);
+    boolean exists(int id){
+        return channelRepository.existsById(id);
     }
 }
