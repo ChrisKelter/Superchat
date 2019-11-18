@@ -34,6 +34,8 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
+import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
+import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -47,7 +49,8 @@ import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/mana
     ConfirmDialogComponent,
     ManageUserDialogComponent,
     ChannelListComponent,
-    ManageChannelDialogComponent
+    ManageChannelDialogComponent,
+    SuperChannelComponent
   ],
   imports: [
     BrowserModule,
@@ -70,7 +73,10 @@ import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/mana
     ReactiveFormsModule,
     MatSelectModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    MatProgressSpinnerModule,
+    MatListModule,
+    MatRippleModule
   ],
   providers: [
     AuthGuardService,

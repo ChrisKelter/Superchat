@@ -9,6 +9,7 @@ import {AuthService} from '../../authentication/auth.service';
 import {ManageChannelDialogComponent} from '../manage-channel-dialog/manage-channel-dialog.component';
 import {ConfirmDialogComponent} from '../../confirm-dialog/confirm-dialog.component';
 import {UserRole} from '../../data/user/user';
+import {Router} from '@angular/router';
 
 
 @Component({
@@ -25,7 +26,7 @@ export class ChannelListComponent implements OnInit {
   private dialogConfig = new MatDialogConfig();
 
 
-  constructor(private channelService: ChannelService, private authService: AuthService, private dialog: MatDialog) {
+  constructor(private channelService: ChannelService, private authService: AuthService, private dialog: MatDialog, private router: Router) {
     this.dataSource = new MatTableDataSource();
     this.dialogConfig.width = '500px';
     this.dialogConfig.maxHeight = '80vh';
@@ -111,5 +112,9 @@ export class ChannelListComponent implements OnInit {
         console.error('failed to edit channel');
       }
     });
+  }
+
+  navigateToChannel(channel: Channel) {
+    this.router.navigate(['channel', channel.id]);
   }
 }

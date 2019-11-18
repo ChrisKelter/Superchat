@@ -62,6 +62,10 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
+    public Channel channelById(Integer id){
+        return channelService.load(id);
+    }
+
     public Channel updateChannel(Channel channel) {
         User creator = userService.loadAuthenticated();
 
