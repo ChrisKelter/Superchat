@@ -20,6 +20,15 @@ node {
   nodeModulesDir = file("${project.projectDir}")
 }
 
+npm_run_build {
+  // Only changes in those files will trigger a new build
+  inputs.dir('src')
+  inputs.files('package.json', 'package-lock.json', 'angular.json', 'tsconfig.json', 'tsconfig.app.json')
+  inputs.dir(fileTree("node_modules").exclude(".cache"))
+
+  outputs.dir('dist')
+}
+
 jar.dependsOn 'npm_run_build'
 
 jar {
