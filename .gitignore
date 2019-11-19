@@ -19,6 +19,8 @@
 # IDEs and editors
 **/.idea/
 **/.vscode/
+.project
+.settings/
 
 # misc
 **/.sass-cache/

@@ -11,7 +11,8 @@ repositories {
 }
 
 dependencies {
-	implementation(project(':client'))
+	runtimeOnly project(':client')
+
 	// spring boot + security
 	implementation 'org.springframework.boot:spring-boot-starter-web'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
