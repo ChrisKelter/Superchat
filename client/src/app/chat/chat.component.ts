@@ -1,56 +1,55 @@
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {MatSnackBar} from '@angular/material/snack-bar';
-import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
-import {MessageService} from '../data/message/message.service';
-import {Message} from '../data/message/message';
-import {User} from '../data/user/user';
-
+import {Channel} from '../channel/Channel';
+import {ChannelService} from '../channel/channel.service';
+import {AuthService} from '../authentication/auth.service';
 
 @Component({
-  selector: 'app-chat',
+  selector: 'app-chat-component',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.css']
 })
-export class ChatComponent implements OnInit {
-  snackBackConfig = {
-    duration: 5000
-  };
-  dialogConfig = new MatDialogConfig();
-  dataSource: MatTableDataSource<Message>;
-  displayedColumns: string[] = ['id', 'text', 'timestamp', 'creator'];
+export class ChatComponent implements OnInit, OnChanges {
+
+  selectedChannel: Channel;
+
+  dataSource: MatTableDataSource<Channel>;
+  displayedColumns = ['name'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor(
-    private messageService: MessageService,
-    private dialog: MatDialog,
-    private snackBar: MatSnackBar
-  ) {
+  constructor(private channelService: ChannelService, private authService: AuthService) {
     this.dataSource = new MatTableDataSource();
-    this.dialogConfig.width = '500px';
-    this.dialogConfig.maxHeight = '80vh';
   }
 
   ngOnInit() {
-    this.loadMessages();
+    this.loadChannels();
   }
 
-  public loadMessages() {
-    this.messageService.getAllMessages().subscribe(messages => {
-      this.dataSource.data = messages;
+  ngOnChanges() {
+    this.loadChannels();
+  }
+
+  private loadChannels() {
+    this.channelService.getAll().subscribe(channels => {
+      this.dataSource.data = channels;
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
+      console.log(this.dataSource);
     });
   }
 
-  public filterMessage(value: string) {
+  filterChannels(value: string) {
     this.dataSource.filter = value.trim().toLowerCase();
-
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
   }
+
+  onSelect(channel:Channel): void{
+    this.selectedChannel = channel;
+  }
+
 }
