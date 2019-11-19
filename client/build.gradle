@@ -11,10 +11,12 @@ repositories {
   }
 }
 
+// Node JS Version 13.1.0 must be installed. 
+// The 'download' variable can't be set to true, since the functionality is bugged with Gradle 6.0
 node {
-  version = '12.6.0'
-  npmVersion = '6.9.0'
-  download = true
+  version = '13.1.0'
+  npmVersion = '6.12.1'
+  download = false
 }
 
 jar.dependsOn 'npm_run_build'
