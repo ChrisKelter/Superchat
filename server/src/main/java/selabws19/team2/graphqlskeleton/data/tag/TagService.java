@@ -15,6 +15,6 @@ public class TagService {
     public Collection<Tag> getAllTags() { return tagRepository.findAll(); }
 
     @PreAuthorize("hasAuthority('ADMIN') or #username eq authentication.name")
-    public Tag getTag(String text) { return tagRepository.findByText(text); }
+    public Tag getTag(String text) { return tagRepository.findByName(text); }
 
 }

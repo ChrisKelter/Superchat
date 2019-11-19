@@ -35,6 +35,8 @@ import {MatSortModule} from '@angular/material/sort';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
 import {ChatComponent} from './chat/chat.component';
+import {TagsComponent} from './tags/tags.component';
+
 
 @NgModule({
   declarations: [
@@ -49,7 +51,8 @@ import {ChatComponent} from './chat/chat.component';
     ManageUserDialogComponent,
     ChannelListComponent,
     ChatComponent,
-    ManageChannelDialogComponent
+    ManageChannelDialogComponent,
+    TagsComponent
   ],
   imports: [
     BrowserModule,
