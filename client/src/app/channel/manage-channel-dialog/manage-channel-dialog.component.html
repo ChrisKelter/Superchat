@@ -8,6 +8,8 @@
     <input matInput placeholder="Channel Name" type="text" name="name" id="name" formControlName="name">
   </mat-form-field>
 
+  <mat-slide-toggle name="isPublic" id="isPublic" formControlName="isPublic" color="primary">Public</mat-slide-toggle>
+
   <mat-dialog-actions>
     <button mat-raised-button color="primary" (click)="doSave()">Save</button>
     <button mat-raised-button (click)="doAbort()">Cancel</button>

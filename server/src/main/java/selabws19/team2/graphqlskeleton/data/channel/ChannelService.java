@@ -5,19 +5,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.data.user.User;
-import selabws19.team2.graphqlskeleton.data.user.UserRole;
 
 import java.io.Serializable;
 import java.util.Collection;
-import java.util.List;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
- * Service for accessing and manipulating user data.
+ * Service for accessing and manipulating channel data.
  *
- * @author Christopher Kelter
+ * @author Neuhuber Oskar
  */
 @Service
 public class ChannelService implements Serializable {
@@ -30,23 +25,26 @@ public class ChannelService implements Serializable {
         return channelRepository.findFirstByName(name);
     }
 
+    Channel load(int id){
+        return channelRepository.findById(id).orElse(null);
+    }
+
     Collection<Channel> getAllChannels() {
         return channelRepository.findAll();
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     Channel save(Channel channel) {
         logger.info("channel {} created", channel.getName());
         return channelRepository.save(channel);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     void delete(Channel channel) {
         channelRepository.delete(channel);
-        logger.info("channel {} deleted", channel.getName());
     }
 
-    boolean exists(String name) {
-        return channelRepository.existsByName(name);
+    boolean exists(int id){
+        return channelRepository.existsById(id);
     }
 }

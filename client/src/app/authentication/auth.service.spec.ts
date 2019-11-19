@@ -4,11 +4,11 @@ import {AuthService} from './auth.service';
 import {ApolloTestingModule} from 'apollo-angular/testing';
 import {UserRole} from '../data/user/user';
 
-const ACCESS_TOKEN = 'eyJhbGciOiJIUzUxMiJ9.' +
-  'eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIkFETUlOIiwiU1RVREVOVCIsIlRFQUNIRVIiXSwiZXhwIjoxNTcyODAyMDgxLCJpYXQiOjE1NzI4MDIwMjF9.' +
-  'kTrG5YpA1T3dWtUblq6AGIh6gpU8KC2VzlpFXGPE-ByqgSUIx1t0uVIVlbHVspvcy0frkWY0Ya2LJTCBE3ClYg';
+const ACCESS_TOKEN = 'eyJhbGciOiJIUzUxMiJ9' +
+  '.eyJzdWIiOiJhZG1pbiIsInJvbGVzIjpbIkNIQU5ORUxfRURJVE9SIiwiVVNFUiIsIkFETUlOIl0sImV4cCI6MTU3MzQ4NTExNiwiaWF0IjoxNTczNDg1MDU2fQ' +
+  '.cEdFe3o-SfioSfpyRhgShSP-c6blhqV1GYnynpX6IOWoG51j5iZmlC8MMZ9bpSvDci_hMFTlnHIG89qlaocFmg';
 
-const REFRESH_TOKEN = 'YWRtaW7vv70k77+977+977+977+977+977+977+977+9MTU3NTM5NDAyMzExNA==';
+const REFRESH_TOKEN = 'YWRtaW7vv73vv73vv73vv73vv73vv71/Ue+/vTE1NzYwNzY3OTU4MTU=';
 
 describe('AuthService', () => {
   beforeEach(() =>
@@ -49,7 +49,10 @@ describe('AuthService', () => {
   it('should have roles', () => {
     const service: AuthService = TestBed.get(AuthService);
     service.setAccessToken(ACCESS_TOKEN);
-    expect(service.hasAuthority(['ADMIN', 'TEACHER', 'STUDENT'])).toBeTruthy();
+    expect(service.hasAuthority([
+      UserRole.ADMIN,
+      UserRole.CHANNEL_EDITOR,
+      UserRole.USER])).toBeTruthy();
   });
 
   it('should retrieve roles', () => {
@@ -57,9 +60,9 @@ describe('AuthService', () => {
     service.setAccessToken(ACCESS_TOKEN);
     const roles: string[] = service.getRoles();
     expect(roles.length).toBe(3);
-    expect(roles).toContain(UserRole[UserRole.ADMIN]);
-    expect(roles).toContain(UserRole[UserRole.TEACHER]);
-    expect(roles).toContain(UserRole[UserRole.STUDENT]);
+    expect(roles).toContain(UserRole.ADMIN);
+    expect(roles).toContain(UserRole.CHANNEL_EDITOR);
+    expect(roles).toContain(UserRole.USER);
   });
 
   it('should be expired', () => {

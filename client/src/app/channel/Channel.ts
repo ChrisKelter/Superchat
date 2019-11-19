@@ -1,21 +1,14 @@
 import {User} from '../data/user/user';
 
 export class Channel {
+  id: number;
   name: string;
   users: User[];
   creator: User;
+  isPublic: boolean;
   messages: Message[];
 }
 
 export class Message {
-  sender: User;
-  content: MessageContent;
-  timestamp: number;
-}
-
-abstract class MessageContent {
-}
-
-class TextMessage implements MessageContent {
-  text: string;
+  // TODO
 }

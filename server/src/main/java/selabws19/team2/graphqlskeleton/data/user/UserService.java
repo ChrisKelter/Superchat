@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.io.Serializable;
@@ -39,9 +41,8 @@ public class UserService implements Serializable {
     }
 
     @PreAuthorize("hasAuthority('ADMIN')")
-    public User setRoles(User user, List<String> roles) {
-        Set<UserRole> userRoles = roles.stream().map(UserRole::valueOf).collect(Collectors.toSet());
-        user.setRoles(userRoles);
+    public User setRoles(User user, Set<UserRole> roles) {
+        user.setRoles(roles);
         return save(user);
     }
 
@@ -54,5 +55,10 @@ public class UserService implements Serializable {
     public void delete(User user) {
         userRepository.delete(user);
         logger.info("user deleted");
+    }
+
+    public User loadAuthenticated(){
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            return load(auth.getName());
     }
 }

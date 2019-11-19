@@ -1,16 +1,20 @@
+scalar Upload
+
 type Query {
     authUser: User
     userByUsername(username: ID): User
     allUsers: [User]
-    channelByName(name:ID):Channel
+    channelByName(name:String):Channel
     allChannels: [Channel]
-    allMessages: [Message]
+    sendTestMail: Boolean
 }
 
 type Channel {
-    name:ID
+    id:ID!
+    name:String
     creator:User
     users:[User]
+    isPublic:Boolean
 }
 
 type Message {
@@ -21,9 +25,10 @@ type Message {
 }
 
 input ChannelInput {
-    name:ID
+    id:ID
+    name:String
+    isPublic:Boolean
 }
-
 
 type Mutation {
     login(username: String!, password: String!): AuthData
@@ -32,12 +37,14 @@ type Mutation {
     updateUser(input: UserInput): User
     deleteUser(username: String): Boolean
     createChannel(input:ChannelInput):Channel
-    deleteChannel(name:ID):Channel
+    updateChannel(input:ChannelInput):Channel
+    deleteChannel(id:ID):Boolean
+    testMultiFilesUpload(files: [Upload!]!): Boolean
 }
 
 
 type User {
-username: ID!
+    username: ID!
     password: String
     firstName: String
     lastName: String
@@ -62,7 +69,6 @@ input UserInput {
 
 enum UserRole{
     ADMIN,
-    TEACHER,
-    STUDENT
+    CHANNEL_EDITOR,
+    USER
 }
-
