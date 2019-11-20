@@ -10,7 +10,6 @@ import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 /**
@@ -36,7 +35,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     }
 
     public List<Channel> allChannels() {
-        return new ArrayList<>(channelService.getAllChannels());
+        return new ArrayList<>(channelService.getAll());
     }
 
 
@@ -45,11 +44,10 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
 
         if (!channelService.exists(channel.getName())) {
             Channel newChannel = new Channel();
-            newChannel.setName(channel.getName());
+            newChannel.rename(channel.getName());
             newChannel.setIsPublic(channel.getIsPublic());
             newChannel.setCreator(creator);
-            newChannel.setModerators(Collections.singleton(creator));
-            newChannel.setUsers(Collections.singleton(creator));
+            newChannel.addModerator(creator);
             try{
                 Channel savedChannel = channelService.save(newChannel);
                 logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
@@ -64,12 +62,16 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
+    public Channel channelById(Integer id){
+        return channelService.load(id);
+    }
+
     public Channel updateChannel(Channel channel) {
         User creator = userService.loadAuthenticated();
 
         if (channelService.exists(channel.getId())) {
             Channel editChannel = channelService.load(channel.getId());
-            editChannel.setName(channel.getName());
+            editChannel.rename(channel.getName());
             editChannel.setIsPublic(channel.getIsPublic());
             try{
                 Channel savedChannel = channelService.save(editChannel);

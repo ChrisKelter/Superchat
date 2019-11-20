@@ -5,21 +5,41 @@ export interface AllChannels {
   allChannels: Channel[];
 }
 
-export const getAllChannels = gql`
+const fullUser = `
+  username
+  firstName
+  lastName`;
+
+export const getAllChannels = gql(`
   query allChannels{
     allChannels{
       id
       name
       isPublic
-      users {
-        username
-      }
-      creator{
-        username
+      creator{`
+  + fullUser + `
       }
     }
   }
-`;
+`);
+
+export interface ChannelById {
+  channelById: Channel;
+}
+
+export const getChannelById = gql(`
+  query channelById($id:ID){
+    channelById(id:$id){
+      id
+      name
+      isPublic
+      users {` + fullUser + `}
+      invited{` + fullUser + `}
+      moderators{` + fullUser + `}
+      creator{` + fullUser + `}
+    }
+  }
+`);
 
 export interface CreateChannel {
   createChannel: Channel;

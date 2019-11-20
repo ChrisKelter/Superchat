@@ -5,11 +5,13 @@ import {Channel} from './Channel';
 import {map} from 'rxjs/operators';
 import {
   AllChannels,
+  ChannelById,
   CreateChannel,
   createChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
+  getChannelById,
   updateChannel,
   UpdateChannel
 } from './channel.queries';
@@ -50,6 +52,15 @@ export class ChannelService {
       mutation: updateChannel,
       variables: {channel}
     }).pipe(map(res => res.data.updateChannel));
+  }
+
+  public getById(id: number) {
+    return  this.apollo.query<ChannelById>({
+      query: getChannelById,
+      variables: {id}
+    }).pipe(
+      map(result => result.data.channelById)
+    );
   }
 }
 

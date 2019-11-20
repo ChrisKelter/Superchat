@@ -5,6 +5,7 @@ type Query {
     userByUsername(username: ID): User
     allUsers: [User]
     channelByName(name:String):Channel
+    channelById(id:ID):Channel
     allChannels: [Channel]
     sendTestMail: Boolean
 }
@@ -12,9 +13,11 @@ type Query {
 type Channel {
     id:ID!
     name:String
+    isPublic:Boolean
     creator:User
     users:[User]
-    isPublic:Boolean
+    invited:[User]
+    moderators:[User]
 }
 input ChannelInput {
     id:ID

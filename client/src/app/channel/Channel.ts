@@ -4,11 +4,9 @@ export class Channel {
   id: number;
   name: string;
   users: User[];
+  moderators: User[];
+  invited: User[];
   creator: User;
   isPublic: boolean;
-  messages: Message[];
-}
-
-export class Message {
-  // TODO
+  messages: string[];
 }

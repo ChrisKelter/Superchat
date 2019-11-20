@@ -1,0 +1,32 @@
+<ng-container *ngIf="channel">
+  <mat-card>
+    <mat-card-title>{{channel.name}}</mat-card-title>
+    <mat-card-content>
+      <p>Users:</p>
+      <mat-list *ngFor="let user of channel.users">
+        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
+      </mat-list>
+      <p>Moderators:</p>
+      <mat-list *ngFor="let user of channel.moderators">
+        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
+      </mat-list>
+      <p>Invited:</p>
+      <mat-list *ngFor="let user of channel.moderators">
+        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
+      </mat-list>
+      <p>Messages:</p>
+      <mat-list>
+        <mat-list-item  *ngFor="let message of channel.messages">{{message}}</mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</ng-container>
+
+
+<ng-container *ngIf="!channel && loading">
+  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+</ng-container>
+
+<ng-container *ngIf="!channel && !loading">
+  Channel doesn't exist
+</ng-container>
