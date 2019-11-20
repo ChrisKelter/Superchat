@@ -4,10 +4,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
+import java.io.Serializable;
 import java.util.Collection;
 
 @Service
-public class TagService {
+public class TagService implements Serializable {
     @Autowired
     private TagRepository tagRepository;
 
@@ -15,6 +16,6 @@ public class TagService {
     public Collection<Tag> getAllTags() { return tagRepository.findAll(); }
 
     @PreAuthorize("hasAuthority('ADMIN') or #username eq authentication.name")
-    public Tag getTag(String text) { return tagRepository.findByName(text); }
+    public Tag getTag(String name) { return tagRepository.findByName(name); }
 
 }
