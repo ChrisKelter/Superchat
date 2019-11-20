@@ -1,5 +1,6 @@
 import {Channel} from './Channel';
 import gql from 'graphql-tag';
+import {User} from '../data/user/user';
 
 export interface AllChannels {
   allChannels: Channel[];
@@ -78,6 +79,16 @@ export const updateChannel = gql`
       name
       isPublic
     }
+  }
+`;
+
+export interface InviteUsers {
+  inviteUsers: boolean;
+}
+
+export const inviteUsers = gql`
+  mutation inviteUsers($channelId:ID!,$usernames:[ID]){
+    inviteUsers(channelId:$channelId, usernames:$usernames)
   }
 `;
 

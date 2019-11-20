@@ -5,7 +5,11 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
-import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -71,6 +75,10 @@ public class Channel extends AbstractChannel {
 
     public boolean invite(User user) {
         return this.invited.add(user);
+    }
+
+    public boolean invite(Collection<User> user) {
+        return this.invited.addAll(user);
     }
 
     public boolean unInvite(User user) {
