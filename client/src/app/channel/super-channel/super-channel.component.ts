@@ -2,6 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, ParamMap} from '@angular/router';
 import {ChannelService} from '../channel.service';
 import {Channel} from '../Channel';
+import {allUsers} from '../../data/user/user.queries';
+import {UserService} from '../../data/user/user.service';
+import {delay} from 'rxjs/operators';
+import {MatDialog, MatDialogConfig, MatDialogRef} from '@angular/material';
+import {UserAddDialogComponent} from './user-add-dialog/user-add-dialog.component';
+import {User} from '../../data/user/user';
 
 @Component({
   selector: 'app-super-channel',
@@ -11,20 +17,40 @@ import {Channel} from '../Channel';
 export class SuperChannelComponent implements OnInit {
   private channel: Channel;
   private loading = true;
+  private dialogConfig = new MatDialogConfig();
 
-  constructor(private route: ActivatedRoute, private channelService: ChannelService) {
+  constructor(private route: ActivatedRoute,
+              private channelService: ChannelService,
+              private userService: UserService,
+              private dialog: MatDialog) {
   }
 
   ngOnInit() {
+    this.loadChannel();
+  }
+
+  private loadChannel() {
     this.route.paramMap.subscribe(
-      ((params: ParamMap) => {
+      (params: ParamMap) => {
         const id: number = +params.get('id');
         this.channelService.getById(id).subscribe(channel => {
             this.channel = channel;
             this.loading = false;
           }
         );
-      }));
+      });
   }
 
+  inviteUser() {
+    this.dialogConfig.data = {currentUsers: this.channel.invited};
+    const dialogRef: MatDialogRef<UserAddDialogComponent, User[]> = this.dialog.open(UserAddDialogComponent, this.dialogConfig);
+    dialogRef.afterClosed().subscribe(dialogResult => {
+      if (dialogResult && dialogResult.length > 0) {
+        this.channelService.invite(this.channel.id, dialogResult).subscribe(queryResult => {
+          console.log(queryResult);
+          this.loadChannel();
+        });
+      }
+    });
+  }
 }

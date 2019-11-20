@@ -11,10 +11,11 @@ import {
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById,
+  getChannelById, InviteUsers, inviteUsers,
   updateChannel,
   UpdateChannel
 } from './channel.queries';
+import {User} from '../data/user/user';
 
 @Injectable({
   providedIn: 'root'
@@ -55,11 +56,22 @@ export class ChannelService {
   }
 
   public getById(id: number) {
-    return  this.apollo.query<ChannelById>({
+    return this.apollo.query<ChannelById>({
       query: getChannelById,
       variables: {id}
     }).pipe(
       map(result => result.data.channelById)
+    );
+  }
+
+  public invite(channelId, users: User[]) {
+    const usernames = users.map(user => user.username);
+
+    return this.apollo.mutate<InviteUsers>({
+      mutation: inviteUsers,
+      variables: {channelId, usernames}
+    }).pipe(
+      map(result => result.data.inviteUsers)
     );
   }
 }

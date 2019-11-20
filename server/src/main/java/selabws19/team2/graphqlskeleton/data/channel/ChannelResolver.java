@@ -11,9 +11,12 @@ import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * ChannelResolver bridges between persistence and graphql for channel
+ *
  * @author Oskar Neuhuber
  */
 @Component
@@ -25,7 +28,8 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public ChannelResolver(
             ChannelService channelService,
             UserService userService
-    ) {
+    )
+    {
         this.channelService = channelService;
         this.userService = userService;
     }
@@ -48,11 +52,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
             newChannel.setIsPublic(channel.getIsPublic());
             newChannel.setCreator(creator);
             newChannel.addModerator(creator);
-            try{
+            try {
                 Channel savedChannel = channelService.save(newChannel);
                 logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
                 return savedChannel;
-            }catch (AccessDeniedException e){
+            } catch (AccessDeniedException e) {
                 logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.getUsername(), channel.getName());
                 return null;
             }
@@ -62,7 +66,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
-    public Channel channelById(Integer id){
+    public Channel channelById(Integer id) {
         return channelService.load(id);
     }
 
@@ -73,11 +77,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
             Channel editChannel = channelService.load(channel.getId());
             editChannel.rename(channel.getName());
             editChannel.setIsPublic(channel.getIsPublic());
-            try{
+            try {
                 Channel savedChannel = channelService.save(editChannel);
                 logger.info("Channel '{}' updated by '{}'", channel.getName(), creator.getUsername());
                 return savedChannel;
-            }catch (AccessDeniedException e){
+            } catch (AccessDeniedException e) {
                 logger.info("'{}' tried to update channel '{}' with insufficient rights", creator.getUsername(), channel.getName());
                 return null;
             }
@@ -90,7 +94,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public boolean deleteChannel(int id) {
         Channel toDelete = channelService.load(id);
         User currentUser = userService.loadAuthenticated();
-        if (toDelete!=null && toDelete.getModerators().contains(currentUser)) {
+        if (toDelete != null && toDelete.getModerators().contains(currentUser)) {
             try {
                 channelService.delete(toDelete);
                 logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
@@ -102,6 +106,18 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         } else {
             logger.info("'{}' tried to delete channel '{}'", currentUser.getUsername(), id);
             return false;
+        }
+    }
+
+    public boolean inviteUsers(int channelId, List<String> usernames) {
+        try {
+            Channel channel = channelService.load(channelId);
+            Set<User> users = usernames.stream().map(userService::load).collect(Collectors.toSet());
+            if (channel.invite(users)) {
+                return channelService.save(channel) != null;
+            } else return false;
+        } catch (Exception e) {
+            throw e;
         }
     }
 }
