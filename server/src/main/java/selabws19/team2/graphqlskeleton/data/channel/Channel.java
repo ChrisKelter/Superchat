@@ -4,6 +4,7 @@ import org.checkerframework.common.aliasing.qual.Unique;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
+import selabws19.team2.graphqlskeleton.data.message.Message;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import javax.persistence.*;
@@ -38,6 +39,9 @@ public class Channel {
 
     @ManyToMany(fetch=FetchType.EAGER)
     private Set<User> users;
+
+    @OneToMany(fetch=FetchType.EAGER)
+    private Set<Message> messages;
 
     public int getId() {
         return id;
@@ -81,5 +85,13 @@ public class Channel {
 
     public void setIsPublic(boolean aPublic) {
         isPublic = aPublic;
+    }
+
+    public Set<Message> getMessages() {
+        return messages;
+    }
+
+    public void setMessages(Set<Message> messages) {
+        this.messages = messages;
     }
 }

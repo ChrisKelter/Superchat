@@ -19,7 +19,6 @@ public class Message {
     @ManyToOne
     private User creator;
 
-
     public int getId() {
         return id;
     }

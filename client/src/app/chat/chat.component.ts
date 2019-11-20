@@ -2,7 +2,7 @@ import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
-import {Channel} from '../channel/Channel';
+import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
 
@@ -14,6 +14,7 @@ import {AuthService} from '../authentication/auth.service';
 export class ChatComponent implements OnInit, OnChanges {
 
   selectedChannel: Channel;
+  tableSource: MatTableDataSource<Message>;
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
@@ -22,6 +23,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   constructor(private channelService: ChannelService, private authService: AuthService) {
     this.dataSource = new MatTableDataSource();
+    this.tableSource = new MatTableDataSource();
   }
 
   ngOnInit() {
@@ -48,8 +50,15 @@ export class ChatComponent implements OnInit, OnChanges {
     }
   }
 
-  onSelect(channel:Channel): void{
+  onSelect(channel: Channel): void {
     this.selectedChannel = channel;
+    this.loadMessagesFromSelectedChannel();
+  }
+
+  private loadMessagesFromSelectedChannel() {
+    this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
+      this.tableSource.data = messages;
+    });
   }
 
 }

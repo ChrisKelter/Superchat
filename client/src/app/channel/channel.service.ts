@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
-import {Channel} from './Channel';
+import {Channel, Message} from './Channel';
 import {map} from 'rxjs/operators';
 import {
   AllChannels,
@@ -11,7 +11,9 @@ import {
   deleteChannel,
   getAllChannels,
   updateChannel,
-  UpdateChannel
+  UpdateChannel,
+  AllMessagesFromChannel,
+  getAllMessagesFromChannel,
 } from './channel.queries';
 
 @Injectable({
@@ -50,6 +52,13 @@ export class ChannelService {
       mutation: updateChannel,
       variables: {channel}
     }).pipe(map(res => res.data.updateChannel));
+  }
+
+  public getAllMessagesFromChannel(id: number): Observable<Message[]> {
+    return this.apollo.query<AllMessagesFromChannel>({
+      query: getAllMessagesFromChannel,
+      variables: {id}
+    }).pipe(map(result => result.data.allMessagesFromChannel));
   }
 }
 

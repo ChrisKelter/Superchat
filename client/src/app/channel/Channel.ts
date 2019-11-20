@@ -10,5 +10,11 @@ export class Channel {
 }
 
 export class Message {
-  // TODO
+  id: number;
+  text: string;
+  timestamp: string;
+  creator: User;
 }
+
+
+

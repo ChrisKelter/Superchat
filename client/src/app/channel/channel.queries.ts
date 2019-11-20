@@ -1,4 +1,4 @@
-import {Channel} from './Channel';
+import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
 
 export interface AllChannels {
@@ -59,6 +59,24 @@ export const updateChannel = gql`
       isPublic
     }
   }
+`;
+
+
+export interface AllMessagesFromChannel {
+  allMessagesFromChannel: Message[];
+}
+
+export const getAllMessagesFromChannel = gql`
+    query allMessagesFromChannel($id:ID){
+        allMessagesFromChannel(id:$id){
+            id
+            text
+            timestamp
+            creator{
+                username
+            }
+        }
+    }
 `;
 
 

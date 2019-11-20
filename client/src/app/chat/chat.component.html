@@ -21,16 +21,29 @@
     <mat-paginator *ngIf="dataSource.data.length>5" [pageSizeOptions]="[5, 10, 20]"
                    showFirstLastButtons></mat-paginator>
   </div>
+
+  <div *ngIf="selectedChannel">
+    <h1>{{selectedChannel.name}}</h1>
+
+    <div class="table-container">
+      <table mat-table [dataSource]="tableSource" matSort>
+        <!-- Channel Name Column -->
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
+          <td mat-cell *matCellDef="let message" (click)="onSelect(message)"> {{message.text}}</td>
+        </ng-container>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+      <mat-paginator *ngIf="dataSource.data.length>5" [pageSizeOptions]="[5, 10, 20]"
+                     showFirstLastButtons></mat-paginator>
+    </div>
+
+
+  </div>
+
 </div>
 
-<div *ngIf="selectedChannel">
-  <h1>{{selectedChannel.name}}</h1>
 
-  <li *ngFor="let message of selectedChannel.messages">
-    <span class="badge">{{message.content}}</span> {{message.content}}
-  </li>
-
-</div>
 
 
 
