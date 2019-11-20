@@ -7,6 +7,7 @@ type Query {
     channelByName(name:String):Channel
     allChannels: [Channel]
     sendTestMail: Boolean
+    allTags: [Tag]
     allMessagesFromChannel(id:ID):[Message]
 }
 
@@ -23,6 +24,11 @@ type Message {
     text: String
     timestamp: String
     creator: User
+}
+
+type Tag{
+    id: ID
+    name: String
 }
 
 input ChannelInput {

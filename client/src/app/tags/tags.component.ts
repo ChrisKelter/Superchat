@@ -1,6 +1,8 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {Tag} from '../tags/Tag';
-import {TAGS} from './mock-tags';
+import {TagService} from './tag.service';
+import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+
 
 @Component({
   selector: 'app-tags',
@@ -9,11 +11,27 @@ import {TAGS} from './mock-tags';
 })
 
 export class TagsComponent implements OnInit {
-  tags = TAGS;
-  selectedTag: Tag;
 
-  constructor() { }
+  dataSource: MatTableDataSource<Tag>;
+  displayedColumns = ['name'];
+  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
+
+  constructor( private tagService: TagService) {
+    this.dataSource = new MatTableDataSource();
+  }
 
   ngOnInit() {
+    this.loadTags();
   }
+
+  public loadTags() {
+    this.tagService.getAll().subscribe(tags => {
+      this.dataSource.data = tags;
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
+    });
+  }
+
+
 }
