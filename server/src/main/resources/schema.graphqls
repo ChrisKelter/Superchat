@@ -25,8 +25,8 @@ input ChannelInput {
 type Mutation {
     login(username: String!, password: String!): AuthData
     refreshAccessToken(refreshToken: String!): AuthData
-    createUser(input: UserInput): User
-    updateUser(input: UserInput): User
+    createUser(input: UserInput, avatar: Upload): User
+    updateUser(input: UserInput, avatar: Upload): User
     deleteUser(username: String): Boolean
     createChannel(input:ChannelInput):Channel
     updateChannel(input:ChannelInput):Channel

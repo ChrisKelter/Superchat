@@ -49,8 +49,8 @@ export interface CreateUser {
 }
 
 export const createUser = gql`
-      mutation createUser($user:UserInput){
-        createUser(input: $user) {
+      mutation createUser($user:UserInput, $avatar: Upload){
+        createUser(input: $user, avatar: $avatar) {
          username
          firstName
          lastName
@@ -66,8 +66,8 @@ export interface UpdateUser {
 }
 
 export const updateUser = gql`
-      mutation updateUser($user:UserInput){
-        updateUser(input: $user) {
+      mutation updateUser($user:UserInput, $avatar: Upload){
+        updateUser(input: $user, avatar: $avatar) {
          username
          firstName
          lastName

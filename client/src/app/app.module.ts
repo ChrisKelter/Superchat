@@ -34,6 +34,8 @@ import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
+import {FileInputConfig, MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
+import {materialFileInputConfig} from './app.config';
 
 @NgModule({
   declarations: [
@@ -70,7 +72,8 @@ import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/mana
     ReactiveFormsModule,
     MatSelectModule,
     MatPaginatorModule,
-    MatSortModule
+    MatSortModule,
+    MaterialFileInputModule
   ],
   providers: [
     AuthGuardService,
@@ -79,7 +82,11 @@ import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/mana
       useClass: TokenInterceptor,
       multi: true
     },
-    AuthService
+    AuthService,
+    {
+      provide: NGX_MAT_FILE_INPUT_CONFIG,
+      useValue: materialFileInputConfig
+    }
   ],
   bootstrap: [AppComponent],
   entryComponents: [
