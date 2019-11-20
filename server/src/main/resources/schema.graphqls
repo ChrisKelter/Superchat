@@ -49,6 +49,17 @@ type Mutation {
     testMultiFilesUpload(files: [Upload!]!): Boolean
 }
 
+type SubscriptionResolver {
+    messages: MessageUpdate!
+}
+
+
+type MessageUpdate {
+    id: ID
+    text : String
+    timestamp : String
+    creator : String
+}
 
 type User {
     username: ID!

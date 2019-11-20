@@ -33,6 +33,9 @@ dependencies {
 	// mail
 	compile group: 'org.springframework.boot', name: 'spring-boot-starter-mail', version: '2.2.1.RELEASE'
 
+	//Reactivex
+	compile 'io.reactivex.rxjava2:rxjava:2.2.0'
+
 	testImplementation('org.springframework.boot:spring-boot-starter-test') {
 		exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}

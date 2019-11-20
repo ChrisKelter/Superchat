@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.authentication.AuthenticationResolver;
 import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
+import selabws19.team2.graphqlskeleton.data.channel.SubscriptionResolver;
 import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
 import selabws19.team2.graphqlskeleton.data.user.UserResolver;
 
@@ -34,19 +35,22 @@ public class GraphQLProvider {
     private final ChannelResolver channelResolver;
     private final TestResolver testResolver;
     private final TagResolver tagResolver;
+    private final SubscriptionResolver subscriptionResolver;
 
     public GraphQLProvider(
             UserResolver userResolver,
             AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
             TestResolver testResolver,
-            TagResolver tagResolver
+            TagResolver tagResolver,
+            SubscriptionResolver subscriptionResolver
     ) {
         this.userResolver = userResolver;
         this.authenticationResolver = authenticationResolver;
         this.channelResolver = channelResolver;
         this.testResolver = testResolver;
         this.tagResolver = tagResolver;
+        this.subscriptionResolver = subscriptionResolver;
     }
 
     @Bean
@@ -71,7 +75,8 @@ public class GraphQLProvider {
                         authenticationResolver,
                         channelResolver,
                         tagResolver,
-                        testResolver
+                        testResolver,
+                        subscriptionResolver
                 )
                 .build()
                 .makeExecutableSchema();
