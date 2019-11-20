@@ -42,7 +42,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public Channel createChannel(Channel channel) {
         User creator = userService.loadAuthenticated();
 
-        if (!channelService.exists(channel.getName())) {
+        if (!channelService.exists(channel.getId())) {
             Channel newChannel = new Channel();
             newChannel.rename(channel.getName());
             newChannel.setIsPublic(channel.getIsPublic());

@@ -84,13 +84,15 @@ export class UserService {
   /**
    * Sends request to add specific user and returns new user object if saving was successful
    * @param user to add
+   * @param avatar to upload
    * @return Observable<User>
    */
-  public addUser(user: User) {
+  public addUser(user: User, avatar: File) {
     return this.apollo
       .mutate<CreateUser>({
         mutation: createUser,
-        variables: {user}
+        variables: {user, avatar},
+        context: {useMultipart: true}
       }).pipe(map(res => {
         return res.data.createUser;
       }));
@@ -99,13 +101,15 @@ export class UserService {
   /**
    * Sends request to update specific user and returns updated user if saving was successful
    * @param user to update
+   * @param avatar to upload
    * @return Observable<User>
    */
-  public editUser(user: User) {
+  public editUser(user: User, avatar: File) {
+    console.log(avatar);
     return this.apollo
       .mutate<UpdateUser>({
         mutation: updateUser,
-        variables: {user}
+        variables: {user, avatar}
       }).pipe(map(res => {
         return res.data.updateUser;
       }));

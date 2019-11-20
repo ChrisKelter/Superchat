@@ -2,13 +2,17 @@ package selabws19.team2.graphqlskeleton.data.user;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
+import graphql.schema.DataFetchingEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.data.StorageService;
 
+import javax.servlet.http.Part;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,11 +24,20 @@ import java.util.List;
 @Component
 public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolver {
     private final Logger logger = LoggerFactory.getLogger(UserResolver.class);
-    @Autowired
-    private UserService userService;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    private final StorageService storageService;
+    private final UserService userService;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserResolver(
+            UserService userService,
+            PasswordEncoder passwordEncoder,
+            StorageService storageService
+    ) {
+        this.userService = userService;
+        this.passwordEncoder = passwordEncoder;
+        this.storageService = storageService;
+    }
 
     public User authUser() {
         return userService.loadAuthenticated();
@@ -38,7 +51,9 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
         return new ArrayList<>(userService.getAllUsers());
     };
 
-    public User createUser(User user) {
+    public User createUser(User user, Part tmp, DataFetchingEnvironment env) {
+        Part avatar = env.getArgument("avatar");
+        System.out.println(avatar);
         if (!userService.usernameExists(user.getUsername())) {
             User createUser = new User();
             createUser.setUsername(user.getUsername());
@@ -56,9 +71,21 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
         }
     };
 
-    public User updateUser(User user) {
+    public User updateUser(User user, Part tmp, DataFetchingEnvironment env) {
+        Part avatar = env.getArgument("avatar");
         if (userService.usernameExists(user.getUsername())) {
             User updateUser = userService.load(user.getUsername());
+
+            // save avatar if uploaded
+            if(avatar != null) {
+                try {
+                    String fileName = storageService.store(avatar);
+                    updateUser.setAvatar(fileName);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
             updateUser.setFirstName(user.getFirstName());
             updateUser.setLastName(user.getLastName());
             updateUser.setEnabled(user.isEnabled());

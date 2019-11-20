@@ -36,6 +36,8 @@ import {ChannelListComponent} from './channel/channel-list/channel-list.componen
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
 import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
 import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
+import {FileInputConfig, MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
+import {materialFileInputConfig} from './app.config';
 
 @NgModule({
   declarations: [
@@ -75,6 +77,7 @@ import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular
     MatPaginatorModule,
     MatSortModule,
     MatProgressSpinnerModule,
+    MaterialFileInputModule,
     MatListModule,
     MatRippleModule
   ],
@@ -85,7 +88,11 @@ import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular
       useClass: TokenInterceptor,
       multi: true
     },
-    AuthService
+    AuthService,
+    {
+      provide: NGX_MAT_FILE_INPUT_CONFIG,
+      useValue: materialFileInputConfig
+    }
   ],
   bootstrap: [AppComponent],
   entryComponents: [

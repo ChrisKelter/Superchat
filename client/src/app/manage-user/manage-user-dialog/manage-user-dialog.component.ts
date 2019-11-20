@@ -16,15 +16,6 @@ import {AuthService} from '../../authentication/auth.service';
   styleUrls: ['./manage-user-dialog.component.css']
 })
 export class ManageUserDialogComponent implements OnInit {
-  userFormGroup: FormGroup;
-  roles = Object.values(UserRole).filter(r => isNaN(Number(r)));
-  user: User;
-  newUser: boolean;
-
-  dialogResult = {
-    success: false,
-    user: null
-  };
 
 
   constructor(private dialogRef: MatDialogRef<ManageUserDialogComponent>,
@@ -41,13 +32,23 @@ export class ManageUserDialogComponent implements OnInit {
       enabled: [this.user.enabled, Validators.required],
       firstName: [this.user.firstName, Validators.required],
       lastName: [this.user.lastName, Validators.required],
-      roles: [this.user.roles, Validators.required]
+      roles: [this.user.roles, Validators.required],
+      avatar: [undefined]
     });
 
     if (!this.newUser) {
       this.userFormGroup.get('username').disable();
     }
   }
+  userFormGroup: FormGroup;
+  roles = Object.values(UserRole).filter(r => isNaN(Number(r)));
+  user: User;
+  newUser: boolean;
+
+  dialogResult = {
+    success: false,
+    user: null
+  };
 
   ngOnInit() {
   }
@@ -64,9 +65,10 @@ export class ManageUserDialogComponent implements OnInit {
     this.user.lastName = this.userFormGroup.get('lastName').value;
     this.user.roles = this.userFormGroup.get('roles').value;
     this.user.enabled = this.userFormGroup.get('enabled').value;
+    const avatar = this.getFile(this.userFormGroup.get('avatar').value);
 
     if (this.newUser) {
-      this.userService.addUser(this.user).subscribe(resUser => {
+      this.userService.addUser(this.user, avatar).subscribe(resUser => {
         if (resUser) {
           this.dialogResult.success = true;
           this.dialogResult.user = resUser;
@@ -74,7 +76,7 @@ export class ManageUserDialogComponent implements OnInit {
         this.dialogRef.close(this.dialogResult);
       });
     } else {
-      this.userService.editUser(this.user).subscribe(resUser => {
+      this.userService.editUser(this.user, avatar).subscribe(resUser => {
         if (resUser) {
           this.dialogResult.success = true;
           this.dialogResult.user = resUser;
@@ -85,6 +87,9 @@ export class ManageUserDialogComponent implements OnInit {
         this.dialogRef.close(this.dialogResult);
       });
     }
+  }
+  private getFile(inputFile): File {
+    return inputFile === null ? null : inputFile._files[0];
   }
 
   /**

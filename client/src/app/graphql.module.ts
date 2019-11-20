@@ -3,11 +3,28 @@ import {APOLLO_OPTIONS, ApolloModule} from 'apollo-angular';
 import {HttpLink, HttpLinkModule} from 'apollo-angular-link-http';
 import {InMemoryCache} from 'apollo-cache-inmemory';
 import {HttpClientModule} from '@angular/common/http';
+import { createUploadLink } from 'apollo-upload-client';
+import {ApolloLink} from 'apollo-link';
+import {AuthService} from './authentication/auth.service';
+import {ACCESS_TOKEN} from './app.config';
+
+
 
 /**
  * Entry point of GraphQL server
  */
 const uri = 'http://localhost:8080/graphql';
+
+function isUpload(operation) {
+  if (operation.variables) {
+    for (const key in operation.variables) {
+      if (operation.variables[key] instanceof FileList || operation.variables[key] instanceof File) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
 
 
 /**
@@ -15,15 +32,36 @@ const uri = 'http://localhost:8080/graphql';
  * @param httpLink for apollo client
  */
 export function createApollo(httpLink: HttpLink) {
+  const accessToken = sessionStorage.getItem(ACCESS_TOKEN);
+  let option;
+  if (accessToken) {
+    option = {
+      uri,
+      headers: {
+        Authorization: 'Bearer ' + accessToken
+      }
+    };
+  } else {
+    option = { uri };
+  }
+
+  const newLink = ApolloLink.split(
+    operation => {
+      return isUpload(operation);
+    },
+    createUploadLink(option),
+    httpLink.create({uri})
+  );
+
   return {
-    link: httpLink.create({uri}),
+    link: newLink,
     cache: new InMemoryCache(),
     // globally disable cache (https://stackoverflow.com/questions/47879016/how-to-disable-cache-in-apollo-link-or-apollo-client)
     defaultOptions: {
       query: {
         fetchPolicy: 'network-only'
       }
-    }
+    },
   };
 }
 
@@ -34,10 +72,13 @@ export function createApollo(httpLink: HttpLink) {
   exports: [ApolloModule, HttpLinkModule, HttpClientModule],
   providers: [
     {
+      provide: AuthService,
+    },
+    {
       provide: APOLLO_OPTIONS,
       useFactory: createApollo,
       deps: [HttpLink],
-    },
+    }
   ],
 })
 export class GraphQLModule {

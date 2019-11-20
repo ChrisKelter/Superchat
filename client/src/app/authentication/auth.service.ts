@@ -6,9 +6,7 @@ import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
 import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
 import {UserRole} from '../data/user/user';
-
-const ACCESS_TOKEN = 'access_token';
-const REFRESH_TOKEN = 'refresh_token';
+import {ACCESS_TOKEN, REFRESH_TOKEN} from '../app.config';
 
 /**
  * Service for Authentication

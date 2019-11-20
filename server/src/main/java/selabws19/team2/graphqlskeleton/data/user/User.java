@@ -19,6 +19,7 @@ public class User {
     private String password;
     private String firstName;
     private String lastName;
+    private String avatar;
     private boolean enabled;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
@@ -29,6 +30,14 @@ public class User {
     @CollectionTable(name = "User_UserRole")
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
+
+    public String getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
+    }
 
     public void setUsername(String username) {
         this.username = username;
