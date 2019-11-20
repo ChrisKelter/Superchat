@@ -45,6 +45,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 //Permit access for all to error pages
                 .antMatchers("/error/**")
                 .permitAll()
+                //permit access to files
+                .antMatchers("/file/**").permitAll()
                 //Permit access  graphql
                 .antMatchers("/graphql/**").permitAll()
                 .anyRequest().authenticated();

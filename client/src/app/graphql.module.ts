@@ -4,7 +4,7 @@ import {HttpLink, HttpLinkModule} from 'apollo-angular-link-http';
 import {InMemoryCache} from 'apollo-cache-inmemory';
 import {HttpClientModule} from '@angular/common/http';
 import { createUploadLink } from 'apollo-upload-client';
-import {ApolloLink} from 'apollo-link';
+import {ApolloLink, concat} from 'apollo-link';
 import {AuthService} from './authentication/auth.service';
 import {ACCESS_TOKEN} from './app.config';
 
@@ -26,30 +26,28 @@ function isUpload(operation) {
   return false;
 }
 
-
 /**
  * Creates apollo client
  * @param httpLink for apollo client
  */
 export function createApollo(httpLink: HttpLink) {
-  const accessToken = sessionStorage.getItem(ACCESS_TOKEN);
-  let option;
-  if (accessToken) {
-    option = {
-      uri,
-      headers: {
-        Authorization: 'Bearer ' + accessToken
-      }
-    };
-  } else {
-    option = { uri };
-  }
+  const authMiddleware = new ApolloLink((req, next) => {
+    const accessToken = sessionStorage.getItem(ACCESS_TOKEN);
+    if (accessToken) {
+      req.setContext({
+        headers: {
+          Authorization: `Bearer ` + accessToken,
+        }
+      });
+    }
+    return next(req);
+  });
 
   const newLink = ApolloLink.split(
     operation => {
       return isUpload(operation);
     },
-    createUploadLink(option),
+    concat(authMiddleware, createUploadLink({uri})),
     httpLink.create({uri})
   );
 

@@ -5,11 +5,10 @@ import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import graphql.schema.DataFetchingEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.StorageService;
+import selabws19.team2.graphqlskeleton.data.file.StorageService;
 
 import javax.servlet.http.Part;
 import java.io.IOException;
