@@ -80,3 +80,20 @@ export const getAllMessagesFromChannel = gql`
 `;
 
 
+export interface MessageForChannel {
+  messageForChannel: Message;
+}
+
+export const createMessageForChannel = gql`
+    mutation messageForChannel($message:MessageInput, $id:ID){
+        messageForChannel(input:$message,id:$id){
+            id
+            text
+            timestamp
+            creator {
+                username
+            }
+        }
+    }
+`;
+

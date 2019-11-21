@@ -13,7 +13,7 @@ import {
   updateChannel,
   UpdateChannel,
   AllMessagesFromChannel,
-  getAllMessagesFromChannel,
+  getAllMessagesFromChannel, MessageForChannel, createMessageForChannel,
 } from './channel.queries';
 
 @Injectable({
@@ -59,6 +59,13 @@ export class ChannelService {
       query: getAllMessagesFromChannel,
       variables: {id}
     }).pipe(map(result => result.data.allMessagesFromChannel));
+  }
+
+  public sendMessage(message: Message, id: number){
+    return this.apollo.mutate<MessageForChannel>({
+      mutation: createMessageForChannel,
+      variables: {message, id}
+    }).pipe(map(result => result.data.messageForChannel));
   }
 }
 

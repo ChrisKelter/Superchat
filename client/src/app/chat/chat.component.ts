@@ -13,6 +13,7 @@ import {AuthService} from '../authentication/auth.service';
 })
 export class ChatComponent implements OnInit, OnChanges {
 
+  message: Message;
   selectedChannel: Channel;
   tableSource: MatTableDataSource<Message>;
 
@@ -48,6 +49,10 @@ export class ChatComponent implements OnInit, OnChanges {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
+  }
+
+  sendMessage() {
+    this.channelService.sendMessage(this.message, this.selectedChannel.id);
   }
 
   onSelect(channel: Channel): void {
