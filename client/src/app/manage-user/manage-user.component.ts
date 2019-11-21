@@ -68,7 +68,7 @@ export class ManageUserComponent implements OnInit {
 
     const dialogRef = this.dialog.open(ManageUserDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
-      if (saveResult.success) {
+      if (saveResult && saveResult.success) {
         this.dataSource.data.push(saveResult.user);
         this.dataSource._updateChangeSubscription();
         this.snackBar.open('Added new user successfully', '', this.snackBackConfig);
