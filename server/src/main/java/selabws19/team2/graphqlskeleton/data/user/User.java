@@ -1,10 +1,11 @@
 package selabws19.team2.graphqlskeleton.data.user;
 
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
+import org.hibernate.annotations.*;
 import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 
 import javax.persistence.*;
+import javax.persistence.CascadeType;
+import javax.persistence.Entity;
 import java.util.Set;
 
 /**
@@ -12,6 +13,8 @@ import java.util.Set;
  * @author Christopher Kelter
  */
 @Entity
+@SQLDelete(sql = "UPDATE USER SET deleted = true WHERE username = ?", check = ResultCheckStyle.COUNT)
+@Where(clause = "deleted = false")
 public class User {
     @Id
     @Column(length = 20)
@@ -20,9 +23,16 @@ public class User {
     private String firstName;
     private String lastName;
     private String avatar;
+    private String email;
+    private String phone;
+    private String office;
+    @ManyToOne
+    private Department department;
     private boolean enabled;
+    @Column(columnDefinition = "boolean default false", nullable = false)
+    private boolean deleted;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.REMOVE)
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private RefreshToken refreshToken;
 
     @Fetch(FetchMode.SELECT)
@@ -83,12 +93,48 @@ public class User {
         return roles;
     }
 
-    public String[] getRolesStringArray() {
-        return roles.stream().map(Enum::toString).toArray(String[]::new);
-    }
-
     public void setRoles(Set<UserRole> roles) {
         this.roles = roles;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getOffice() {
+        return office;
+    }
+
+    public void setOffice(String office) {
+        this.office = office;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 
     @Override

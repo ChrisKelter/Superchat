@@ -27,15 +27,18 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
     private final StorageService storageService;
     private final UserService userService;
     private final PasswordEncoder passwordEncoder;
+    private final DepartmentService departmentService;
 
     public UserResolver(
             UserService userService,
             PasswordEncoder passwordEncoder,
-            StorageService storageService
+            StorageService storageService,
+            DepartmentService departmentService
     ) {
         this.userService = userService;
         this.passwordEncoder = passwordEncoder;
         this.storageService = storageService;
+        this.departmentService = departmentService;
     }
 
     public User authUser() {
@@ -55,6 +58,28 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
         System.out.println(avatar);
         if (!userService.usernameExists(user.getUsername())) {
             User createUser = new User();
+
+            // save avatar if uploaded
+            if(avatar != null) {
+                try {
+                    String fileName = storageService.store(avatar);
+                    createUser.setAvatar(fileName);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            //create department if no exists add assign to user
+            if (!departmentService.exists(user.getDepartment())) {
+                Department newDepartment = new Department();
+                newDepartment.setName(user.getDepartment().getName());
+                newDepartment = departmentService.save(newDepartment);
+                createUser.setDepartment(newDepartment);
+            } else {
+                createUser.setDepartment(user.getDepartment());
+            }
+            createUser.setOffice(user.getOffice());
+            createUser.setPhone(user.getPhone());
             createUser.setUsername(user.getUsername());
             createUser.setFirstName(user.getFirstName());
             createUser.setLastName(user.getLastName());
@@ -74,6 +99,7 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
         Part avatar = env.getArgument("avatar");
         if (userService.usernameExists(user.getUsername())) {
             User updateUser = userService.load(user.getUsername());
+            Department oldDepartment = updateUser.getDepartment();
 
             // save avatar if uploaded
             if(avatar != null) {
@@ -85,6 +111,18 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
                 }
             }
 
+            //create department if no exists add assign to user
+            if (!departmentService.exists(user.getDepartment())) {
+                Department newDepartment = new Department();
+                newDepartment.setName(user.getDepartment().getName());
+                newDepartment = departmentService.save(newDepartment);
+                updateUser.setDepartment(newDepartment);
+            } else {
+                updateUser.setDepartment(user.getDepartment());
+            }
+
+            updateUser.setOffice(user.getOffice());
+            updateUser.setPhone(user.getPhone());
             updateUser.setFirstName(user.getFirstName());
             updateUser.setLastName(user.getLastName());
             updateUser.setEnabled(user.isEnabled());
@@ -93,6 +131,12 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
             }
 
             User savedUser = userService.save(updateUser);
+
+            // if department has changed
+            if(oldDepartment != null && !oldDepartment.equals(updateUser.getDepartment())) {
+                // delete department if it is not assigned to other users
+                departmentService.delete(oldDepartment);
+            }
             try {
                 return userService.setRoles(savedUser, user.getRoles());
             } catch (AccessDeniedException e) {
@@ -101,7 +145,11 @@ public class UserResolver implements GraphQLQueryResolver, GraphQLMutationResolv
         } else {
             return null;    //user does not exist
         }
-    };
+    }
+
+    public List<Department> allDepartments() {
+        return this.departmentService.getAllDepartments();
+    }
 
     public boolean deleteUser(String username) {
         User user = userService.load(username);

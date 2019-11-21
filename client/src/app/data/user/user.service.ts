@@ -4,6 +4,8 @@ import {Observable} from 'rxjs';
 import {User} from './user';
 import {map} from 'rxjs/operators';
 import {
+  allDepartments,
+  AllDepartments,
   allUsers,
   AllUsers,
   AuthUser,
@@ -17,6 +19,7 @@ import {
   userByName,
   UserByUsername
 } from './user.queries';
+import {Department} from './department';
 
 /**
  * Services for sending requests to retrieve and manipulate user data
@@ -128,5 +131,21 @@ export class UserService {
       }).pipe(map(res => {
         return res.data.deleteUser;
       }));
+  }
+
+  /**
+   * Retrieve all departments
+   * @return Observable<Department[]>
+   */
+  public getAllDepartments(): Observable<Department[]> {
+    return this.apollo
+      .query<AllDepartments>({
+        query: allDepartments,
+      })
+      .pipe(
+        map(result => {
+          return Object.assign([new Department()], result.data.allDepartments);
+        })
+      );
   }
 }

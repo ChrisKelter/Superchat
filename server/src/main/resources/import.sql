@@ -1,3 +1,8 @@
+-- test departments
+insert into department (id, name) values (-1, 'accounting')
+insert into department (id, name) values (-2, 'purchasing')
+insert into department (id, name) values (-3, 'administrative accounting')
+
 -- Random Testusers generated on https://www.generatedata.com/
 insert into user (username,enabled,first_name,last_name,password) values ('BasilPotter','true','Basil','Potter','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('AprilCross','true','April','Cross','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('KeelieTorres','true','Keelie','Torres','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('AlmaRodgers','true','Alma','Rodgers','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('GarethFrost','true','Gareth','Frost','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('ChelseaRose','true','Chelsea','Rose','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('LevPena','true','Lev','Pena','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('RaymondEspinoza','true','Raymond','Espinoza','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('MollieCaldwell','true','Mollie','Caldwell','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('NathanMccoy','true','Nathan','Mccoy','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S');
 Insert into user_user_role select username, 'CHANNEL_EDITOR' from user;

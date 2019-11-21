@@ -1,9 +1,7 @@
 <div *ngIf="!authService.isAuthenticated()">
   <mat-toolbar color="primary">
-    <h1>GraphQL Skeleton</h1>
+    <h1>Superchat</h1>
   </mat-toolbar>
   <router-outlet></router-outlet>
 </div>
-
-
 <app-menu *ngIf="authService.isAuthenticated()"></app-menu>

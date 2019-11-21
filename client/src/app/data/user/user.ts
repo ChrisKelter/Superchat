@@ -3,6 +3,8 @@
  * @author Christopher Kelter
  * @version 1.0
  */
+import {Department} from './department';
+
 export class User {
   username: string;
   roles: UserRole[];
@@ -11,6 +13,9 @@ export class User {
   enabled: boolean;
   password: string;
   avatar: string;
+  department: Department;
+  phone: string;
+  office: string;
 }
 
 export enum UserRole {

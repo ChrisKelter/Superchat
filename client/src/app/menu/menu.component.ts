@@ -6,7 +6,7 @@ import {User} from '../data/user/user';
 import {AuthService} from '../authentication/auth.service';
 import {UserService} from '../data/user/user.service';
 import {Router} from '@angular/router';
-import {SERVER_URL} from '../app.config';
+import {DEFAULT_PROFIL_IMG, SERVER_URL} from '../app.config';
 
 @Component({
   selector: 'app-menu',
@@ -23,7 +23,7 @@ export class MenuComponent implements OnInit {
 
 
   currentUser: User;
-  avatar;
+  avatar = DEFAULT_PROFIL_IMG;
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -37,7 +37,9 @@ export class MenuComponent implements OnInit {
     this.addStyleForMenu();
     this.userService.getCurrentUser().subscribe(res => {
       this.currentUser = res;
-      this.avatar = SERVER_URL + '/file/' + this.currentUser.avatar;
+      if (this.currentUser.avatar) {
+        this.avatar = SERVER_URL + '/file/' + this.currentUser.avatar;
+      }
     });
   }
 

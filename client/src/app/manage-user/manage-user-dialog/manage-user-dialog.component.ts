@@ -4,6 +4,9 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {User, UserRole} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
 import {AuthService} from '../../authentication/auth.service';
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
+import {Department} from '../../data/user/department';
 
 /**
  * Dialog for adding and updating user data
@@ -26,6 +29,11 @@ export class ManageUserDialogComponent implements OnInit {
   ) {
     this.user = Object.assign(new User(), this.data.user);
     this.newUser = this.data.newUser;
+
+    if (!this.user.department) {
+      this.user.department = new Department();
+    }
+
     this.userFormGroup = this.formBuilder.group({
       username: [this.user.username, Validators.compose([this.newUser ? Validators.required : null])],
       password: [undefined, Validators.compose([this.newUser ? Validators.required : null])],
@@ -33,7 +41,10 @@ export class ManageUserDialogComponent implements OnInit {
       firstName: [this.user.firstName, Validators.required],
       lastName: [this.user.lastName, Validators.required],
       roles: [this.user.roles, Validators.required],
-      avatar: [undefined]
+      avatar: [undefined],
+      department: [this.user.department.name, Validators.required],
+      office: [this.user.office, Validators.required],
+      phone: [this.user.phone, Validators.required]
     });
 
     if (!this.newUser) {
@@ -44,6 +55,8 @@ export class ManageUserDialogComponent implements OnInit {
   roles = Object.values(UserRole).filter(r => isNaN(Number(r)));
   user: User;
   newUser: boolean;
+  allDepartments: Department[] = [];
+  filteredDepartments: Observable<Department[]>;
 
   dialogResult = {
     success: false,
@@ -51,6 +64,31 @@ export class ManageUserDialogComponent implements OnInit {
   };
 
   ngOnInit() {
+    this.userService.getAllDepartments().subscribe(data => {
+      this.allDepartments = data;
+      console.log(this.allDepartments);
+    });
+    this.filteredDepartments = this.userFormGroup.get('department').valueChanges
+      .pipe(
+        startWith(''),
+        map(value => this._filter(value))
+      );
+  }
+
+  private _filter(value: string): Department[] {
+    const filterValue = value.toLowerCase();
+    return this.allDepartments.filter(d => d.name.toLowerCase().includes(filterValue));
+  }
+
+  public getDepartmentByName(name: string): Department {
+    const index = this.allDepartments.findIndex(d => d.name === name);
+    if (index >= 0) {
+      return this.allDepartments[index];
+    } else {
+      const newD = new Department();
+      newD.name = name;
+      return newD;
+    }
   }
 
   /**
@@ -65,6 +103,9 @@ export class ManageUserDialogComponent implements OnInit {
     this.user.lastName = this.userFormGroup.get('lastName').value;
     this.user.roles = this.userFormGroup.get('roles').value;
     this.user.enabled = this.userFormGroup.get('enabled').value;
+    this.user.department = this.getDepartmentByName(this.userFormGroup.get('department').value);
+    this.user.phone = this.userFormGroup.get('phone').value;
+    this.user.office = this.userFormGroup.get('office').value;
     const avatar = this.getFile(this.userFormGroup.get('avatar').value);
 
     if (this.newUser) {

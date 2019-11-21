@@ -1,4 +1,5 @@
 <mat-card class="login-card">
+  <mat-card-title>Login</mat-card-title>
   <form class="login-form" [formGroup]="form">
     <mat-form-field class="login-inputs">
       <input matInput placeholder="Username" required="" name="username" formControlName="username">
@@ -11,7 +12,7 @@
     <button mat-raised-button (click)="doLogin()" [disabled]="!form.valid">Anmelden</button>
 
     <mat-error *ngIf="loginData && !loginData.success">
-      Benutzername und/oder Kennwort falsch
+      Benutzername und/oder Kennwort falsch!
     </mat-error>
   </form>
 </mat-card>

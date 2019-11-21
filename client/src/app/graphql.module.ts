@@ -52,7 +52,7 @@ export function createApollo(httpLink: HttpLink) {
 
   return {
     link: newLink,
-    cache: new InMemoryCache(),
+    cache: new InMemoryCache({ addTypename: false }),
     // globally disable cache (https://stackoverflow.com/questions/47879016/how-to-disable-cache-in-apollo-link-or-apollo-client)
     defaultOptions: {
       query: {

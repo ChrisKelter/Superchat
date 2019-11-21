@@ -9,3 +9,5 @@ export const REFRESH_TOKEN = 'refresh_token';
 
 export const SERVER_URL = 'http://localhost:8080';
 export const GRAPHQL_ENDPOINT = SERVER_URL + '/graphql';
+
+export const DEFAULT_PROFIL_IMG = 'assets/default_profil.png';

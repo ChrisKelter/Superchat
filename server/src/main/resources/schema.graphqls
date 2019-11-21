@@ -7,6 +7,7 @@ type Query {
     channelByName(name:String):Channel
     channelById(id:ID):Channel
     allChannels: [Channel]
+    allDepartments: [Department]
     sendTestMail: Boolean
 }
 
@@ -46,12 +47,21 @@ type User {
     enabled: Boolean!
     roles: [UserRole]
     avatar: String
+    email: String
+    phone: String
+    office: String
+    department: Department
 }
 
 type AuthData {
     success: Boolean
     accessToken: String
     refreshToken: String
+}
+
+type Department {
+    id: ID!
+    name: String
 }
 
 input UserInput {
@@ -61,6 +71,15 @@ input UserInput {
     lastName: String
     enabled: Boolean
     roles: [UserRole]
+    email: String
+    phone: String
+    office: String
+    department: DepartmentInput
+}
+
+input DepartmentInput {
+    id: ID
+    name: String
 }
 
 enum UserRole{
