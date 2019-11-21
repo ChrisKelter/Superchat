@@ -45,6 +45,7 @@ type User {
     lastName: String
     enabled: Boolean!
     roles: [UserRole]
+    avatar: String
 }
 
 type AuthData {
