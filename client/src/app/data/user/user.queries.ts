@@ -14,6 +14,7 @@ export const authUser = gql`
           lastName
           roles
           enabled
+          avatar
         }
       }
     `;
@@ -90,6 +91,7 @@ export const userByName = gql`
           lastName
           roles
           enabled
+          avatar
         }
       }
     `;

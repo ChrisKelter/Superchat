@@ -6,3 +6,6 @@ export const materialFileInputConfig: FileInputConfig = {
 
 export const ACCESS_TOKEN = 'access_token';
 export const REFRESH_TOKEN = 'refresh_token';
+
+export const SERVER_URL = 'http://localhost:8080';
+export const GRAPHQL_ENDPOINT = SERVER_URL + '/graphql';

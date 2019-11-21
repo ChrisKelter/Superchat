@@ -10,6 +10,7 @@ export class User {
   lastName: string;
   enabled: boolean;
   password: string;
+  avatar: string;
 }
 
 export enum UserRole {

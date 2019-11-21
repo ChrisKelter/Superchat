@@ -6,14 +6,14 @@ import {HttpClientModule} from '@angular/common/http';
 import { createUploadLink } from 'apollo-upload-client';
 import {ApolloLink, concat} from 'apollo-link';
 import {AuthService} from './authentication/auth.service';
-import {ACCESS_TOKEN} from './app.config';
-
+import {GRAPHQL_ENDPOINT} from './app.config';
+import {AuthStorageService} from './authentication/auth-storage.service';
 
 
 /**
  * Entry point of GraphQL server
  */
-const uri = 'http://localhost:8080/graphql';
+const uri = GRAPHQL_ENDPOINT;
 
 function isUpload(operation) {
   if (operation.variables) {
@@ -32,11 +32,10 @@ function isUpload(operation) {
  */
 export function createApollo(httpLink: HttpLink) {
   const authMiddleware = new ApolloLink((req, next) => {
-    const accessToken = sessionStorage.getItem(ACCESS_TOKEN);
-    if (accessToken) {
+    if (AuthStorageService.isAuthenticated()) {
       req.setContext({
         headers: {
-          Authorization: `Bearer ` + accessToken,
+          Authorization: `Bearer ` + AuthStorageService.getAccessToken(),
         }
       });
     }
