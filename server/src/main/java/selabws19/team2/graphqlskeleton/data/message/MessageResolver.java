@@ -33,14 +33,18 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public Message createMessage(Message message, int channel_id) {
         User creator = userService.loadAuthenticated();
 
-        Message newMessage = new Message(message.getText(), new Date(), creator);
+        Message newMessage = new Message();
+        newMessage.setText(message.getText());
+        newMessage.setTimestamp(new Date());
+        newMessage.setCreator(creator);
+
         Channel channel = this.channelService.load(channel_id);
         Set<Message> messagesOfChannel = channel.getMessages();
         messagesOfChannel.add(newMessage);
         channel.setMessages(messagesOfChannel);
 
         try{
-            Message savedMessage = messageService.save(message);
+            Message savedMessage = messageService.save(newMessage);
             Channel savedChannel = channelService.save(channel);
             logger.info("Created message '{}' in channel '{}'", savedMessage.getText(), savedChannel.getName());
             return savedMessage;

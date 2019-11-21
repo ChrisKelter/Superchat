@@ -13,7 +13,7 @@ import {AuthService} from '../authentication/auth.service';
 })
 export class ChatComponent implements OnInit, OnChanges {
 
-  message: Message;
+  messageText: string;
   selectedChannel: Channel;
   tableSource: MatTableDataSource<Message>;
 
@@ -52,7 +52,13 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   sendMessage() {
-    this.channelService.sendMessage(this.message, this.selectedChannel.id);
+    let newMessage;
+    newMessage = new Message()
+    newMessage.text = this.messageText;
+
+    this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
+      this.tableSource.data.push(message);
+    });
   }
 
   onSelect(channel: Channel): void {

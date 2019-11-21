@@ -20,13 +20,13 @@ public class MessageService {
         return messageRepository.findAll();
     }
 
-    @PreAuthorize("#user.username eq authentication.name")
+    @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     Message save(Message message){
         logger.info("message" + message.getText() + "saved");
         return messageRepository.save(message);
     }
 
-    @PreAuthorize("#user.username eq authentication.name")
+    @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     void delete(Message message){
         logger.info("message" + message.getText() + "deleted");
         messageRepository.delete(message);

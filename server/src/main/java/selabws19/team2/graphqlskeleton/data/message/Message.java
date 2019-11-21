@@ -8,7 +8,7 @@ import java.util.Date;
 public class Message {
 
     @Id
-    @Column(length = 20)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
     private String text;
@@ -18,12 +18,6 @@ public class Message {
 
     @ManyToOne
     private User creator;
-
-    public Message(String text, Date timestamp, User creator) {
-        this.text = text;
-        this.timestamp = timestamp;
-        this.creator = creator;
-    }
 
     public int getId() {
         return id;
