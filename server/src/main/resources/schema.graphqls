@@ -26,6 +26,10 @@ type Message {
     creator: User
 }
 
+input MessageInput {
+    text:String
+}
+
 type Tag{
     id: ID
     name: String
@@ -47,6 +51,7 @@ type Mutation {
     updateChannel(input:ChannelInput):Channel
     deleteChannel(id:ID):Boolean
     testMultiFilesUpload(files: [Upload!]!): Boolean
+    createMessage(input:MessageInput, id:ID):Message
 }
 
 type SubscriptionResolver {

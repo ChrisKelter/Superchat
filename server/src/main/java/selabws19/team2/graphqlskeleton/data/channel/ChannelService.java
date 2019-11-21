@@ -26,7 +26,7 @@ public class ChannelService implements Serializable {
         return channelRepository.findFirstByName(name);
     }
 
-    Channel load(int id){
+    public Channel load(int id){
         return channelRepository.findById(id).orElse(null);
     }
 
@@ -35,7 +35,7 @@ public class ChannelService implements Serializable {
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
-    Channel save(Channel channel) {
+    public Channel save(Channel channel) {
         logger.info("channel {} created", channel.getName());
         return channelRepository.save(channel);
     }
