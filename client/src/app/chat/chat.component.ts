@@ -58,6 +58,8 @@ export class ChatComponent implements OnInit, OnChanges {
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
       this.tableSource.data.push(message);
+      this.tableSource._updateChangeSubscription();
+      this.loadMessagesFromSelectedChannel();
     });
   }
 
