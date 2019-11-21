@@ -39,3 +39,9 @@ td.mat-column-action {
 {
   width: 100%;
 }
+
+
+/* cover img */
+.mat-card-avatar {
+  background-size: cover;
+}

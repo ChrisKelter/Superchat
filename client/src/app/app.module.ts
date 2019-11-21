@@ -8,7 +8,6 @@ import {AppRoutingModule} from './app-routing.module';
 import {WelcomeComponent} from './welcome/welcome.component';
 import {LoginComponent} from './login/login.component';
 import {TokenInterceptor} from './authentication/token-interseptor';
-import {SecuredComponent} from './secured/secured.component';
 import {ManageUserComponent} from './manage-user/manage-user.component';
 import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
 import {NotFoundComponent} from './error/not-found/not-found.component';
@@ -38,13 +37,16 @@ import {SuperChannelComponent} from './channel/super-channel/super-channel.compo
 import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
 import {FileInputConfig, MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
 import {materialFileInputConfig} from './app.config';
+import { MenuComponent } from './menu/menu.component';
+import { LayoutModule } from '@angular/cdk/layout';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import {MatExpansionModule} from '@angular/material/expansion';
 
 @NgModule({
   declarations: [
     AppComponent,
     WelcomeComponent,
     LoginComponent,
-    SecuredComponent,
     ManageUserComponent,
     AccessDeniedComponent,
     NotFoundComponent,
@@ -52,7 +54,8 @@ import {materialFileInputConfig} from './app.config';
     ManageUserDialogComponent,
     ChannelListComponent,
     ManageChannelDialogComponent,
-    SuperChannelComponent
+    SuperChannelComponent,
+    MenuComponent
   ],
   imports: [
     BrowserModule,
@@ -79,7 +82,10 @@ import {materialFileInputConfig} from './app.config';
     MatProgressSpinnerModule,
     MaterialFileInputModule,
     MatListModule,
-    MatRippleModule
+    MatRippleModule,
+    LayoutModule,
+    MatSidenavModule,
+    MatExpansionModule
   ],
   providers: [
     AuthGuardService,
