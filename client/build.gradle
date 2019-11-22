@@ -28,9 +28,3 @@ npm_run_build {
 
   outputs.dir('dist')
 }
-
-jar.dependsOn 'npm_run_build'
-
-jar {
-  from 'dist/graphql-skeleton' into 'static'
-}
