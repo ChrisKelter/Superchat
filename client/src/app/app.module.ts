@@ -42,6 +42,8 @@ import { LayoutModule } from '@angular/cdk/layout';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import { SettingsComponent } from './user/settings/settings.component';
+import {MatTabsModule} from '@angular/material/tabs';
 
 @NgModule({
   declarations: [
@@ -56,7 +58,8 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
     ChannelListComponent,
     ManageChannelDialogComponent,
     SuperChannelComponent,
-    MenuComponent
+    MenuComponent,
+    SettingsComponent
   ],
   imports: [
     BrowserModule,
@@ -87,7 +90,8 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
     LayoutModule,
     MatSidenavModule,
     MatExpansionModule,
-    MatAutocompleteModule
+    MatAutocompleteModule,
+    MatTabsModule
   ],
   providers: [
     AuthGuardService,
