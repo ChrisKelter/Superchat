@@ -28,6 +28,7 @@ export class ManageUserComponent implements OnInit {
   displayedColumns: string[] = ['username', 'firstName', 'lastName', 'action'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
+  allUsers: User[];
 
   constructor(
     private userService: UserService,
@@ -45,6 +46,7 @@ export class ManageUserComponent implements OnInit {
 
   public loadUsers() {
     this.userService.getAllUsers().subscribe(users => {
+      this.allUsers = users;
       this.dataSource.data = users;
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
@@ -63,7 +65,8 @@ export class ManageUserComponent implements OnInit {
     const newUser = new User();
     this.dialogConfig.data = {
       user: newUser,
-      newUser: true
+      newUser: true,
+      allUsers: this.allUsers
     };
 
     const dialogRef = this.dialog.open(ManageUserDialogComponent, this.dialogConfig);
@@ -72,7 +75,7 @@ export class ManageUserComponent implements OnInit {
         this.dataSource.data.push(saveResult.user);
         this.dataSource._updateChangeSubscription();
         this.snackBar.open('Added new user successfully', '', this.snackBackConfig);
-      } else {
+      } else if(saveResult) {
         this.snackBar.open('Failed to add user', '', this.snackBackConfig);
       }
     });
@@ -81,7 +84,8 @@ export class ManageUserComponent implements OnInit {
   public openEditUser(editUser: User) {
     this.dialogConfig.data = {
       user: editUser,
-      newUser: false
+      newUser: false,
+      allUsers: this.allUsers
     };
 
     const dialogRef = this.dialog.open(ManageUserDialogComponent, this.dialogConfig);

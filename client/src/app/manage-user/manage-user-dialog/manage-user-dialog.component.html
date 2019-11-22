@@ -5,11 +5,21 @@
 
 <form [formGroup]="userFormGroup">
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Username" type="text" name="username" id="username" formControlName="username" required>
+    <input matInput
+           placeholder="Username"
+           type="text"
+           name="username"
+           id="username"
+           formControlName="username"
+           [errorStateMatcher]="errorMatcher"
+           required>
+    <mat-error *ngIf="userFormGroup.get('username').hasError('usernameExists')">
+      Benutzername existiert bereits
+    </mat-error>
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Password" type="text" name="password" id="password" formControlName="password" [required]="newUser">
+    <input matInput placeholder="Password" type="password" name="password" id="password" formControlName="password" [required]="newUser">
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
@@ -39,7 +49,7 @@
 
   <mat-form-field class="form-full-width">
     <ngx-mat-file-input formControlName="avatar" placeholder="Avatar" ></ngx-mat-file-input>
-    <mat-icon matSuffix>cloud</mat-icon>
+    <mat-icon matSuffix>add_photo_alternate</mat-icon>
   </mat-form-field>
 
   <mat-form-field class="form-full-width">

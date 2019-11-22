@@ -1,12 +1,13 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators} from '@angular/forms';
 import {User, UserRole} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
 import {AuthService} from '../../authentication/auth.service';
 import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
 import {Department} from '../../data/user/department';
+import {CrossFieldErrorMatcher} from '../../error/CrossFieldErrorMatcher';
 
 /**
  * Dialog for adding and updating user data
@@ -19,6 +20,7 @@ import {Department} from '../../data/user/department';
   styleUrls: ['./manage-user-dialog.component.css']
 })
 export class ManageUserDialogComponent implements OnInit {
+  errorMatcher = new CrossFieldErrorMatcher();
 
 
   constructor(private dialogRef: MatDialogRef<ManageUserDialogComponent>,
@@ -29,13 +31,16 @@ export class ManageUserDialogComponent implements OnInit {
   ) {
     this.user = Object.assign(new User(), this.data.user);
     this.newUser = this.data.newUser;
+    const allUsers = this.data.allUsers;
 
     if (!this.user.department) {
       this.user.department = new Department();
     }
 
     this.userFormGroup = this.formBuilder.group({
-      username: [this.user.username, Validators.compose([this.newUser ? Validators.required : null])],
+      username: [this.user.username, Validators.compose(
+        [this.newUser ? Validators.required : null, this.newUser ? this.usernameValidator(allUsers) : null]
+      )],
       password: [undefined, Validators.compose([this.newUser ? Validators.required : null])],
       enabled: [this.user.enabled, Validators.required],
       firstName: [this.user.firstName, Validators.required],
@@ -140,6 +145,14 @@ export class ManageUserDialogComponent implements OnInit {
     this.dialogResult.success = false;
     this.dialogResult.user = null;
     this.dialogRef.close();
+  }
+
+  usernameValidator(allUsers: User[]): ValidatorFn  {
+    return (control: AbstractControl) => {
+      const username = control.value;
+      const condition = allUsers.findIndex(u => u.username === username) > 0;
+      return condition ? { usernameExists: true} : null;
+    };
   }
 
 }
