@@ -21,10 +21,11 @@ type Mutation {
     deleteChannel(id:ID):Boolean
     testMultiFilesUpload(files: [Upload!]!): Boolean
     inviteUsers(channelId:ID!, usernames:[ID]):Boolean
+    joinChannel(id:ID!):Channel
 }
 
 type Subscription{
-    invitations: Channel
+    invitations: [Channel]
 }
 
 type Channel {

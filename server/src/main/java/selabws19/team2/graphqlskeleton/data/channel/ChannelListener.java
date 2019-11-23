@@ -1,13 +1,10 @@
 package selabws19.team2.graphqlskeleton.data.channel;
 
 import io.reactivex.BackpressureStrategy;
+import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
-import org.reactivestreams.Publisher;
 import org.springframework.stereotype.Component;
-
-import javax.persistence.PostPersist;
-import javax.persistence.PostUpdate;
 
 /**
  * Listens for actions where channel gets updated
@@ -25,19 +22,24 @@ public class ChannelListener {
     /**
      * @return a Publisher which will have all changed Channels
      */
-    public static Publisher<Channel> getPublisher() {
+    public static Flowable<Channel> getPublisher() {
         return publish.toFlowable(BackpressureStrategy.BUFFER);
     }
+
+    public static Observable<Channel> getObservable() {
+        return publish;
+    }
+
 
     /**
      * Gets automatically called when a channel gets persisted, because of the {@link @EntityListener} annotation in the Channel
      *
      * @param c - The channel that was persisted
      */
-    @PostPersist
-    @PostUpdate
+    //@PostPersist
+    //@PostUpdate
     public static void onChannelChange(Channel c) {
-        System.out.println(subject + " in onchange");
+        System.out.println(c + " in onchange");
         subject.onNext(c);
     }
 }

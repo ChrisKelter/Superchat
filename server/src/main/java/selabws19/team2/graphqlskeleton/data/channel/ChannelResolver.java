@@ -3,10 +3,12 @@ package selabws19.team2.graphqlskeleton.data.channel;
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
+import io.reactivex.Flowable;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
@@ -26,17 +28,14 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     private final Logger logger = LoggerFactory.getLogger(ChannelResolver.class);
     private final ChannelService channelService;
     private final UserService userService;
-    private final ChannelListener channelListener;
 
     public ChannelResolver(
             ChannelService channelService,
-            UserService userService,
-            ChannelListener channelListener
+            UserService userService
     )
     {
         this.channelService = channelService;
         this.userService = userService;
-        this.channelListener = channelListener;
     }
 
     public Channel channelByName(String name) {
@@ -47,7 +46,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return new ArrayList<>(channelService.getAll());
     }
 
-
+    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     public Channel createChannel(Channel channel) {
         User creator = userService.loadAuthenticated();
 
@@ -126,9 +125,28 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
-    Publisher<Channel> invitations() {
-        Publisher<Channel> publisher = channelListener.getPublisher();
-        System.out.println("retrieved channelListener " + publisher);
-        return publisher;
+    public Publisher<Set<Channel>> invitations() {
+        User user = userService.loadAuthenticated();
+        if (user == null) {
+            return null;
+        }
+
+        logger.info(user.getUsername() + " subscribed to invitations");
+        Flowable<Channel> publisher = ChannelListener.getPublisher();
+        //publisher.doOnEach(System.out::println).subscribe();
+        return publisher
+                .filter(channel -> channel.getInvited().contains(user))
+                .map(c -> channelService.findInvitationsOfUser(user));
+    }
+
+    public Channel joinChannel(int channelId) {
+        User user = userService.loadAuthenticated();
+        Channel channel = channelService.load(channelId);
+        if (user != null && channel != null) {
+            if (channel.join(user)) {
+                return channelService.save(channel);
+            }
+        }
+        return null;
     }
 }

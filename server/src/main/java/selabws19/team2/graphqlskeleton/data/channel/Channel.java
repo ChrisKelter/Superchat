@@ -17,7 +17,11 @@ import java.util.Set;
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
 
-    private boolean isPublic;
+    // needed so the chennellistener gets called when an manytomany gets updated
+    @Version
+    private Long version;
+
+    boolean isPublic;
 
     @ManyToMany(fetch = FetchType.EAGER)
     private Set<User> moderators = new HashSet<>();
@@ -26,7 +30,7 @@ public class Channel extends AbstractChannel {
     private Set<User> users = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.EAGER)
-    private Set<User> invited;
+    Set<User> invited = new HashSet<>();
 
     @OneToMany(fetch = FetchType.EAGER)
     private Set<SubChannel> subChannels = new HashSet<>();
@@ -83,6 +87,7 @@ public class Channel extends AbstractChannel {
         return this.invited.remove(user);
     }
 
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -91,5 +96,13 @@ public class Channel extends AbstractChannel {
         Channel channel = (Channel) o;
 
         return id == channel.id;
+    }
+
+    public boolean join(User user) {
+        if (isPublic || invited.contains(user)) {
+            invited.remove(user);
+            return users.add(user);
+        }
+        return false;
     }
 }

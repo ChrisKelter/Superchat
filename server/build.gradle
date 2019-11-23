@@ -33,7 +33,7 @@ dependencies {
 	// mail
 	compile group: 'org.springframework.boot', name: 'spring-boot-starter-mail', version: '2.2.1.RELEASE'
 
-	// reactivex for subscribtions
+	// reactivex for subscription
 	compile "io.reactivex.rxjava2:rxjava:2.1.5"
 
 

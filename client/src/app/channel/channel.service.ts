@@ -11,7 +11,13 @@ import {
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById, InvitationSubscription, invitationSubscription, InviteUsers, inviteUsers,
+  getChannelById,
+  InvitationSubscription,
+  invitationSubscription,
+  InviteUsers,
+  inviteUsers,
+  JoinChannel,
+  joinMutation,
   updateChannel,
   UpdateChannel
 } from './channel.queries';
@@ -75,12 +81,24 @@ export class ChannelService {
     );
   }
 
-  getInvitations() {
+  public getInvitations() {
     return this.apollo.subscribe<InvitationSubscription>({
-      query: invitationSubscription
+      query: invitationSubscription,
     }).pipe(map(result => {
       return result.data.invitations;
     }));
   }
+
+  public joinChannel(channel: Channel) {
+    const id = channel.id;
+    return this.apollo.mutate<JoinChannel>({
+      mutation: joinMutation,
+      variables: {id}
+    }).pipe(map(result => {
+      return result.data.joinChannel;
+    }));
+  }
+
+
 }
 
