@@ -1,0 +1,4 @@
+allprojects {
+    group = 'selabws19.team2'
+    version = '0.1.0'
+}

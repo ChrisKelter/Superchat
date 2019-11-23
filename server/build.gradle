@@ -4,8 +4,6 @@ plugins {
 	id 'java'
 }
 
-group = 'selabws19.team2'
-version = '0.0.1-SNAPSHOT'
 sourceCompatibility = '1.8'
 
 repositories {
@@ -41,3 +39,5 @@ dependencies {
 test {
 	useJUnitPlatform()
 }
+
+bootRun.dependsOn ':client:packageStatics'
