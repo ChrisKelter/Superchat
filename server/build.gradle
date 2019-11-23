@@ -50,3 +50,4 @@ test {
 }
 
 bootRun.dependsOn ':client:packageStatics'
+build.dependsOn ':client:packageStatics'
