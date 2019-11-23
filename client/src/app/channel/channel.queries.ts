@@ -93,3 +93,16 @@ export const inviteUsers = gql`
 `;
 
 
+export interface InvitationSubscription {
+  invitations: Channel;
+}
+
+export const invitationSubscription = gql`
+subscription invitations{
+  invitations{
+    id
+    name
+    isPublic
+    }
+}`;
+

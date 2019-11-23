@@ -5,9 +5,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
 import java.util.Collection;
+import java.util.Set;
 
 /**
  * Service for accessing and manipulating Channel data.
@@ -49,4 +51,9 @@ public class ChannelService implements Serializable {
     boolean exists(String name){
         return channelRepository.existsByName(name);
     }
+
+    Set<Channel> findInvitationsOfUser(User user) {
+        return channelRepository.findInvitationsByInvitedContains(user);
+    }
+
 }

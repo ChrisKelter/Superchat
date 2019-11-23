@@ -23,6 +23,10 @@ type Mutation {
     inviteUsers(channelId:ID!, usernames:[ID]):Boolean
 }
 
+type Subscription{
+    invitations: Channel
+}
+
 type Channel {
     id:ID!
     name:String

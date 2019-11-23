@@ -39,6 +39,7 @@ import {MatExpansionModule, MatListModule, MatProgressSpinnerModule, MatRippleMo
 import {FileInputConfig, MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
 import {materialFileInputConfig} from './app.config';
 import { UserAddDialogComponent } from './channel/super-channel/user-add-dialog/user-add-dialog.component';
+import { InvitationsComponent } from './invitations/invitations.component';
 
 @NgModule({
   declarations: [
@@ -54,7 +55,8 @@ import { UserAddDialogComponent } from './channel/super-channel/user-add-dialog/
     ChannelListComponent,
     ManageChannelDialogComponent,
     SuperChannelComponent,
-    UserAddDialogComponent
+    UserAddDialogComponent,
+    InvitationsComponent
   ],
   imports: [
     BrowserModule,

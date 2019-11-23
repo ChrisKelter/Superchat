@@ -5,16 +5,14 @@ import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.ManyToMany;
-import javax.persistence.OneToMany;
+import javax.persistence.*;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 
 
 @Entity
+@EntityListeners(ChannelListener.class)
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
