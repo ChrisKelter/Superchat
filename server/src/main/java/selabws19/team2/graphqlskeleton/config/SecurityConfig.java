@@ -48,6 +48,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/graphql/**").permitAll()
                 // Permit access to static resources
                 .antMatchers("/index.html").permitAll()
+                .antMatchers("/*.js").permitAll()
                 .anyRequest().authenticated();
 
         http.sessionManagement()

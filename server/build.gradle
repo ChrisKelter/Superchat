@@ -39,3 +39,5 @@ dependencies {
 test {
 	useJUnitPlatform()
 }
+
+bootRun.dependsOn ':client:packageStatics'

@@ -28,3 +28,11 @@ npm_run_build {
 
   outputs.dir('dist')
 }
+
+task packageStatics (type: Copy) {
+  description 'Copies files from build to server.'
+  from 'dist/graphql-skeleton'
+  into '../server/src/main/resources/static'
+}
+
+packageStatics.dependsOn 'npm_run_build'
