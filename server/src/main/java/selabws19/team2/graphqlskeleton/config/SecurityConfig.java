@@ -43,10 +43,11 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 //Permit access to the H2 console
                 .antMatchers("/h2-console/**").permitAll()
                 //Permit access for all to error pages
-                .antMatchers("/error/**")
-                .permitAll()
+                .antMatchers("/error/**").permitAll()
                 //Permit access  graphql
                 .antMatchers("/graphql/**").permitAll()
+                // Permit access to static resources
+                .antMatchers("/index.html").permitAll()
                 .anyRequest().authenticated();
 
         http.sessionManagement()
