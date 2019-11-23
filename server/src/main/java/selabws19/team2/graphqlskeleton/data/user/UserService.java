@@ -10,9 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.Serializable;
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * Service for accessing and manipulating user data.
@@ -61,4 +59,5 @@ public class UserService implements Serializable {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             return load(auth.getName());
     }
+
 }

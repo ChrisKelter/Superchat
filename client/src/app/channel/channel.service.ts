@@ -11,7 +11,7 @@ import {
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById, InviteUsers, inviteUsers,
+  getChannelById, InvitationSubscription, invitationSubscription, InviteUsers, inviteUsers,
   updateChannel,
   UpdateChannel
 } from './channel.queries';
@@ -73,6 +73,14 @@ export class ChannelService {
     }).pipe(
       map(result => result.data.inviteUsers)
     );
+  }
+
+  getInvitations() {
+    return this.apollo.subscribe<InvitationSubscription>({
+      query: invitationSubscription
+    }).pipe(map(result => {
+      return result.data.invitations;
+    }));
   }
 }
 

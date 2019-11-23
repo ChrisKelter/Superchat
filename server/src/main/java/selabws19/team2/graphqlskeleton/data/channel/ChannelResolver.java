@@ -2,6 +2,8 @@ package selabws19.team2.graphqlskeleton.data.channel;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
+import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
+import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
@@ -20,18 +22,21 @@ import java.util.stream.Collectors;
  * @author Oskar Neuhuber
  */
 @Component
-public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationResolver {
+public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
     private final Logger logger = LoggerFactory.getLogger(ChannelResolver.class);
     private final ChannelService channelService;
     private final UserService userService;
+    private final ChannelListener channelListener;
 
     public ChannelResolver(
             ChannelService channelService,
-            UserService userService
+            UserService userService,
+            ChannelListener channelListener
     )
     {
         this.channelService = channelService;
         this.userService = userService;
+        this.channelListener = channelListener;
     }
 
     public Channel channelByName(String name) {
@@ -119,5 +124,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         } catch (Exception e) {
             throw e;
         }
+    }
+
+    Publisher<Channel> invitations() {
+        Publisher<Channel> publisher = channelListener.getPublisher();
+        System.out.println("retrieved channelListener " + publisher);
+        return publisher;
     }
 }

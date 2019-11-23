@@ -47,6 +47,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .permitAll()
                 //Permit access  graphql
                 .antMatchers("/graphql/**").permitAll()
+                .antMatchers("/subscriptions/**").permitAll()
                 .anyRequest().authenticated();
 
         http.sessionManagement()
