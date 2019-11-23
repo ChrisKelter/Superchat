@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -31,13 +31,14 @@ public class ChannelService implements Serializable {
         return channelRepository.findById(id).orElse(null);
     }
 
-    Collection<Channel> getAll() {
+    List<Channel> getAll() {
         return channelRepository.findAll();
     }
 
-    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     Channel save(Channel channel) {
-        return channelRepository.save(channel);
+        Channel save = channelRepository.save(channel);
+        ChannelListener.onChannelChange(save);
+        return save;
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")

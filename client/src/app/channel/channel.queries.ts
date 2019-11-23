@@ -1,6 +1,5 @@
 import {Channel} from './Channel';
 import gql from 'graphql-tag';
-import {User} from '../data/user/user';
 
 export interface AllChannels {
   allChannels: Channel[];
@@ -94,7 +93,7 @@ export const inviteUsers = gql`
 
 
 export interface InvitationSubscription {
-  invitations: Channel;
+  invitations: [Channel];
 }
 
 export const invitationSubscription = gql`
@@ -102,7 +101,18 @@ subscription invitations{
   invitations{
     id
     name
-    isPublic
+    }
+}`;
+
+export interface JoinChannel {
+  joinChannel: Channel;
+}
+
+export const joinMutation = gql`
+mutation joinChannel($id:ID!){
+  joinChannel(id:$id){
+    id
+    name
     }
 }`;
 

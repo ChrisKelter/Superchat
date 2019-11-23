@@ -57,7 +57,7 @@ public class UserService implements Serializable {
 
     public User loadAuthenticated(){
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-            return load(auth.getName());
+        return auth != null ? load(auth.getName()) : null;
     }
 
 }

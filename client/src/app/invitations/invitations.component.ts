@@ -1,6 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ChannelService} from '../channel/channel.service';
-import {UserService} from '../data/user/user.service';
+import {Channel} from '../channel/Channel';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-invitations',
@@ -9,17 +10,22 @@ import {UserService} from '../data/user/user.service';
 })
 export class InvitationsComponent implements OnInit {
 
-  channels = [];
+  channels: Channel[] = [];
 
-  constructor(private channelService: ChannelService) {
+  constructor(private channelService: ChannelService, private router: Router) {
   }
 
   ngOnInit() {
-    this.channelService.getInvitations().subscribe(value => {
-        console.warn(value);
-        this.channels.push(value);
+    this.channelService.getInvitations()
+      .subscribe(invitedChannels => this.channels = (invitedChannels));
+  }
+
+  doJoin(channel: Channel) {
+    this.channelService.joinChannel(channel).subscribe(c => {
+        if (c) {
+          this.router.navigate(['channel', c.id]);
+        }
       }
     );
   }
-
 }
