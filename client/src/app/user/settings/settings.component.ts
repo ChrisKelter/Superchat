@@ -1,4 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import {Form, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {CrossFieldErrorMatcher} from '../../error/CrossFieldErrorMatcher';
+import {MatSnackBar} from '@angular/material';
+import {UserService} from '../../data/user/user.service';
+import {User} from '../../data/user/user';
+import {Department} from '../../data/user/department';
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
 
 @Component({
   selector: 'app-settings',
@@ -6,10 +14,105 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./settings.component.css']
 })
 export class SettingsComponent implements OnInit {
+  updatedPWResult;
+  userDataForm: FormGroup;
+  passwordForm: FormGroup;
+  errorMatcher = new CrossFieldErrorMatcher();
+  currentUser: User;
+  allDepartments: Department[] = [];
+  filteredDepartments: Observable<Department[]>;
 
-  constructor() { }
-
-  ngOnInit() {
+  constructor(
+    private formBuilder: FormBuilder,
+    private userService: UserService,
+    private snackBar: MatSnackBar
+  ) {
+    this.initUserDataForm();
+    this.initPasswordForm();
   }
 
+  private initUserDataForm() {
+    this.userDataForm = this.formBuilder.group({
+      firstName: [undefined, Validators.required],
+      lastName: [undefined, Validators.required],
+      office: [undefined, Validators.required],
+      phone: [undefined, Validators.required],
+      department_str: [undefined, Validators.required],
+      avatar: [undefined]
+    });
+  }
+
+  private initPasswordForm() {
+    this.passwordForm = this.formBuilder.group({
+      oldPassword: [undefined, Validators.required],
+      newPassword: [undefined, Validators.required],
+      newPassword2: [undefined, Validators.required]
+    }, {
+      validators: this.passwordValidator
+    });
+  }
+
+  ngOnInit() {
+    this.loadUserData();
+    this.loadDepartments();
+  }
+
+  private loadUserData() {
+    this.userService.getCurrentUser().subscribe(data => {
+      this.currentUser = data;
+      this.userDataForm.patchValue(this.currentUser);
+      this.userDataForm.get('department_str').setValue(this.currentUser.department.name);
+      this.userDataForm.get('avatar').setValue(undefined);
+      this.updatedPWResult = null;
+    });
+  }
+
+  private loadDepartments() {
+    this.userService.getAllDepartments().subscribe(data => this.allDepartments = data);
+
+    this.filteredDepartments = this.userDataForm.get('department_str').valueChanges
+      .pipe(
+        startWith(''),
+        map(value => this._filter(value))
+      );
+  }
+
+  private _filter(value: string): Department[] {
+    const filterValue = value.toLowerCase();
+    return this.allDepartments.filter(d => d.name.toLowerCase().includes(filterValue));
+  }
+
+  public getDepartmentByName(name: string): Department {
+    const index = this.allDepartments.findIndex(d => d.name === name);
+    if (index >= 0) {
+      return this.allDepartments[index];
+    } else {
+      const newD = new Department();
+      newD.name = name;
+      return newD;
+    }
+  }
+
+  private getFile(inputFile): File {
+    return inputFile === null ? null : inputFile._files[0];
+  }
+
+  updateUser(): void {
+      const updateUser = Object.assign(new User(), this.currentUser);
+      updateUser.firstName = this.userDataForm.get('firstName').value;
+      updateUser.lastName = this.userDataForm.get('lastName').value;
+      updateUser.office  = this.userDataForm.get('office').value;
+      updateUser.phone = this.userDataForm.get('phone').value;
+      updateUser.department = this.getDepartmentByName(this.userDataForm.get('department_str').value);
+      const avatar = this.getFile(this.userDataForm.get('avatar').value);
+  }
+
+  updatePassword(): void {
+
+  }
+
+  passwordValidator(form: FormGroup) {
+    const condition = form.get('newPassword').value !== form.get('newPassword2').value;
+    return condition ? { passwordsDoNotMatch: true} : null;
+  }
 }

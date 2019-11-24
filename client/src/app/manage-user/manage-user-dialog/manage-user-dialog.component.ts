@@ -71,7 +71,6 @@ export class ManageUserDialogComponent implements OnInit {
   ngOnInit() {
     this.userService.getAllDepartments().subscribe(data => {
       this.allDepartments = data;
-      console.log(this.allDepartments);
     });
     this.filteredDepartments = this.userFormGroup.get('department').valueChanges
       .pipe(

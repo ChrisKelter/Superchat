@@ -1,6 +1,57 @@
 <div class="main-container">
   <mat-tab-group>
-    <mat-tab label="First">General</mat-tab>
-    <mat-tab label="Second">Password</mat-tab>
+    <mat-tab label="General">
+      <form class="settings-form" [formGroup]="userDataForm">
+        <mat-form-field class="form-full-width">
+          <input matInput placeholder="Firstname" id="firstName" name="firstName" formControlName="firstName" required>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input matInput placeholder="Lastname" id="lastName" name="lastName" formControlName="lastName" required>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input matInput placeholder="Office" id="office" name="office" formControlName="office" required>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input matInput placeholder="Phone" id="phone" name="phone" formControlName="phone" required>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input type="text" placeholder="Department" matInput formControlName="department_str" [matAutocomplete]="auto" required>
+          <mat-autocomplete #auto="matAutocomplete">
+            <mat-option *ngFor="let option of filteredDepartments | async" [value]="option.name">
+              {{option.name}}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <ngx-mat-file-input formControlName="avatar" placeholder="Avatar" ></ngx-mat-file-input>
+          <mat-icon matSuffix>add_photo_alternate</mat-icon>
+        </mat-form-field>
+        <div>
+          <button mat-button [disabled]="!userDataForm.valid" (click)="updateUser()">Speichern</button>
+        </div>
+      </form>
+    </mat-tab>
+    <mat-tab label="Password">
+      <form class="settings-form" [formGroup]="passwordForm">
+        <mat-form-field class="form-full-width">
+          <input matInput type="password" placeholder="Neues Kennwort" formControlName="newPassword">
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input matInput type="password" placeholder="Neues Kennwort wiederholen" [errorStateMatcher]="errorMatcher" formControlName="newPassword2">
+          <mat-error *ngIf="passwordForm.hasError('passwordsDoNotMatch')">
+            Die neuen Kennwörter stimmen nicht überein.
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field class="form-full-width">
+          <input matInput type="password" placeholder="Altes Kennwort" formControlName="oldPassword">
+        </mat-form-field>
+        <div>
+          <button mat-button [disabled]="!passwordForm.valid" (click)="updatePassword()">Speichern</button>
+        </div>
+      </form>
+      <mat-error *ngIf="updatedPWResult === false">
+        Kennwort ändern fehlgeschlagen. Bitte überprüfen Sie Ihre Eingabe.
+      </mat-error>
+    </mat-tab>
   </mat-tab-group>
 </div>
