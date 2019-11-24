@@ -81,4 +81,38 @@ export const updateChannel = gql`
   }
 `;
 
+export interface InviteUsers {
+  inviteUsers: boolean;
+}
+
+export const inviteUsers = gql`
+  mutation inviteUsers($channelId:ID!,$usernames:[ID]){
+    inviteUsers(channelId:$channelId, usernames:$usernames)
+  }
+`;
+
+
+export interface InvitationSubscription {
+  invitations: [Channel];
+}
+
+export const invitationSubscription = gql`
+subscription invitations{
+  invitations{
+    id
+    name
+    }
+}`;
+
+export interface JoinChannel {
+  joinChannel: Channel;
+}
+
+export const joinMutation = gql`
+mutation joinChannel($id:ID!){
+  joinChannel(id:$id){
+    id
+    name
+    }
+}`;
 

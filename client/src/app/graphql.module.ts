@@ -3,11 +3,13 @@ import {APOLLO_OPTIONS, ApolloModule} from 'apollo-angular';
 import {HttpLink, HttpLinkModule} from 'apollo-angular-link-http';
 import {InMemoryCache} from 'apollo-cache-inmemory';
 import {HttpClientModule} from '@angular/common/http';
-import { createUploadLink } from 'apollo-upload-client';
-import {ApolloLink} from 'apollo-link';
+import {createUploadLink} from 'apollo-upload-client';
+import {ApolloLink, concat, Operation} from 'apollo-link';
 import {AuthService} from './authentication/auth.service';
 import {ACCESS_TOKEN} from './app.config';
-
+import {WebSocketLink} from 'apollo-link-ws';
+import {getMainDefinition} from 'apollo-utilities';
+import {SubscriptionClient} from 'subscriptions-transport-ws';
 
 
 /**
@@ -15,7 +17,7 @@ import {ACCESS_TOKEN} from './app.config';
  */
 const uri = 'http://localhost:8080/graphql';
 
-function isUpload(operation) {
+function isUpload(operation: Operation) {
   if (operation.variables) {
     for (const key in operation.variables) {
       if (operation.variables[key] instanceof FileList || operation.variables[key] instanceof File) {
@@ -26,31 +28,35 @@ function isUpload(operation) {
   return false;
 }
 
+function isSubscription(operation: Operation) {
+  const mainDefinition = getMainDefinition(operation.query);
+  return mainDefinition.kind === 'OperationDefinition' && mainDefinition.operation === 'subscription';
+}
 
 /**
  * Creates apollo client
  * @param httpLink for apollo client
  */
 export function createApollo(httpLink: HttpLink) {
-  const accessToken = sessionStorage.getItem(ACCESS_TOKEN);
-  let option;
-  if (accessToken) {
-    option = {
-      uri,
+  const authMiddleware = new ApolloLink((req, next) => {
+    req.setContext({
       headers: {
-        Authorization: 'Bearer ' + accessToken
+        Authorization: `Bearer ` + sessionStorage.getItem(ACCESS_TOKEN),
       }
-    };
-  } else {
-    option = { uri };
-  }
+    });
+    return next(req);
+  });
 
   const newLink = ApolloLink.split(
     operation => {
       return isUpload(operation);
     },
-    createUploadLink(option),
-    httpLink.create({uri})
+    concat(authMiddleware, createUploadLink({uri})),
+    ApolloLink.split(
+      op => isSubscription(op),
+      concat(authMiddleware, wsLink),
+      httpLink.create({uri})
+    )
   );
 
   return {
@@ -64,6 +70,19 @@ export function createApollo(httpLink: HttpLink) {
     },
   };
 }
+
+const wsLink = new WebSocketLink({
+  uri: 'ws://localhost:8080/subscriptions',
+  options: {
+    reconnect: true,
+    connectionParams: ({
+      authToken: sessionStorage.getItem(ACCESS_TOKEN),
+      headers: {
+        Authorization: 'Bearer ' + sessionStorage.getItem(ACCESS_TOKEN)
+      }
+    })
+  }
+});
 
 /**
  * Creates the apollo client

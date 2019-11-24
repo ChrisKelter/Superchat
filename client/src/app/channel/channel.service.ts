@@ -12,9 +12,16 @@ import {
   deleteChannel,
   getAllChannels,
   getChannelById,
+  InvitationSubscription,
+  invitationSubscription,
+  InviteUsers,
+  inviteUsers,
+  JoinChannel,
+  joinMutation,
   updateChannel,
   UpdateChannel
 } from './channel.queries';
+import {User} from '../data/user/user';
 
 @Injectable({
   providedIn: 'root'
@@ -55,12 +62,43 @@ export class ChannelService {
   }
 
   public getById(id: number) {
-    return  this.apollo.query<ChannelById>({
+    return this.apollo.query<ChannelById>({
       query: getChannelById,
       variables: {id}
     }).pipe(
       map(result => result.data.channelById)
     );
   }
+
+  public invite(channelId, users: User[]) {
+    const usernames = users.map(user => user.username);
+
+    return this.apollo.mutate<InviteUsers>({
+      mutation: inviteUsers,
+      variables: {channelId, usernames}
+    }).pipe(
+      map(result => result.data.inviteUsers)
+    );
+  }
+
+  public getInvitations() {
+    return this.apollo.subscribe<InvitationSubscription>({
+      query: invitationSubscription,
+    }).pipe(map(result => {
+      return result.data.invitations;
+    }));
+  }
+
+  public joinChannel(channel: Channel) {
+    const id = channel.id;
+    return this.apollo.mutate<JoinChannel>({
+      mutation: joinMutation,
+      variables: {id}
+    }).pipe(map(result => {
+      return result.data.joinChannel;
+    }));
+  }
+
+
 }
 

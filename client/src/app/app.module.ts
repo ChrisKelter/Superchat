@@ -35,9 +35,11 @@ import {MatSortModule} from '@angular/material/sort';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
 import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
-import {MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
+import {MatExpansionModule, MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
 import {FileInputConfig, MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
 import {materialFileInputConfig} from './app.config';
+import { UserAddDialogComponent } from './channel/super-channel/user-add-dialog/user-add-dialog.component';
+import { InvitationsComponent } from './invitations/invitations.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +54,9 @@ import {materialFileInputConfig} from './app.config';
     ManageUserDialogComponent,
     ChannelListComponent,
     ManageChannelDialogComponent,
-    SuperChannelComponent
+    SuperChannelComponent,
+    UserAddDialogComponent,
+    InvitationsComponent
   ],
   imports: [
     BrowserModule,
@@ -79,7 +83,8 @@ import {materialFileInputConfig} from './app.config';
     MatProgressSpinnerModule,
     MaterialFileInputModule,
     MatListModule,
-    MatRippleModule
+    MatRippleModule,
+    MatExpansionModule
   ],
   providers: [
     AuthGuardService,
@@ -98,7 +103,8 @@ import {materialFileInputConfig} from './app.config';
   entryComponents: [
     ConfirmDialogComponent,
     ManageUserDialogComponent,
-    ManageChannelDialogComponent
+    ManageChannelDialogComponent,
+    UserAddDialogComponent
   ]
 })
 export class AppModule { }

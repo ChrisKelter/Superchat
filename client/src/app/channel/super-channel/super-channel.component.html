@@ -2,22 +2,57 @@
   <mat-card>
     <mat-card-title>{{channel.name}}</mat-card-title>
     <mat-card-content>
-      <p>Users:</p>
-      <mat-list *ngFor="let user of channel.users">
-        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
-      </mat-list>
-      <p>Moderators:</p>
-      <mat-list *ngFor="let user of channel.moderators">
-        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
-      </mat-list>
-      <p>Invited:</p>
-      <mat-list *ngFor="let user of channel.moderators">
-        <mat-list-item>{{user.firstName}} {{user.lastName}}</mat-list-item>
-      </mat-list>
-      <p>Messages:</p>
-      <mat-list>
-        <mat-list-item  *ngFor="let message of channel.messages">{{message}}</mat-list-item>
-      </mat-list>
+      <mat-accordion>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{channel.users.length}} Users
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-list>
+            <mat-list-item *ngFor="let user of channel.users">{{user.firstName}} {{user.lastName}}</mat-list-item>
+          </mat-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{channel.moderators.length}} Moderators
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-list>
+            <mat-list-item *ngFor="let user of channel.moderators">{{user.firstName}} {{user.lastName}}</mat-list-item>
+          </mat-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{channel.invited.length}} Invited
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <button mat-raised-button color="primary" (click)="inviteUser()">
+            <mat-icon>person_add</mat-icon>
+            Invite User
+          </button>
+          <mat-list>
+            <mat-list-item *ngFor="let user of channel.invited">{{user.firstName}} {{user.lastName}}</mat-list-item>
+          </mat-list>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel>
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              {{channel.users.length}} Messages
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <mat-list>
+            <mat-list-item *ngFor="let message of channel.messages">{{message}}</mat-list-item>
+          </mat-list>
+        </mat-expansion-panel>
+
+      </mat-accordion>
     </mat-card-content>
   </mat-card>
 </ng-container>
