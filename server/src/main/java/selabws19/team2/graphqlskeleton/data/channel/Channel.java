@@ -9,6 +9,7 @@ import javax.persistence.*;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 
 @Entity
@@ -79,8 +80,9 @@ public class Channel extends AbstractChannel {
         return this.invited.add(user);
     }
 
-    public boolean invite(Collection<User> user) {
-        return this.invited.addAll(user);
+    public boolean invite(Collection<User> usersToInvite) {
+        usersToInvite = usersToInvite.stream().filter(user -> !this.users.contains(user)).collect(Collectors.toSet());
+        return invited.addAll(usersToInvite);
     }
 
     public boolean unInvite(User user) {

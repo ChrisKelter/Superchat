@@ -108,8 +108,6 @@ export class ChannelListComponent implements OnInit {
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
         this.loadChannels();
-      } else if (saveResult) {
-        console.error('failed to edit channel');
       }
     });
   }
