@@ -1,7 +1,7 @@
 import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
 import {MatPaginator} from '@angular/material/paginator';
-import {MatSort} from '@angular/material/sort';
+import {MatSort, Sort} from '@angular/material/sort';
 import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
@@ -14,6 +14,7 @@ import {AuthService} from '../authentication/auth.service';
 export class ChatComponent implements OnInit, OnChanges {
 
   messageText: string;
+  sortedData: Message[];
   selectedChannel: Channel;
   tableSource: MatTableDataSource<Message>;
 
@@ -25,6 +26,19 @@ export class ChatComponent implements OnInit, OnChanges {
   constructor(private channelService: ChannelService, private authService: AuthService) {
     this.dataSource = new MatTableDataSource();
     this.tableSource = new MatTableDataSource();
+  }
+
+  sortData(sort: Sort) {
+    const data = this.tableSource.data;
+    this.sortedData = data.sort((a, b) => {
+      const isAsc = sort.direction === 'asc';
+      switch (sort.active) {
+        case 'timestamp':
+          return compare(a.timestamp, b.timestamp, isAsc);
+        default:
+          return 0;
+      }
+    });
   }
 
   ngOnInit() {
@@ -74,4 +88,8 @@ export class ChatComponent implements OnInit, OnChanges {
     });
   }
 
+}
+
+function compare(a: number | string, b: number | string, isAsc: boolean) {
+  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
 }
