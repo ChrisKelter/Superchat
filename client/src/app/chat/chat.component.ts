@@ -16,6 +16,7 @@ export class ChatComponent implements OnInit, OnChanges {
   messageText: string;
   sortedData: Message[];
   selectedChannel: Channel;
+  selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
 
   dataSource: MatTableDataSource<Channel>;
@@ -80,6 +81,10 @@ export class ChatComponent implements OnInit, OnChanges {
   onSelect(channel: Channel): void {
     this.selectedChannel = channel;
     this.loadMessagesFromSelectedChannel();
+  }
+
+  onMessageSelect(message: Message) {
+    this.selectedMessage = message;
   }
 
   private loadMessagesFromSelectedChannel() {
