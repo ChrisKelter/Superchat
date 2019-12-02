@@ -11,6 +11,7 @@ type Query {
     sendTestMail: Boolean
     allTags: [Tag]
     allMessagesFromChannel(id:ID):[Message]
+    allLogs: [Log]
 }
 
 type Mutation {
@@ -112,4 +113,17 @@ enum UserRole{
     ADMIN,
     CHANNEL_EDITOR,
     USER
+}
+
+type Log{
+    event: LogEvent
+    message: String
+    timestamp: String
+}
+
+enum LogEvent{
+    LOGIN,
+    LOGOUT,
+    MESSAGE_DELETE,
+    CHANNEL_DELETE
 }

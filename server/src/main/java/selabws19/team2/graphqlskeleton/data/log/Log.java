@@ -11,19 +11,19 @@ public class Log {
 
     private LogEvent event;
     private String message;
-    private Date timestamp;
+    private String timestamp;
 
     public Log(String message, Date timestamp, LogEvent event) {
         this.event     = event;
         this.message   = message;
-        this.timestamp = timestamp;
+        this.timestamp = timestamp.toString();
     }
 
     public String getMessage() {
         return message;
     }
 
-    public Date getTimestamp() {
+    public String getTimestamp() {
         return timestamp;
     }
 
