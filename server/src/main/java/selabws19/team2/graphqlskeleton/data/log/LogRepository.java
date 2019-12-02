@@ -1,6 +1,7 @@
 package selabws19.team2.graphqlskeleton.data.log;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 
@@ -9,8 +10,8 @@ import java.util.Collection;
  *
  * @author Lukas Dötlinger
  */
-public interface LogRepository extends JpaRepository<Log, Long> {
+@Repository
+interface LogRepository extends JpaRepository<LogEntity, Long> {
 
-    Log findLogById(Long id);
-    Collection<Log> findLogsByEvent(LogEvent event);
+    Collection<LogEntity> findLogsByEvent(LogEvent event);
 }
