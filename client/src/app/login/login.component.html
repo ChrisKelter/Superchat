@@ -2,11 +2,11 @@
   <mat-card-title>Login</mat-card-title>
   <form class="login-form" [formGroup]="form">
     <mat-form-field class="login-inputs">
-      <input matInput placeholder="Username" required="" name="username" formControlName="username">
+      <input matInput placeholder="Username" required="" name="username" formControlName="username" autocomplete="username">
     </mat-form-field>
     <br>
     <mat-form-field class="login-inputs">
-      <input matInput placeholder="Password" type="password" required="" name="password" formControlName="password">
+      <input matInput placeholder="Password" type="password" required="" name="password" formControlName="password" autocomplete="current-password">
     </mat-form-field>
 
     <button mat-raised-button (click)="doLogin()" [disabled]="!form.valid">Anmelden</button>

@@ -11,11 +11,16 @@ import java.util.Set;
 
 
 @Entity
+@EntityListeners(ChannelListener.class)
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
 
-    private boolean isPublic;
+    // needed so the chennellistener gets called when an manytomany gets updated
+    @Version
+    private Long version;
+
+    boolean isPublic;
 
     @ManyToMany(fetch = FetchType.EAGER)
     private Set<User> moderators = new HashSet<>();
@@ -24,7 +29,7 @@ public class Channel extends AbstractChannel {
     private Set<User> users = new HashSet<>();
 
     @ManyToMany(fetch = FetchType.EAGER)
-    private Set<User> invited;
+    Set<User> invited = new HashSet<>();
 
     @OneToMany(fetch = FetchType.EAGER)
     private Set<SubChannel> subChannels = new HashSet<>();
@@ -73,9 +78,15 @@ public class Channel extends AbstractChannel {
         return this.invited.add(user);
     }
 
+    public boolean invite(Collection<User> usersToInvite) {
+        usersToInvite = usersToInvite.stream().filter(user -> !this.users.contains(user)).collect(Collectors.toSet());
+        return invited.addAll(usersToInvite);
+    }
+
     public boolean unInvite(User user) {
         return this.invited.remove(user);
     }
+
 
     @Override
     public boolean equals(Object o) {
@@ -85,5 +96,13 @@ public class Channel extends AbstractChannel {
         Channel channel = (Channel) o;
 
         return id == channel.id;
+    }
+
+    public boolean join(User user) {
+        if (isPublic || invited.contains(user)) {
+            invited.remove(user);
+            return users.add(user);
+        }
+        return false;
     }
 }

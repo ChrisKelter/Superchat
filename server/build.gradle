@@ -4,8 +4,6 @@ plugins {
 	id 'java'
 }
 
-group = 'selabws19.team2'
-version = '0.0.1-SNAPSHOT'
 sourceCompatibility = '1.8'
 
 repositories {
@@ -33,6 +31,10 @@ dependencies {
 	// mail
 	compile group: 'org.springframework.boot', name: 'spring-boot-starter-mail', version: '2.2.1.RELEASE'
 
+	// reactivex for subscription
+	compile "io.reactivex.rxjava2:rxjava:2.1.5"
+
+
 	testImplementation('org.springframework.boot:spring-boot-starter-test') {
 		exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}
@@ -41,3 +43,5 @@ dependencies {
 test {
 	useJUnitPlatform()
 }
+
+bootRun.dependsOn ':client:packageStatics'

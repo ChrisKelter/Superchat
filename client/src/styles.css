@@ -30,11 +30,6 @@ table {
   overflow: auto;
 }
 
-td.mat-column-action {
-  width: 10px;
-  text-align: center;
-}
-
 .form-full-width
 {
   width: 100%;
@@ -44,4 +39,9 @@ td.mat-column-action {
 /* cover img */
 .mat-card-avatar {
   background-size: cover;
+}
+
+td.icon-column {
+  width: 1px;
+  text-align: center;
 }

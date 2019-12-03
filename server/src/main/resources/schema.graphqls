@@ -11,6 +11,24 @@ type Query {
     sendTestMail: Boolean
 }
 
+type Mutation {
+    login(username: String!, password: String!): AuthData
+    refreshAccessToken(refreshToken: String!): AuthData
+    createUser(input: UserInput, avatar: Upload): User
+    updateUser(input: UserInput, avatar: Upload): User
+    deleteUser(username: String): Boolean
+    createChannel(input:ChannelInput):Channel
+    updateChannel(input:ChannelInput):Channel
+    deleteChannel(id:ID):Boolean
+    testMultiFilesUpload(files: [Upload!]!): Boolean
+    inviteUsers(channelId:ID!, usernames:[ID]):Boolean
+    joinChannel(id:ID!):Channel
+}
+
+type Subscription{
+    invitations: [Channel]
+}
+
 type Channel {
     id:ID!
     name:String
@@ -26,17 +44,7 @@ input ChannelInput {
     isPublic:Boolean
 }
 
-type Mutation {
-    login(username: String!, password: String!): AuthData
-    refreshAccessToken(refreshToken: String!): AuthData
-    createUser(input: UserInput, avatar: Upload): User
-    updateUser(input: UserInput, avatar: Upload): User
-    deleteUser(username: String): Boolean
-    createChannel(input:ChannelInput):Channel
-    updateChannel(input:ChannelInput):Channel
-    deleteChannel(id:ID):Boolean
-    testMultiFilesUpload(files: [Upload!]!): Boolean
-}
+
 
 
 type User {

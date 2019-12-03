@@ -35,7 +35,7 @@ export class ChannelListComponent implements OnInit {
   ngOnInit() {
     this.loadChannels();
     if (this.authService.hasAuthority([UserRole.CHANNEL_EDITOR])) {
-      this.displayedColumns.push('action');
+      this.displayedColumns.push('open', 'edit', 'delete');
     }
   }
 
@@ -108,8 +108,6 @@ export class ChannelListComponent implements OnInit {
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
         this.loadChannels();
-      } else if (saveResult) {
-        console.error('failed to edit channel');
       }
     });
   }
