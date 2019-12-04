@@ -6,8 +6,10 @@ import org.hibernate.annotations.Where;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import javax.persistence.*;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 
 @Entity

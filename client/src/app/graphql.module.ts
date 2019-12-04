@@ -5,15 +5,12 @@ import {InMemoryCache} from 'apollo-cache-inmemory';
 import {HttpClientModule} from '@angular/common/http';
 import {createUploadLink} from 'apollo-upload-client';
 import {ApolloLink, concat, Operation} from 'apollo-link';
-import { createUploadLink } from 'apollo-upload-client';
-import {ApolloLink, concat} from 'apollo-link';
 import {AuthService} from './authentication/auth.service';
 import {GRAPHQL_ENDPOINT} from './app.config';
 import {AuthStorageService} from './authentication/auth-storage.service';
 import {ACCESS_TOKEN} from './app.config';
 import {WebSocketLink} from 'apollo-link-ws';
 import {getMainDefinition} from 'apollo-utilities';
-import {SubscriptionClient} from 'subscriptions-transport-ws';
 
 
 /**
