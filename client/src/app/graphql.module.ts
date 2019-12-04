@@ -6,16 +6,17 @@ import {HttpClientModule} from '@angular/common/http';
 import {createUploadLink} from 'apollo-upload-client';
 import {ApolloLink, concat, Operation} from 'apollo-link';
 import {AuthService} from './authentication/auth.service';
+import {GRAPHQL_ENDPOINT} from './app.config';
+import {AuthStorageService} from './authentication/auth-storage.service';
 import {ACCESS_TOKEN} from './app.config';
 import {WebSocketLink} from 'apollo-link-ws';
 import {getMainDefinition} from 'apollo-utilities';
-import {SubscriptionClient} from 'subscriptions-transport-ws';
 
 
 /**
  * Entry point of GraphQL server
  */
-const uri = 'http://localhost:8080/graphql';
+const uri = GRAPHQL_ENDPOINT;
 
 function isUpload(operation: Operation) {
   if (operation.variables) {
@@ -39,11 +40,13 @@ function isSubscription(operation: Operation) {
  */
 export function createApollo(httpLink: HttpLink) {
   const authMiddleware = new ApolloLink((req, next) => {
-    req.setContext({
-      headers: {
-        Authorization: `Bearer ` + sessionStorage.getItem(ACCESS_TOKEN),
-      }
-    });
+    if (AuthStorageService.isAuthenticated()) {
+      req.setContext({
+        headers: {
+          Authorization: `Bearer ` + AuthStorageService.getAccessToken(),
+        }
+      });
+    }
     return next(req);
   });
 
@@ -61,7 +64,7 @@ export function createApollo(httpLink: HttpLink) {
 
   return {
     link: newLink,
-    cache: new InMemoryCache(),
+    cache: new InMemoryCache({ addTypename: false }),
     // globally disable cache (https://stackoverflow.com/questions/47879016/how-to-disable-cache-in-apollo-link-or-apollo-client)
     defaultOptions: {
       query: {

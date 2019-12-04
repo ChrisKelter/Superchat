@@ -1,5 +1,6 @@
 import gql from 'graphql-tag';
 import {User} from './user';
+import {Department} from './department';
 
 
 export interface AuthUser {
@@ -14,6 +15,13 @@ export const authUser = gql`
           lastName
           roles
           enabled
+          avatar
+          phone
+          office
+          department {
+            id
+            name
+          }
         }
       }
     `;
@@ -30,6 +38,12 @@ export const allUsers = gql`
           lastName
           roles
           enabled
+          phone
+          office
+          department {
+            id
+            name
+          }
         }
       }
     `;
@@ -57,6 +71,12 @@ export const createUser = gql`
          enabled
          roles
          password
+         phone
+         office
+         department {
+            id
+            name
+          }
         }
       }
     `;
@@ -74,6 +94,12 @@ export const updateUser = gql`
          enabled
          roles
          password
+         phone
+         office
+         department {
+            id
+            name
+          }
         }
       }
     `;
@@ -90,6 +116,26 @@ export const userByName = gql`
           lastName
           roles
           enabled
+          avatar
+          phone
+          office
+          department {
+            id
+            name
+          }
+        }
+      }
+    `;
+
+export interface AllDepartments {
+  allDepartments: Department[];
+}
+
+export const allDepartments = gql`
+      query allDepartments {
+        allDepartments {
+          id
+          name
         }
       }
     `;

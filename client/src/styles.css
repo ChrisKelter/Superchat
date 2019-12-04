@@ -35,6 +35,12 @@ table {
   width: 100%;
 }
 
+
+/* cover img */
+.mat-card-avatar {
+  background-size: cover;
+}
+
 td.icon-column {
   width: 1px;
   text-align: center;

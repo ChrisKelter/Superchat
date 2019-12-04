@@ -1,0 +1,64 @@
+import {Component, OnInit} from '@angular/core';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { Observable } from 'rxjs';
+import { map, shareReplay } from 'rxjs/operators';
+import {User} from '../data/user/user';
+import {AuthService} from '../authentication/auth.service';
+import {UserService} from '../data/user/user.service';
+import {Router} from '@angular/router';
+import {DEFAULT_PROFIL_IMG, SERVER_URL} from '../app.config';
+
+@Component({
+  selector: 'app-menu',
+  templateUrl: './menu.component.html',
+  styleUrls: ['./menu.component.css']
+})
+export class MenuComponent implements OnInit {
+
+  isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
+    .pipe(
+      map(result => result.matches),
+      shareReplay()
+    );
+
+
+  currentUser: User;
+  avatar = DEFAULT_PROFIL_IMG;
+
+  constructor(
+    private breakpointObserver: BreakpointObserver,
+    private authService: AuthService,
+    private userService: UserService,
+    private router: Router
+  ) {
+  }
+
+  ngOnInit() {
+    this.addStyleForMenu();
+    this.userService.getCurrentUser().subscribe(res => {
+      this.currentUser = res;
+      if (this.currentUser.avatar) {
+        this.avatar = SERVER_URL + '/file/' + this.currentUser.avatar;
+      }
+    });
+  }
+
+  doLogout() {
+    this.authService.logout().then(() => {
+      this.router.navigateByUrl('/login');
+    });
+  }
+
+
+  addStyleForMenu() {
+    const css = '.mat-expansion-panel-body {\n' +
+      '  padding: 0 0 0 24px!important;\n' +
+      '}';
+    const head = document.getElementsByTagName('head')[0];
+    const style = document.createElement('style');
+    style.type = 'text/css';
+    style.appendChild(document.createTextNode(css));
+    head.appendChild(style);
+  }
+
+}

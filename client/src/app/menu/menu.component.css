@@ -1,0 +1,47 @@
+.sidenav-container {
+  height: 100%;
+}
+
+.sidenav {
+  width: 300px;
+}
+
+.sidenav .mat-toolbar {
+  background: inherit;
+}
+
+.mat-toolbar.mat-primary {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* MODIFY EXPANSION PANEL FOR menu */
+.menu-avatar {
+  width: 50px;
+  height: 50px;
+  margin-top: 5px!important;
+  margin-bottom: 5px;
+  margin-left: 24px;
+}
+
+.app-menu {
+  padding: 0!important;
+}
+
+.mat-expansion-panel, .mat-card
+{
+  box-shadow: none!important;
+}
+
+.mat-expansion-panel .mat-expansion-panel-body {
+  padding: 0!important;
+}
+
+.mat-expansion-panel-body {
+  padding: 0!important;
+}
+
+.notification {
+  margin-right: 15px;
+}
