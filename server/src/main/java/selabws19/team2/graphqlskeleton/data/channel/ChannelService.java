@@ -9,6 +9,7 @@ import selabws19.team2.graphqlskeleton.data.message.Message;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -36,7 +37,7 @@ public class ChannelService implements Serializable {
         return channelRepository.findAll();
     }
 
-    Channel save(Channel channel) {
+    public Channel save(Channel channel) {
         Channel save = channelRepository.save(channel);
         ChannelListener.onChannelChange(save);
         return save;

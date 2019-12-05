@@ -61,7 +61,7 @@ import {MatTabsModule} from '@angular/material/tabs';
     ManageUserDialogComponent,
     ChannelListComponent,
     ChatComponent,
-    TagsComponent
+    TagsComponent,
     ManageChannelDialogComponent,
     SuperChannelComponent,
     MenuComponent,
@@ -102,7 +102,7 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatAutocompleteModule,
     MatTabsModule,
     MatRippleModule,
-    MatExpansionModule
+    MatExpansionModule,
     FormsModule
   ],
   providers: [

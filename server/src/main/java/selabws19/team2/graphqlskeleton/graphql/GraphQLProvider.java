@@ -45,12 +45,12 @@ public class GraphQLProvider {
             UserResolver userResolver,
             AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
-            TestResolver testResolver
-    )
-    {
+            TestResolver testResolver,
             TagResolver tagResolver,
             SubscriptionResolver subscriptionResolver,
             MessageResolver messageResolver
+    )
+    {
         this.userResolver = userResolver;
         this.authenticationResolver = authenticationResolver;
         this.channelResolver = channelResolver;

@@ -16,6 +16,8 @@
             <a mat-list-item [routerLink]="'/settings'">Settings</a>
             <a mat-list-item [routerLink]="'/channels'" *ngIf="authService.isChannelEditor()">Manage Channels</a>
             <a mat-list-item [routerLink]="'/manage-user'" *ngIf="authService.isAdmin()">Manage Users</a>
+            <a mat-list-item [routerLink]="'/chat'">Chat</a>
+            <a mat-list-item [routerLink]="'/tags'">Tags</a>
             <a mat-list-item (click)="doLogout()">Logout</a>
           </mat-nav-list>
         </mat-expansion-panel>
