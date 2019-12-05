@@ -7,6 +7,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.infrastructure.model.User;
+import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
+import selabws19.team2.graphqlskeleton.infrastructure.repository.UserJpaRepository;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -19,7 +22,7 @@ import java.util.Set;
 @Service
 public class UserService implements Serializable {
     @Autowired
-    private UserRepository userRepository;
+    private UserJpaRepository userRepository;
 
     private Logger logger = LoggerFactory.getLogger(UserService.class);
 

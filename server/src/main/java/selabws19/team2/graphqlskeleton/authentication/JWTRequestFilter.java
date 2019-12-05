@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
+import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTTokenUtil;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;

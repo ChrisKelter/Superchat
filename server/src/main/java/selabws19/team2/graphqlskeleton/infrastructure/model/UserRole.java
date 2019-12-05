@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.user;
+package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 public enum UserRole {
     ADMIN,

@@ -1,11 +1,11 @@
-package selabws19.team2.graphqlskeleton.data.user;
+package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 import org.hibernate.annotations.*;
-import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
 
 import javax.persistence.*;
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.Table;
 import java.util.Set;
 
 /**
@@ -15,6 +15,7 @@ import java.util.Set;
 @Entity
 @SQLDelete(sql = "UPDATE USER SET deleted = true WHERE username = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
+@Table(name = "user")
 public class User {
     @Id
     @Column(length = 20)

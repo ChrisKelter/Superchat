@@ -3,15 +3,17 @@ package selabws19.team2.graphqlskeleton.data.user;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.infrastructure.model.Department;
+import selabws19.team2.graphqlskeleton.infrastructure.repository.DepartmentJpaRepository;
 
 import java.util.List;
 
 @Service
 public class DepartmentService {
-    private final DepartmentRepository departmentRepository;
+    private final DepartmentJpaRepository departmentRepository;
     private static final Logger logger = LoggerFactory.getLogger(DepartmentService.class);
 
-    public DepartmentService(DepartmentRepository departmentRepository) {
+    public DepartmentService(DepartmentJpaRepository departmentRepository) {
         this.departmentRepository = departmentRepository;
     }
 

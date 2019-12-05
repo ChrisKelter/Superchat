@@ -1,35 +1,26 @@
-package selabws19.team2.graphqlskeleton.data.refreshtoken;
+package selabws19.team2.graphqlskeleton.domain.authentication.model;
 
-import selabws19.team2.graphqlskeleton.data.user.User;
-
-import javax.persistence.*;
 import java.util.Date;
 
-/**
- * Entity representing RefreshTokens
- * @author Christopher Kelter
- */
-@Entity
-public class RefreshToken {
-    @GeneratedValue
-    @Id
+public class RefreshTokenDomain {
     private int id;
-
-    @OneToOne(cascade = CascadeType.REMOVE)
-    private User user;
+    private AuthUser user;
     private String token;
-    @Temporal(TemporalType.TIMESTAMP)
     private Date expireDate;
 
     public int getId() {
         return id;
     }
 
-    public User getUser() {
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public AuthUser getUser() {
         return user;
     }
 
-    public void setUser(User user) {
+    public void setUser(AuthUser user) {
         this.user = user;
     }
 

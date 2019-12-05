@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.authentication;
+package selabws19.team2.graphqlskeleton.domain.authentication;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -8,12 +8,14 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshToken;
-import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenExpiredException;
-import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenNonExistenceException;
-import selabws19.team2.graphqlskeleton.data.refreshtoken.RefreshTokenService;
-import selabws19.team2.graphqlskeleton.data.user.User;
-import selabws19.team2.graphqlskeleton.data.user.UserService;
+import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.model.RefreshTokenDomain;
+import selabws19.team2.graphqlskeleton.domain.authentication.repository.AuthUserRepository;
+import selabws19.team2.graphqlskeleton.infrastructure.model.RefreshToken;
+import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenExpiredException;
+import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenNonExistenceException;
+import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTTokenUtil;
+import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
 
 
 /**
@@ -28,13 +30,13 @@ public class JWTAuthentication {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    private RefreshTokenService refreshTokenService;
+    private RefreshTokenUtil refreshTokenService;
 
     @Autowired
     private JWTTokenUtil tokenUtil;
 
     @Autowired
-    private UserService userService;
+    private AuthUserRepository authUserRepository;
 
     /**
      * Using the Spring Authentication Manager to authenticate the username and password.
@@ -53,7 +55,7 @@ public class JWTAuthentication {
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
         //load user data
-        User user = userService.load(username);
+        AuthUser user = authUserRepository.load(username);
         return tokenUtil.generateToken(user);
     }
 
@@ -64,7 +66,7 @@ public class JWTAuthentication {
      */
     public String generateNewAccessToken(String token) throws RefreshTokenExpiredException, RefreshTokenNonExistenceException {
         if (refreshTokenService.refreshTokenExists(token)) {
-            RefreshToken refreshToken = refreshTokenService.load(token);
+            RefreshTokenDomain refreshToken = refreshTokenService.load(token);
             if(!refreshTokenService.isTokenExpired(refreshToken)) {
                 return tokenUtil.generateToken(refreshToken.getUser());
             }

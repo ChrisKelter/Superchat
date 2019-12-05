@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import java.io.Serializable;
 import java.util.List;

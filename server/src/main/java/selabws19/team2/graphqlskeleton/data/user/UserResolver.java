@@ -9,6 +9,8 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.file.StorageService;
+import selabws19.team2.graphqlskeleton.infrastructure.model.Department;
+import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import javax.servlet.http.Part;
 import java.io.IOException;

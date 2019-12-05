@@ -1,11 +1,11 @@
-package selabws19.team2.graphqlskeleton.authentication;
+package selabws19.team2.graphqlskeleton.domain.authentication.util;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -94,7 +94,7 @@ public class JWTTokenUtil implements Serializable {
      * @param user data to add to token
      * @return String
      */
-    public String generateToken(User user) {
+    public String generateToken(AuthUser user) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("roles", user.getRoles());
         return doGenerateToken(claims, user.getUsername());

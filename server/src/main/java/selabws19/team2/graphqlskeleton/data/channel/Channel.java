@@ -3,7 +3,7 @@ package selabws19.team2.graphqlskeleton.data.channel;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
-import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import javax.persistence.*;
 import java.util.Collection;
