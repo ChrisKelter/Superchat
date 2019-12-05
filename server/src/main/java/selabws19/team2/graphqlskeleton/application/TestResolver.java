@@ -5,7 +5,7 @@ import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import graphql.schema.DataFetchingEnvironment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.file.StorageService;
+import selabws19.team2.graphqlskeleton.infrastructure.file.StorageService;
 import selabws19.team2.graphqlskeleton.domain.email.Email;
 import selabws19.team2.graphqlskeleton.domain.email.EmailService;
 

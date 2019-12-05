@@ -12,7 +12,7 @@ import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import selabws19.team2.graphqlskeleton.data.user.UserService;
+import selabws19.team2.graphqlskeleton.domain.user.util.UserUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTTokenUtil;
 
 import javax.servlet.FilterChain;
@@ -33,7 +33,7 @@ import java.io.IOException;
 @Component
 public class JWTRequestFilter extends OncePerRequestFilter {
     @Autowired
-    private UserService userService;
+    private UserUtil userService;
 
     @Autowired
     private JWTTokenUtil tokenUtil;
