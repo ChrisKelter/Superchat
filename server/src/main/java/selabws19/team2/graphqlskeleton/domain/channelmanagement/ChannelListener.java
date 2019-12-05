@@ -1,10 +1,15 @@
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 import io.reactivex.BackpressureStrategy;
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
+
+import javax.persistence.PostPersist;
+import javax.persistence.PostUpdate;
 
 /**
  * Listens for actions where channel gets updated
@@ -16,30 +21,29 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ChannelListener {
-    private static final PublishSubject<Channel> subject = PublishSubject.create();
-    private static final Observable<Channel> publish = subject.publish().autoConnect();
+
+    private static final PublishSubject<ManagedChannel> subject = PublishSubject.create();
+    private static final Observable<ManagedChannel> publish = subject.publish().autoConnect();
+
 
     /**
      * @return a Publisher which will have all changed Channels
      */
-    public static Flowable<Channel> getPublisher() {
+    public static Flowable<ManagedChannel> getPublisher() {
         return publish.toFlowable(BackpressureStrategy.BUFFER);
-    }
-
-    public static Observable<Channel> getObservable() {
-        return publish;
     }
 
 
     /**
      * Gets automatically called when a channel gets persisted, because of the {@link @EntityListener} annotation in the Channel
      *
-     * @param c - The channel that was persisted
+     * @param changedChannel - The channel that was persisted
      */
-    //@PostPersist
-    //@PostUpdate
-    public static void onChannelChange(Channel c) {
-        System.out.println(c + " in onchange");
-        subject.onNext(c);
+    @PostPersist
+    @PostUpdate
+    public static void onChannelChange(Channel changedChannel) {
+        ChannelFactory channelFactory = new ChannelFactory();
+        System.out.println(changedChannel + " in onchange");
+        subject.onNext(channelFactory.createManagedChannel(changedChannel));
     }
 }

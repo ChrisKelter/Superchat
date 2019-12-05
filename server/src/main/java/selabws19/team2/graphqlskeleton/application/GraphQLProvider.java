@@ -9,7 +9,7 @@ import graphql.schema.GraphQLSchema;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
+import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelResolver;
 import selabws19.team2.graphqlskeleton.data.user.UserResolver;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
 

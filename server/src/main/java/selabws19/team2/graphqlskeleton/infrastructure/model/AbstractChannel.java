@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 import org.checkerframework.common.aliasing.qual.Unique;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;

@@ -1,5 +1,5 @@
 
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.application;
 
 import graphql.servlet.core.ApolloSubscriptionConnectionListener;
 import io.jsonwebtoken.ExpiredJwtException;
