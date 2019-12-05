@@ -5,8 +5,6 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
-import selabws19.team2.graphqlskeleton.infrastructure.model.RefreshToken;
 
 import javax.annotation.PostConstruct;
 import java.util.ArrayList;
