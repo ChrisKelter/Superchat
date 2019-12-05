@@ -6,9 +6,8 @@ import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
 import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
 import {UserRole} from '../data/user/user';
-
-const ACCESS_TOKEN = 'access_token';
-const REFRESH_TOKEN = 'refresh_token';
+import {ACCESS_TOKEN, REFRESH_TOKEN} from '../app.config';
+import {AuthStorageService} from './auth-storage.service';
 
 /**
  * Service for Authentication
@@ -19,40 +18,7 @@ const REFRESH_TOKEN = 'refresh_token';
   providedIn: 'root'
 })
 export class AuthService {
-
   constructor(private apollo: Apollo) {
-  }
-
-  /**
-   * Retrieve JWT access token from sessionStorage
-   * @return string
-   */
-  public getAccessToken(): string {
-    return sessionStorage.getItem(ACCESS_TOKEN);
-  }
-
-  /**
-   * Stores JWT access token in sessionStorage
-   * @param token to store
-   */
-  public setAccessToken(token: string) {
-    sessionStorage.setItem(ACCESS_TOKEN, token);
-  }
-
-  /**
-   * Retrieve refresh token from sessionStorage
-   * @return string
-   */
-  public getRefreshToken(): string {
-    return sessionStorage.getItem(REFRESH_TOKEN);
-  }
-
-  /**
-   * Stores refresh token to sessionStorage
-   * @param token to store
-   */
-  public setRefreshToken(token: string) {
-    sessionStorage.setItem(REFRESH_TOKEN, token);
   }
 
   /**
@@ -61,13 +27,13 @@ export class AuthService {
    */
   public isAccessTokenExpired(): boolean {
     const jwtHelper = new JwtHelperService();
-    return jwtHelper.isTokenExpired(this.getAccessToken());
+    return jwtHelper.isTokenExpired(AuthStorageService.getAccessToken());
   }
 
   public getUsername(): string {
     if (this.isAuthenticated()) {
       const jwtHelper = new JwtHelperService();
-      return jwtHelper.decodeToken(this.getAccessToken()).sub;
+      return jwtHelper.decodeToken(AuthStorageService.getAccessToken()).sub;
     }
   }
 
@@ -75,9 +41,9 @@ export class AuthService {
    * Retrieve roles if JWT access token exists
    */
   public getRoles(): string[] {
-    if (this.getAccessToken()) {
+    if (AuthStorageService.getAccessToken()) {
       const jwtHelper = new JwtHelperService();
-      const decodedToken = jwtHelper.decodeToken(this.getAccessToken());
+      const decodedToken = jwtHelper.decodeToken(AuthStorageService.getAccessToken());
       return decodedToken.roles;
     }
     return [];
@@ -102,7 +68,7 @@ export class AuthService {
    * @return boolean
    */
   public isAuthenticated(): boolean {
-    return this.getAccessToken() != null;
+    return AuthStorageService.isAuthenticated();
   }
 
   /**
@@ -134,8 +100,8 @@ export class AuthService {
       const authData = Object.assign(new AuthData(), res.data.login);
       // save tokens
       if (authData.success) {
-        this.setRefreshToken(authData.refreshToken);
-        this.setAccessToken(authData.accessToken);
+        AuthStorageService.setRefreshToken(authData.refreshToken);
+        AuthStorageService.setAccessToken(authData.accessToken);
       }
 
       return authData;
@@ -162,11 +128,11 @@ export class AuthService {
 
     return this.apollo.mutate<RefreshAccessToken>({
       mutation: refreshAccessToken,
-      variables: {refreshToken: this.getRefreshToken()}
+      variables: {refreshToken: AuthStorageService.getRefreshToken()}
     }).pipe(map(res => {
       const authData = Object.assign(new AuthData(), res.data.refreshAccessToken);
       if (authData.success) {
-        this.setAccessToken(authData.accessToken);  // save new JWT access token
+        AuthStorageService.setAccessToken(authData.accessToken);  // save new JWT access token
       }
       return authData;
     }));
@@ -174,5 +140,9 @@ export class AuthService {
 
   isChannelEditor() {
     return this.hasAuthority([UserRole.CHANNEL_EDITOR]);
+  }
+
+  isAdmin() {
+    return this.hasAuthority([UserRole.ADMIN]);
   }
 }

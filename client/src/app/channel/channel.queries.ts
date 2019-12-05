@@ -5,21 +5,41 @@ export interface AllChannels {
   allChannels: Channel[];
 }
 
-export const getAllChannels = gql`
+const fullUser = `
+  username
+  firstName
+  lastName`;
+
+export const getAllChannels = gql(`
   query allChannels{
     allChannels{
       id
       name
       isPublic
-      users {
-        username
-      }
-      creator{
-        username
+      creator{`
+  + fullUser + `
       }
     }
   }
-`;
+`);
+
+export interface ChannelById {
+  channelById: Channel;
+}
+
+export const getChannelById = gql(`
+  query channelById($id:ID){
+    channelById(id:$id){
+      id
+      name
+      isPublic
+      users {` + fullUser + `}
+      invited{` + fullUser + `}
+      moderators{` + fullUser + `}
+      creator{` + fullUser + `}
+    }
+  }
+`);
 
 export interface CreateChannel {
   createChannel: Channel;
@@ -61,6 +81,40 @@ export const updateChannel = gql`
   }
 `;
 
+export interface InviteUsers {
+  inviteUsers: boolean;
+}
+
+export const inviteUsers = gql`
+  mutation inviteUsers($channelId:ID!,$usernames:[ID]){
+    inviteUsers(channelId:$channelId, usernames:$usernames)
+  }
+`;
+
+
+export interface InvitationSubscription {
+  invitations: [Channel];
+}
+
+export const invitationSubscription = gql`
+subscription invitations{
+  invitations{
+    id
+    name
+    }
+}`;
+
+export interface JoinChannel {
+  joinChannel: Channel;
+}
+
+export const joinMutation = gql`
+mutation joinChannel($id:ID!){
+  joinChannel(id:$id){
+    id
+    name
+    }
+}`;
 
 export interface AllMessagesFromChannel {
   allMessagesFromChannel: Message[];

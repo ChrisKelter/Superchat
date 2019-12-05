@@ -9,6 +9,9 @@ import {NotFoundComponent} from './error/not-found/not-found.component';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
 import {ChatComponent} from './chat/chat.component';
 import {TagsComponent} from './tags/tags.component';
+import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
+import {SettingsComponent} from './user/settings/settings.component';
+import {InvitationsComponent} from './invitations/invitations.component';
 
 /**
  * Routes of application
@@ -16,10 +19,13 @@ import {TagsComponent} from './tags/tags.component';
 const routes: Routes = [
   {path: '', component: WelcomeComponent, canActivate: [AuthGuardService]},
   {path: 'welcome', component: WelcomeComponent, canActivate: [AuthGuardService]},
+  {path: 'settings', component: SettingsComponent, canActivate: [AuthGuardService]},
   {path: 'manage-user', component: ManageUserComponent, canActivate: [AuthGuardService], data: {allowedRoles: ['ADMIN']}},
   {path: 'channels', component: ChannelListComponent, canActivate: [AuthGuardService]},
   {path: 'chat', component: ChatComponent, canActivate: [AuthGuardService]},
   {path: 'tags', component: TagsComponent},
+  {path: 'channel/:id', component: SuperChannelComponent, canActivate: [AuthGuardService]},
+  {path: 'invitations', component: InvitationsComponent, canActivate: [AuthGuardService]},
   {path: 'login', component: LoginComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},

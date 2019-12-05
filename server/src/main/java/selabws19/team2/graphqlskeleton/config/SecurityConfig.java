@@ -45,8 +45,15 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 //Permit access for all to error pages
                 .antMatchers("/error/**")
                 .permitAll()
+                //permit access to files
+                .antMatchers("/file/**").permitAll()
                 //Permit access  graphql
                 .antMatchers("/graphql/**").permitAll()
+                // Permit access to static resources
+                .antMatchers("/index.html").permitAll()
+                .antMatchers("/*.js").permitAll()
+                // Permit access to subscriptions websocket endpoint
+                .antMatchers("/subscriptions/**").permitAll()
                 .anyRequest().authenticated();
 
         http.sessionManagement()

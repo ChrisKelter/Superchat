@@ -4,6 +4,7 @@ import com.coxautodev.graphql.tools.SchemaParser;
 import com.google.common.base.Charsets;
 import com.google.common.io.Resources;
 import graphql.GraphQL;
+import graphql.execution.SubscriptionExecutionStrategy;
 import graphql.schema.GraphQLSchema;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
@@ -24,6 +25,7 @@ import java.net.URL;
  * Creates an GraphQL instance, reads the schema file and
  * registers resolvers for requests
  * <a href="https://www.graphql-java.com/tutorials/getting-started-with-spring-boot/">Source</a>
+ *
  * @author Christopher Kelter
  * @version 1.1
  */
@@ -43,11 +45,12 @@ public class GraphQLProvider {
             UserResolver userResolver,
             AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
-            TestResolver testResolver,
+            TestResolver testResolver
+    )
+    {
             TagResolver tagResolver,
             SubscriptionResolver subscriptionResolver,
             MessageResolver messageResolver
-    ) {
         this.userResolver = userResolver;
         this.authenticationResolver = authenticationResolver;
         this.channelResolver = channelResolver;
@@ -67,7 +70,11 @@ public class GraphQLProvider {
         URL url = Resources.getResource("schema.graphqls");
         String sdl = Resources.toString(url, Charsets.UTF_8);
         GraphQLSchema graphQLSchema = buildSchema(sdl);
-        this.graphQL = GraphQL.newGraphQL(graphQLSchema).build();
+        this.graphQL = GraphQL
+                .newGraphQL(graphQLSchema)
+                .subscriptionExecutionStrategy(new SubscriptionExecutionStrategy())
+                .build();
+
     }
 
     private GraphQLSchema buildSchema(String sdl) {
@@ -86,7 +93,6 @@ public class GraphQLProvider {
                 .build()
                 .makeExecutableSchema();
     }
-
 
 
 }

@@ -1,20 +1,20 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {SecuredComponent} from './secured.component';
+import {SuperChannelComponent} from './super-channel.component';
 
-describe('SecuredComponent', () => {
-  let component: SecuredComponent;
-  let fixture: ComponentFixture<SecuredComponent>;
+describe('SuperChannelComponent', () => {
+  let component: SuperChannelComponent;
+  let fixture: ComponentFixture<SuperChannelComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ SecuredComponent ]
+      declarations: [ SuperChannelComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(SecuredComponent);
+    fixture = TestBed.createComponent(SuperChannelComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

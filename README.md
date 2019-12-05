@@ -1,6 +1,33 @@
 # SE Lab - Team 2
 by Oskar Neuhuber, Christopher Kelter, Lukas Dötlinger, Davide De Sclavis und Manuel Buchauer
 
+## Usage
+
+To build the project, you nedd to have Gradle, as well as JDK 1.8 installed on your system.
+
+In the root directory, run `gradle bootRun` to start the app. This command will:
+- install NodeJs 13.1.0 locally
+- build the `client` module
+- add the static frontend files to the server
+- start the *SpringBoot* application
+
+Open [http://localhost:8080/index.html](http://localhost:8080/index.html) in your browser to start using the app.
+
+The following accounts are available:
+
+| username | password | role |
+|   ---   |    ---   |    ---     |
+| `admin` | `passwd` | `ADMIN`    |
+| `user1` | `passwd` | `TEACHER` |
+| `user2` | `passwd` | `STUDENT`  |
+
+Alternatively, you can also start an *Angular* development server with `gradle client:npm_start`. This will only start the frontent and serve it at [http://localhost:4200/](http://localhost:4200/).
+
+## Descirption
+- The `Java Spring Boot GraphQL` application is a available at [http://localhost:8080/](http://localhost:8080/) and the entry point for the `GraphQL` requests is [http://localhost:8080/graphql](http://localhost:8080/graphql)
+- The `Angular` application is available at [http://localhost:8080/index.html](http://localhost:8080/index.html) and connects with Apollo for Angular to the `Spring Boot GraphQL` application. 
+
+
 # Technologien und Frameworks
 - **Buildprozess**: Gradle
 - **Persistenz, Anwendungslogik**: Spring Boot mit Modulen
@@ -19,20 +46,3 @@ by Oskar Neuhuber, Christopher Kelter, Lukas Dötlinger, Davide De Sclavis und M
     - [x] Zentrales Logging relevanter Vorgänge
     - [x] Unmittelbare Updates von UI-Views bei Änderungen von Daten oder bei der Ausführung Hintergrund-Prozessen
 2. Softwareprojekt
-
-## Usage
-
-To access the application, start the `Java Spring Boot GraphQL` application and the `Angular` application and then connect to [http://localhost:4200/](http://localhost:4200/).
-
-The following accounts are available:
-
-| username | password | role |
-|   ---   |    ---   |    ---     |
-| `admin` | `passwd` | `ADMIN`    |
-| `user1` | `passwd` | `TEACHER` |
-| `user2` | `passwd` | `STUDENT`  |
-
-
-## Descirption
-- The `Java Spring Boot GraphQL` application is a available at [http://localhost:8080/](http://localhost:8080/) and the entry point for the `GraphQL` requests is [http://localhost:8080/graphql](http://localhost:8080/graphql)
-- The `Angular` application is available at [http://localhost:4200](http://localhost/4200) and connects with Apollo for Angular to the `Spring Boot GraphQL` application

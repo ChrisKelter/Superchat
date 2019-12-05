@@ -6,12 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.data.message.Message;
+import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
+import java.util.Set;
 
 /**
- * Service for accessing and manipulating channel data.
+ * Service for accessing and manipulating Channel data.
  *
  * @author Neuhuber Oskar
  */
@@ -30,14 +32,14 @@ public class ChannelService implements Serializable {
         return channelRepository.findById(id).orElse(null);
     }
 
-    Collection<Channel> getAllChannels() {
+    List<Channel> getAll() {
         return channelRepository.findAll();
     }
 
-    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
-    public Channel save(Channel channel) {
-        logger.info("channel {} created", channel.getName());
-        return channelRepository.save(channel);
+    Channel save(Channel channel) {
+        Channel save = channelRepository.save(channel);
+        ChannelListener.onChannelChange(save);
+        return save;
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
@@ -57,4 +59,12 @@ public class ChannelService implements Serializable {
         }
         return null;
     }
+    boolean exists(String name){
+        return channelRepository.existsByName(name);
+    }
+
+    Set<Channel> findInvitationsOfUser(User user) {
+        return channelRepository.findInvitationsByInvitedContains(user);
+    }
+
 }

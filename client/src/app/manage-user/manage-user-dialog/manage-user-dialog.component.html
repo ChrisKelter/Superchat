@@ -5,24 +5,56 @@
 
 <form [formGroup]="userFormGroup">
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Username" type="text" name="username" id="username" formControlName="username">
+    <input matInput
+           placeholder="Username"
+           type="text"
+           name="username"
+           id="username"
+           formControlName="username"
+           [errorStateMatcher]="errorMatcher"
+           required>
+    <mat-error *ngIf="userFormGroup.get('username').hasError('usernameExists')">
+      Benutzername existiert bereits
+    </mat-error>
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Password" type="text" name="password" id="password" formControlName="password">
+    <input matInput placeholder="Password" type="password" name="password" id="password" formControlName="password" [required]="newUser">
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Firstname" type="text" name="firstname" id="firstname" formControlName="firstName">
+    <input matInput placeholder="Firstname" type="text" name="firstname" id="firstname" formControlName="firstName" required>
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
-    <input matInput placeholder="Lastname" type="text" name="lastname" id="lastname" formControlName="lastName">
+    <input matInput placeholder="Lastname" type="text" name="lastname" id="lastname" formControlName="lastName" required>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Phone" type="text" name="phone" id="phone" formControlName="phone" required>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Office" type="text" name="office" id="office" formControlName="office" required>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <input type="text" placeholder="Department" matInput formControlName="department" [matAutocomplete]="auto" required>
+    <mat-autocomplete #auto="matAutocomplete">
+      <mat-option *ngFor="let option of filteredDepartments | async" [value]="option.name">
+        {{option.name}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <ngx-mat-file-input formControlName="avatar" placeholder="Avatar" ></ngx-mat-file-input>
+    <mat-icon matSuffix>add_photo_alternate</mat-icon>
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
     <mat-label>Roles</mat-label>
-    <mat-select multiple formControlName="roles">
+    <mat-select multiple formControlName="roles" required>
       <mat-option  *ngFor="let role of roles" [value]="role">{{role}}</mat-option>
     </mat-select>
   </mat-form-field>
@@ -30,7 +62,7 @@
   <mat-slide-toggle name="enabled" id="enabled" formControlName="enabled" color="primary">Enabled</mat-slide-toggle>
 
   <mat-dialog-actions>
-    <button mat-raised-button color="primary" (click)="doSave()">Speichern</button>
+    <button mat-raised-button color="primary" (click)="doSave()" [disabled]="!userFormGroup.valid">Speichern</button>
     <button mat-raised-button (click)="doAbort()">Abbrechen</button>
   </mat-dialog-actions>
 </form>

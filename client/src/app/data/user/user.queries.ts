@@ -1,5 +1,6 @@
 import gql from 'graphql-tag';
 import {User} from './user';
+import {Department} from './department';
 
 
 export interface AuthUser {
@@ -14,6 +15,13 @@ export const authUser = gql`
           lastName
           roles
           enabled
+          avatar
+          phone
+          office
+          department {
+            id
+            name
+          }
         }
       }
     `;
@@ -30,6 +38,12 @@ export const allUsers = gql`
           lastName
           roles
           enabled
+          phone
+          office
+          department {
+            id
+            name
+          }
         }
       }
     `;
@@ -49,14 +63,20 @@ export interface CreateUser {
 }
 
 export const createUser = gql`
-      mutation createUser($user:UserInput){
-        createUser(input: $user) {
+      mutation createUser($user:UserInput, $avatar: Upload){
+        createUser(input: $user, avatar: $avatar) {
          username
          firstName
          lastName
          enabled
          roles
          password
+         phone
+         office
+         department {
+            id
+            name
+          }
         }
       }
     `;
@@ -66,14 +86,20 @@ export interface UpdateUser {
 }
 
 export const updateUser = gql`
-      mutation updateUser($user:UserInput){
-        updateUser(input: $user) {
+      mutation updateUser($user:UserInput, $avatar: Upload){
+        updateUser(input: $user, avatar: $avatar) {
          username
          firstName
          lastName
          enabled
          roles
          password
+         phone
+         office
+         department {
+            id
+            name
+          }
         }
       }
     `;
@@ -90,6 +116,26 @@ export const userByName = gql`
           lastName
           roles
           enabled
+          avatar
+          phone
+          office
+          department {
+            id
+            name
+          }
+        }
+      }
+    `;
+
+export interface AllDepartments {
+  allDepartments: Department[];
+}
+
+export const allDepartments = gql`
+      query allDepartments {
+        allDepartments {
+          id
+          name
         }
       }
     `;

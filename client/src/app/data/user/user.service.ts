@@ -4,6 +4,8 @@ import {Observable} from 'rxjs';
 import {User} from './user';
 import {map} from 'rxjs/operators';
 import {
+  allDepartments,
+  AllDepartments,
   allUsers,
   AllUsers,
   AuthUser,
@@ -17,6 +19,7 @@ import {
   userByName,
   UserByUsername
 } from './user.queries';
+import {Department} from './department';
 
 /**
  * Services for sending requests to retrieve and manipulate user data
@@ -84,13 +87,15 @@ export class UserService {
   /**
    * Sends request to add specific user and returns new user object if saving was successful
    * @param user to add
+   * @param avatar to upload
    * @return Observable<User>
    */
-  public addUser(user: User) {
+  public addUser(user: User, avatar: File) {
     return this.apollo
       .mutate<CreateUser>({
         mutation: createUser,
-        variables: {user}
+        variables: {user, avatar},
+        context: {useMultipart: true}
       }).pipe(map(res => {
         return res.data.createUser;
       }));
@@ -99,13 +104,15 @@ export class UserService {
   /**
    * Sends request to update specific user and returns updated user if saving was successful
    * @param user to update
+   * @param avatar to upload
    * @return Observable<User>
    */
-  public editUser(user: User) {
+  public editUser(user: User, avatar: File) {
+    console.log(avatar);
     return this.apollo
       .mutate<UpdateUser>({
         mutation: updateUser,
-        variables: {user}
+        variables: {user, avatar}
       }).pipe(map(res => {
         return res.data.updateUser;
       }));
@@ -124,5 +131,21 @@ export class UserService {
       }).pipe(map(res => {
         return res.data.deleteUser;
       }));
+  }
+
+  /**
+   * Retrieve all departments
+   * @return Observable<Department[]>
+   */
+  public getAllDepartments(): Observable<Department[]> {
+    return this.apollo
+      .query<AllDepartments>({
+        query: allDepartments,
+      })
+      .pipe(
+        map(result => {
+          return Object.assign([new Department()], result.data.allDepartments);
+        })
+      );
   }
 }

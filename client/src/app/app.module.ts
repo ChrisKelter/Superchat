@@ -8,7 +8,6 @@ import {AppRoutingModule} from './app-routing.module';
 import {WelcomeComponent} from './welcome/welcome.component';
 import {LoginComponent} from './login/login.component';
 import {TokenInterceptor} from './authentication/token-interseptor';
-import {SecuredComponent} from './secured/secured.component';
 import {ManageUserComponent} from './manage-user/manage-user.component';
 import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
 import {NotFoundComponent} from './error/not-found/not-found.component';
@@ -36,6 +35,18 @@ import {ChannelListComponent} from './channel/channel-list/channel-list.componen
 import {ManageChannelDialogComponent} from './channel/manage-channel-dialog/manage-channel-dialog.component';
 import {ChatComponent} from './chat/chat.component';
 import {TagsComponent} from './tags/tags.component';
+import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
+import {MatExpansionModule, MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
+import {MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
+import {materialFileInputConfig} from './app.config';
+import { UserAddDialogComponent } from './channel/super-channel/user-add-dialog/user-add-dialog.component';
+import { InvitationsComponent } from './invitations/invitations.component';
+import { MenuComponent } from './menu/menu.component';
+import { LayoutModule } from '@angular/cdk/layout';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
+import { SettingsComponent } from './user/settings/settings.component';
+import {MatTabsModule} from '@angular/material/tabs';
 
 
 @NgModule({
@@ -43,7 +54,6 @@ import {TagsComponent} from './tags/tags.component';
     AppComponent,
     WelcomeComponent,
     LoginComponent,
-    SecuredComponent,
     ManageUserComponent,
     AccessDeniedComponent,
     NotFoundComponent,
@@ -51,8 +61,14 @@ import {TagsComponent} from './tags/tags.component';
     ManageUserDialogComponent,
     ChannelListComponent,
     ChatComponent,
-    ManageChannelDialogComponent,
     TagsComponent
+    ManageChannelDialogComponent,
+    SuperChannelComponent,
+    MenuComponent,
+    SettingsComponent,
+    SuperChannelComponent,
+    UserAddDialogComponent,
+    InvitationsComponent
   ],
   imports: [
     BrowserModule,
@@ -76,6 +92,17 @@ import {TagsComponent} from './tags/tags.component';
     MatSelectModule,
     MatPaginatorModule,
     MatSortModule,
+    MatProgressSpinnerModule,
+    MaterialFileInputModule,
+    MatListModule,
+    MatRippleModule,
+    LayoutModule,
+    MatSidenavModule,
+    MatExpansionModule,
+    MatAutocompleteModule,
+    MatTabsModule,
+    MatRippleModule,
+    MatExpansionModule
     FormsModule
   ],
   providers: [
@@ -85,13 +112,18 @@ import {TagsComponent} from './tags/tags.component';
       useClass: TokenInterceptor,
       multi: true
     },
-    AuthService
+    AuthService,
+    {
+      provide: NGX_MAT_FILE_INPUT_CONFIG,
+      useValue: materialFileInputConfig
+    }
   ],
   bootstrap: [AppComponent],
   entryComponents: [
     ConfirmDialogComponent,
     ManageUserDialogComponent,
-    ManageChannelDialogComponent
+    ManageChannelDialogComponent,
+    UserAddDialogComponent
   ]
 })
 export class AppModule { }

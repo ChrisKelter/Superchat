@@ -5,6 +5,7 @@ import {AuthService} from './auth.service';
 import {filter, switchMap, take} from 'rxjs/operators';
 import {AuthData} from './AuthData';
 import {Router} from '@angular/router';
+import {AuthStorageService} from './auth-storage.service';
 
 /**
  * TokenInterceptor adds the JWT to the HTTP header if user is logged in.
@@ -23,7 +24,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
-    if (this.authService.getAccessToken()) {
+    if (AuthStorageService.getAccessToken()) {
       if (this.authService.isAccessTokenExpired()) {
         // if query contains refreshAccessToken mutation send request without Auth header
         if (String(req.body.query).includes('refreshAccessToken')) {
@@ -34,7 +35,7 @@ export class TokenInterceptor implements HttpInterceptor {
         return this.handleUnauthorizedError(req, next);
       } else {
         // JWT is valid: add token to header
-        return next.handle(this.addToken(req, this.authService.getAccessToken()));
+        return next.handle(this.addToken(req, AuthStorageService.getAccessToken()));
       }
     } else {
       // no JWT saved: send request without JWT in header
@@ -73,8 +74,8 @@ export class TokenInterceptor implements HttpInterceptor {
         this.isRefreshing = false;
 
         if (data.success) {
-          this.refreshTokenSubject.next(this.authService.getAccessToken());
-          return next.handle(this.addToken(request, this.authService.getAccessToken()));
+          this.refreshTokenSubject.next(AuthStorageService.getAccessToken());
+          return next.handle(this.addToken(request, AuthStorageService.getAccessToken()));
         } else {
           this.authService.logout().then(() =>
             this.router.navigateByUrl('/login'));

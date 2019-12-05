@@ -1,9 +1,11 @@
-package selabws19.team2.graphqlskeleton.data;
+package selabws19.team2.graphqlskeleton.data.file;
 
 import org.apache.commons.io.FilenameUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.FileSystemUtils;
 
@@ -11,6 +13,7 @@ import javax.annotation.PostConstruct;
 import javax.servlet.http.Part;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -62,6 +65,20 @@ public class StorageService {
      */
     public Path load(String filename) {
         return this.rootLocation.resolve(filename);
+    }
+
+    public Resource loadAsResource(String fileName) throws FileNotFoundException {
+        try {
+            Path filePath = this.rootLocation.resolve(fileName);
+            Resource resource = new UrlResource(filePath.toUri());
+            if(resource.exists()) {
+                return resource;
+            } else {
+                throw new FileNotFoundException("File not found " + fileName);
+            }
+        } catch (MalformedURLException e) {
+            throw new FileNotFoundException("File not found " + fileName);
+        }
     }
 
     /**
