@@ -4,7 +4,6 @@ import io.reactivex.BackpressureStrategy;
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 
@@ -22,14 +21,14 @@ import javax.persistence.PostUpdate;
 @Component
 public class ChannelListener {
 
-    private static final PublishSubject<ManagedChannel> subject = PublishSubject.create();
-    private static final Observable<ManagedChannel> publish = subject.publish().autoConnect();
+    private static final PublishSubject<ChannelDTO> subject = PublishSubject.create();
+    private static final Observable<ChannelDTO> publish = subject.publish().autoConnect();
 
 
     /**
      * @return a Publisher which will have all changed Channels
      */
-    public static Flowable<ManagedChannel> getPublisher() {
+    public static Flowable<ChannelDTO> getPublisher() {
         return publish.toFlowable(BackpressureStrategy.BUFFER);
     }
 
@@ -44,6 +43,6 @@ public class ChannelListener {
     public static void onChannelChange(Channel changedChannel) {
         ChannelFactory channelFactory = new ChannelFactory();
         System.out.println(changedChannel + " in onchange");
-        subject.onNext(channelFactory.createManagedChannel(changedChannel));
+        subject.onNext(channelFactory.createChannelDTO(changedChannel));
     }
 }

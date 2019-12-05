@@ -9,6 +9,7 @@ import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 import javax.annotation.PostConstruct;
 
 @Component
+public
 class ChannelUserFactory {
     private ObjectMapper mapper = new ObjectMapper();
 

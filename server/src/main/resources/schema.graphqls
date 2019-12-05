@@ -4,7 +4,6 @@ type Query {
     authUser: User
     userByUsername(username: ID): User
     allUsers: [User]
-    channelByName(name:String):Channel
     channelById(id:ID):Channel
     allChannels: [Channel]
     allDepartments: [Department]
@@ -33,10 +32,10 @@ type Channel {
     id:ID!
     name:String
     isPublic:Boolean
-    creator:User
-    users:[User]
-    invited:[User]
-    moderators:[User]
+    creator:ChannelUser
+    users:[ChannelUser]
+    invited:[ChannelUser]
+    moderators:[ChannelUser]
 }
 input ChannelInput {
     id:ID
@@ -44,7 +43,9 @@ input ChannelInput {
     isPublic:Boolean
 }
 
-
+type ChannelUser{
+    username: ID!
+}
 
 
 type User {

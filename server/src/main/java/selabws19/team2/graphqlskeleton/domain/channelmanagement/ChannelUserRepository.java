@@ -7,6 +7,7 @@ import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 import selabws19.team2.graphqlskeleton.infrastructure.repository.UserJpaRepository;
 
 @Repository
+public
 class ChannelUserRepository {
 
     private final ChannelUserFactory userFactory;

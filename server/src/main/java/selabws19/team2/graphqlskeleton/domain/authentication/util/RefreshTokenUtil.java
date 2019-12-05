@@ -3,7 +3,6 @@ package selabws19.team2.graphqlskeleton.domain.authentication.util;
 import org.apache.commons.codec.binary.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
@@ -23,8 +22,7 @@ import java.util.Random;
  */
 @Service
 public class RefreshTokenUtil implements Serializable {
-    @Autowired
-    private RefreshTokenRepository refreshTokenRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
 
     @Value("${jwt.refreshtoken.validity}")
     private int refreshTokenValidity;
@@ -33,6 +31,10 @@ public class RefreshTokenUtil implements Serializable {
     private int refreshTokenLength;
 
     private final Logger logger = LoggerFactory.getLogger(RefreshTokenUtil.class);
+
+    public RefreshTokenUtil(RefreshTokenRepository refreshTokenRepository) {
+        this.refreshTokenRepository = refreshTokenRepository;
+    }
 
     /**
      * Generates and saves {@link RefreshTokenDomain} for username

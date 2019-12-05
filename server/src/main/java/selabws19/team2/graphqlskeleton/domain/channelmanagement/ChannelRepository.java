@@ -24,38 +24,38 @@ public class ChannelRepository {
         this.channelFactory = channelFactory;
     }
 
-    public ManagedChannel findFirstByName(String name) {
+    public ChannelDTO findFirstByName(String name) {
         Channel firstByName = channelJpaRepository.findFirstByName(name);
-        return channelFactory.createManagedChannel(firstByName);
+        return channelFactory.createChannelDTO(firstByName);
     }
 
     public boolean existsByName(String name) {
         return channelJpaRepository.existsByName(name);
     }
 
-    public Set<ManagedChannel> findInvitationsByUser(ChannelUser user) {
+    public Set<ChannelDTO> findInvitationsByUser(ChannelUser user) {
         User jpaUser = userJpaRepository.findFirstByUsername(user.getUsername());
         Set<Channel> invitedChannels = channelJpaRepository.findInvitationsByInvitedContains(jpaUser);
-        return invitedChannels.stream().map(channelFactory::createManagedChannel).collect(Collectors.toSet());
+        return invitedChannels.stream().map(channelFactory::createChannelDTO).collect(Collectors.toSet());
     }
 
-    public Optional<ManagedChannel> findById(int id) {
+    public Optional<ChannelDTO> findById(int id) {
         Optional<Channel> optionalChannel = channelJpaRepository.findById(id);
-        return optionalChannel.map(channelFactory::createManagedChannel);
+        return optionalChannel.map(channelFactory::createChannelDTO);
     }
 
-    public ManagedChannel save(ManagedChannel channel) {
+    public ChannelDTO save(ChannelDTO channel) {
         Channel c = channelFactory.createChannel(channel);
-        return channelFactory.createManagedChannel(channelJpaRepository.save(c));
+        return channelFactory.createChannelDTO(channelJpaRepository.save(c));
     }
 
-    public void delete(ManagedChannel channel) {
+    public void delete(ChannelDTO channel) {
         Channel toDelete = channelFactory.createChannel(channel);
         channelJpaRepository.delete(toDelete);
     }
 
-    public List<ManagedChannel> findAll() {
-        return channelJpaRepository.findAll().stream().map(channelFactory::createManagedChannel).collect(Collectors.toList());
+    public List<ChannelDTO> findAll() {
+        return channelJpaRepository.findAll().stream().map(channelFactory::createChannelDTO).collect(Collectors.toList());
     }
 
     public boolean existsById(int id) {
