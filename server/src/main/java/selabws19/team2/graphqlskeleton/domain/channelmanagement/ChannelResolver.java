@@ -11,7 +11,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
-import selabws19.team2.graphqlskeleton.domain.user.util.UserUtil;
+import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,78 +27,80 @@ import java.util.stream.Collectors;
 public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
     private final Logger logger = LoggerFactory.getLogger(ChannelResolver.class);
     private final ChannelService channelService;
+    private final ChannelUserFactory userFactory;
+
+    private final ChannelUserRepository userRepository;
+
+    private final AuthenticationService authenticationService;
     private final UserUtil userService;
 
     public ChannelResolver(
             ChannelService channelService,
+            ChannelUserFactory userFactory,
+            AuthenticationService authenticationService, ChannelUserRepository channelUserRepository)
             UserUtil userService
     )
     {
         this.channelService = channelService;
-        this.userService = userService;
+        this.authenticationService = authenticationService;
+        this.userFactory = userFactory;
+        this.userRepository = channelUserRepository;
     }
 
-    public Channel channelByName(String name) {
+    public ManagedChannel channelByName(String name) {
         return channelService.load(name);
     }
 
-    public List<Channel> allChannels() {
+    public List<ManagedChannel> allChannels() {
         return new ArrayList<>(channelService.getAll());
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
-    public Channel createChannel(Channel channel) {
-        User creator = userService.loadAuthenticated();
+    public ManagedChannel createChannel(ManagedChannel channel) {
+        ChannelUser creator = userRepository.current();
 
-        if (!channelService.exists(channel.getId())) {
-            Channel newChannel = new Channel();
-            newChannel.rename(channel.getName());
-            newChannel.setIsPublic(channel.getIsPublic());
-            newChannel.setCreator(creator);
-            newChannel.addModerator(creator);
+        if (!channelService.exists(channel.id)) {
             try {
-                Channel savedChannel = channelService.save(newChannel);
-                logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
+                ManagedChannel savedChannel = channelService.save(channel);
+                logger.info("New channel '{}' created by '{}'", channel.name, creator.getUsername());
                 return savedChannel;
             } catch (AccessDeniedException e) {
-                logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.getUsername(), channel.getName());
+                logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.getUsername(), channel.name);
                 return null;
             }
         } else {
-            logger.info("'{}' tried to create existing channel '{}'", creator.getUsername(), channel.getName());
+            logger.info("'{}' tried to create existing channel '{}'", creator.getUsername(), channel.name);
             return null;    //name already exists
         }
     }
 
-    public Channel channelById(Integer id) {
+    public ManagedChannel channelById(Integer id) {
         return channelService.load(id);
     }
 
-    public Channel updateChannel(Channel channel) {
-        User creator = userService.loadAuthenticated();
+    public ManagedChannel updateChannel(ManagedChannel channel) {
+        ChannelUser creator = userRepository.current();
 
-        if (channelService.exists(channel.getId())) {
-            Channel editChannel = channelService.load(channel.getId());
-            editChannel.rename(channel.getName());
-            editChannel.setIsPublic(channel.getIsPublic());
+        if (channelService.exists(channel.id)) {
             try {
-                Channel savedChannel = channelService.save(editChannel);
-                logger.info("Channel '{}' updated by '{}'", channel.getName(), creator.getUsername());
+                ManagedChannel savedChannel = channelService.save(channel);
+                logger.info("Channel '{}' updated by '{}'", channel.name, creator.getUsername());
                 return savedChannel;
             } catch (AccessDeniedException e) {
-                logger.info("'{}' tried to update channel '{}' with insufficient rights", creator.getUsername(), channel.getName());
+                logger.info("'{}' tried to update channel '{}' with insufficient rights", creator.getUsername(), channel.name);
                 return null;
             }
         } else {
-            logger.info("'{}' tried to update non existing channel '{}'", creator.getUsername(), channel.getName());
+            logger.info("'{}' tried to update non existing channel '{}'", creator.getUsername(), channel.name);
             return null;    //name already exists
         }
     }
 
     public boolean deleteChannel(int id) {
-        Channel toDelete = channelService.load(id);
-        User currentUser = userService.loadAuthenticated();
-        if (toDelete != null && toDelete.getModerators().contains(currentUser)) {
+        ManagedChannel toDelete = channelService.load(id);
+        // FIXME
+        AuthUser currentUser = authenticationService.loadAuthenticated();
+        if (toDelete != null && toDelete.moderators.stream().anyMatch(channelUser -> channelUser.getUsername().equals(currentUser.getUsername()))) {
             try {
                 channelService.delete(toDelete);
                 logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
@@ -115,9 +117,9 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
 
     public boolean inviteUsers(int channelId, List<String> usernames) {
         try {
-            Channel channel = channelService.load(channelId);
-            Set<User> users = usernames.stream().map(userService::load).collect(Collectors.toSet());
-            if (channel.invite(users)) {
+            ManagedChannel channel = channelService.load(channelId);
+            Set<ChannelUser> users = usernames.stream().map(userRepository::load).collect(Collectors.toSet());
+            if (channel.invited.addAll(users)) {
                 return channelService.save(channel) != null;
             } else return false;
         } catch (Exception e) {
@@ -125,25 +127,25 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
-    public Publisher<Set<Channel>> invitations() {
-        User user = userService.loadAuthenticated();
+    public Publisher<Set<ManagedChannel>> invitations() {
+        ChannelUser user = userRepository.current();
         if (user == null) {
             return null;
         }
 
         logger.info(user.getUsername() + " subscribed to invitations");
-        Flowable<Channel> publisher = ChannelListener.getPublisher();
+        Flowable<ManagedChannel> publisher = ChannelListener.getPublisher();
         //publisher.doOnEach(System.out::println).subscribe();
         return publisher
-                .filter(channel -> channel.getInvited().contains(user))
+                .filter(channel -> channel.invited.contains(user))
                 .map(c -> channelService.findInvitationsOfUser(user));
     }
 
-    public Channel joinChannel(int channelId) {
-        User user = userService.loadAuthenticated();
-        Channel channel = channelService.load(channelId);
+    public ManagedChannel joinChannel(int channelId) {
+        ChannelUser user = userRepository.current();
+        ManagedChannel channel = channelService.load(channelId);
         if (user != null && channel != null) {
-            if (channel.join(user)) {
+            if (channel.users.add(user)) {
                 return channelService.save(channel);
             }
         }

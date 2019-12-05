@@ -1,9 +1,9 @@
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
+import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelListener;
 
 import javax.persistence.*;
 import java.util.Collection;

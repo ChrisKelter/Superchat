@@ -1,10 +1,12 @@
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.infrastructure.model.SubChannel;
+import selabws19.team2.graphqlskeleton.infrastructure.repository.SubChannelRepository;
 
 import java.io.Serializable;
 import java.util.Set;
