@@ -11,7 +11,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
-import selabws19.team2.graphqlskeleton.data.user.UserService;
+import selabws19.team2.graphqlskeleton.domain.user.util.UserUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,11 +27,11 @@ import java.util.stream.Collectors;
 public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
     private final Logger logger = LoggerFactory.getLogger(ChannelResolver.class);
     private final ChannelService channelService;
-    private final UserService userService;
+    private final UserUtil userService;
 
     public ChannelResolver(
             ChannelService channelService,
-            UserService userService
+            UserUtil userService
     )
     {
         this.channelService = channelService;

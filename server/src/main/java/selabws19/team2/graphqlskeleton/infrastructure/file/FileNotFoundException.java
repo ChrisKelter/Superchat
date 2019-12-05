@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.file;
+package selabws19.team2.graphqlskeleton.infrastructure.file;
 
 public class FileNotFoundException extends Exception {
     public FileNotFoundException(String msg) {

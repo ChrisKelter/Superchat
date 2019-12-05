@@ -15,7 +15,6 @@ import java.util.Set;
 @Entity
 @SQLDelete(sql = "UPDATE USER SET deleted = true WHERE username = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
-@Table(name = "user")
 public class User {
     @Id
     @Column(length = 20)

@@ -10,7 +10,7 @@ import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
-import selabws19.team2.graphqlskeleton.data.user.UserResolver;
+import selabws19.team2.graphqlskeleton.domain.user.UserService;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
 
 import javax.annotation.PostConstruct;
@@ -30,13 +30,13 @@ import java.net.URL;
 public class GraphQLProvider {
     private GraphQL graphQL;
 
-    private final UserResolver userResolver;
+    private final UserService userResolver;
     private final AuthenticationService authenticationService;
     private final ChannelResolver channelResolver;
     private final TestResolver testResolver;
 
     public GraphQLProvider(
-            UserResolver userResolver,
+            UserService userResolver,
             AuthenticationService authenticationService,
             ChannelResolver channelResolver,
             TestResolver testResolver
