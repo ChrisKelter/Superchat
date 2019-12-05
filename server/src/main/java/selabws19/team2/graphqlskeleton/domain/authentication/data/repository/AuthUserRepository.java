@@ -1,9 +1,9 @@
-package selabws19.team2.graphqlskeleton.domain.authentication.repository;
+package selabws19.team2.graphqlskeleton.domain.authentication.data.repository;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import selabws19.team2.graphqlskeleton.domain.authentication.factory.UserFactory;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.factory.UserFactory;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 import selabws19.team2.graphqlskeleton.infrastructure.repository.UserJpaRepository;
 

@@ -5,7 +5,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
 
 import java.io.Serializable;
 import java.util.ArrayList;

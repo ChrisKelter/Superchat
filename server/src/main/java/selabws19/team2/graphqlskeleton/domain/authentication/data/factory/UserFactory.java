@@ -1,10 +1,10 @@
-package selabws19.team2.graphqlskeleton.domain.authentication.factory;
+package selabws19.team2.graphqlskeleton.domain.authentication.data.factory;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import javax.annotation.PostConstruct;

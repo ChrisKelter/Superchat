@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.graphql;
+package selabws19.team2.graphqlskeleton.application;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
@@ -6,8 +6,8 @@ import graphql.schema.DataFetchingEnvironment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.file.StorageService;
-import selabws19.team2.graphqlskeleton.email.Email;
-import selabws19.team2.graphqlskeleton.email.EmailService;
+import selabws19.team2.graphqlskeleton.domain.email.Email;
+import selabws19.team2.graphqlskeleton.domain.email.EmailService;
 
 import javax.mail.MessagingException;
 import javax.servlet.http.Part;

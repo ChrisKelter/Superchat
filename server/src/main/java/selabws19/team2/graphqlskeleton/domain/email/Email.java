@@ -1,12 +1,11 @@
-package selabws19.team2.graphqlskeleton.email;
+package selabws19.team2.graphqlskeleton.domain.email;
 
 public class Email {
     private String addressTo;
     private String subject;
     private String content;
 
-    public Email() {
-    }
+    public Email() { }
 
     public Email(String mailTo, String subject, String content) {
         this.addressTo = mailTo;

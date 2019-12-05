@@ -1,21 +1,28 @@
 package selabws19.team2.graphqlskeleton.domain.authentication;
 
+import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenExpiredException;
-import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenNonExistenceException;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthData;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.RefreshTokenDomain;
-import selabws19.team2.graphqlskeleton.domain.authentication.repository.AuthUserRepository;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenExpiredException;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthData;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
+import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
 
+/**
+ * AuthenticationService bridges between persistence and graphql
+ * @author Christopher Kelter
+ * @version 1.1
+ */
 @Service
-public class AuthenticationService {
+public class AuthenticationService implements GraphQLMutationResolver {
     @Autowired
-    JWTAuthentication jwtAuthentication;
+    JWTAuthenticationUtil jwtAuthentication;
 
     @Autowired
     private RefreshTokenUtil refreshTokenService;
@@ -24,7 +31,8 @@ public class AuthenticationService {
     private AuthUserRepository authUserRepository;
 
 
-    public AuthData authenticate(String username, String password) {
+
+    public AuthData login(String username, String password) {
         try {
             String accessToken = jwtAuthentication.authenticateViaSpringSecurity(username, password);
 

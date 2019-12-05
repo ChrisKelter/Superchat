@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.authentication;
+package selabws19.team2.graphqlskeleton.config;
 
 
 import io.jsonwebtoken.ExpiredJwtException;

@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.domain.authentication.model;
+package selabws19.team2.graphqlskeleton.domain.authentication.data.model;
 
 
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;

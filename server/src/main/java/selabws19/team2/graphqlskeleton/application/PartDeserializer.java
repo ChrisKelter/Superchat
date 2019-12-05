@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.graphql;
+package selabws19.team2.graphqlskeleton.application;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;

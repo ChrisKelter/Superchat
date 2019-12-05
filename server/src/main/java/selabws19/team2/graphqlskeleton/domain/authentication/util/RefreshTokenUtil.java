@@ -6,10 +6,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.AuthUser;
-import selabws19.team2.graphqlskeleton.domain.authentication.model.RefreshTokenDomain;
-import selabws19.team2.graphqlskeleton.domain.authentication.repository.RefreshTokenRepository;
-import selabws19.team2.graphqlskeleton.infrastructure.repository.RefreshTokenJpaRepository;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.RefreshTokenRepository;
 
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;

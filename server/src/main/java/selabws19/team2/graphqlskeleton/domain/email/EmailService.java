@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.email;
+package selabws19.team2.graphqlskeleton.domain.email;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

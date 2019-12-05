@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.domain.authentication.model;
+package selabws19.team2.graphqlskeleton.domain.authentication.data.model;
 
 /**
  * This class is required for creating a response containing the JWT (=accessToken), the refreshToken to

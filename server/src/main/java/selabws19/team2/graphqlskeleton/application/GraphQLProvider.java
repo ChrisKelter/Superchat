@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.graphql;
+package selabws19.team2.graphqlskeleton.application;
 
 import com.coxautodev.graphql.tools.SchemaParser;
 import com.google.common.base.Charsets;
@@ -9,9 +9,9 @@ import graphql.schema.GraphQLSchema;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.authentication.AuthenticationResolver;
 import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
 import selabws19.team2.graphqlskeleton.data.user.UserResolver;
+import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;
@@ -31,19 +31,19 @@ public class GraphQLProvider {
     private GraphQL graphQL;
 
     private final UserResolver userResolver;
-    private final AuthenticationResolver authenticationResolver;
+    private final AuthenticationService authenticationService;
     private final ChannelResolver channelResolver;
     private final TestResolver testResolver;
 
     public GraphQLProvider(
             UserResolver userResolver,
-            AuthenticationResolver authenticationResolver,
+            AuthenticationService authenticationService,
             ChannelResolver channelResolver,
             TestResolver testResolver
     )
     {
         this.userResolver = userResolver;
-        this.authenticationResolver = authenticationResolver;
+        this.authenticationService = authenticationService;
         this.channelResolver = channelResolver;
         this.testResolver = testResolver;
     }
@@ -71,7 +71,7 @@ public class GraphQLProvider {
                 .scalars(ApolloScalars.Upload)
                 .resolvers(
                         userResolver,
-                        authenticationResolver,
+                        authenticationService,
                         channelResolver,
                         testResolver
                 )

@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.graphql;
+package selabws19.team2.graphqlskeleton.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -7,6 +7,7 @@ import graphql.schema.GraphQLScalarType;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import selabws19.team2.graphqlskeleton.application.PartDeserializer;
 
 import javax.servlet.http.Part;
 
