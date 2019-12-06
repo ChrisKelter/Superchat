@@ -16,6 +16,7 @@ import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshT
 import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
+import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 /**
  * AuthenticationService bridges between Authentication domain and the application layer
@@ -28,16 +29,19 @@ public class AuthenticationService {
     private final RefreshTokenUtil refreshTokenService;
     private final AuthUserRepository authUserRepository;
     private final ModelFactory modelFactory;
+    private final UserService userService;
 
     public AuthenticationService(
             JWTAuthenticationUtil jwtAuthentication,
             RefreshTokenUtil refreshTokenService,
             AuthUserRepository authUserRepository,
-            ModelFactory modelFactory) {
+            ModelFactory modelFactory,
+            UserService userService) {
         this.jwtAuthentication = jwtAuthentication;
         this.refreshTokenService = refreshTokenService;
         this.authUserRepository = authUserRepository;
         this.modelFactory = modelFactory;
+        this.userService = userService;
     }
 
 
@@ -73,7 +77,6 @@ public class AuthenticationService {
 
     public UserDTO loadAuthenticated() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        AuthUser user =  auth != null ? authUserRepository.load(auth.getName()) : null;
-        return modelFactory.create(user, UserDTO.class);
+        return auth != null ? userService.userByUsername(auth.getName()) : null;
     }
 }

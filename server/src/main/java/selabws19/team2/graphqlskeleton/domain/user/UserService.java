@@ -1,23 +1,19 @@
 package selabws19.team2.graphqlskeleton.domain.user;
 
-import com.coxautodev.graphql.tools.GraphQLMutationResolver;
-import com.coxautodev.graphql.tools.GraphQLQueryResolver;
-import graphql.schema.DataFetchingEnvironment;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.application.model.DepartmentDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
+import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.DepartmentDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.UserDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.repository.DepartmentRepository;
 import selabws19.team2.graphqlskeleton.domain.user.data.repository.UserRepository;
-import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
 
 import javax.servlet.http.Part;
@@ -25,7 +21,7 @@ import java.io.IOException;
 import java.util.List;
 
 /**
- * UserService bridges between persistence and graphql
+ * UserService bridges between usermanagement domain and application layer
  * @author Christopher Kelter
  * @version 1.1
  */
@@ -38,24 +34,21 @@ public class UserService {
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
     private final ModelFactory modelFactory;
+    private final AuthenticationService authenticationService;
 
     public UserService(
             PasswordEncoder passwordEncoder,
             StorageService storageService,
             DepartmentRepository departmentRepository,
             UserRepository userRepository,
-            ModelFactory modelFactory) {
+            ModelFactory modelFactory,
+            AuthenticationService authenticationService) {
         this.passwordEncoder = passwordEncoder;
         this.storageService = storageService;
         this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
         this.modelFactory = modelFactory;
-    }
-
-    public UserDTO authUser() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        UserDomain user =  auth != null ? userRepository.load(auth.getName()) : null;
-        return modelFactory.create(user, UserDTO.class);
+        this.authenticationService = authenticationService;
     }
 
     public UserDTO userByUsername(String username) {
@@ -69,6 +62,7 @@ public class UserService {
     }
 
     public UserDTO createUser(UserDTO userDTO, Part avatar) {
+        UserDomain currentUser = modelFactory.create(authenticationService.loadAuthenticated(), UserDomain.class);
         UserDomain user = modelFactory.create(userDTO, UserDomain.class);
         if (!userRepository.existsByUsername(user.getUsername())) {
             UserDomain createUser = new UserDomain();
@@ -101,7 +95,7 @@ public class UserService {
             createUser.setPassword(passwordEncoder.encode(user.getPassword()));
             createUser.setEnabled(user.isEnabled());
 
-            if (authUser().getRoles().contains(UserRole.ADMIN)) {
+            if (currentUser.getRoles().contains(UserRole.ADMIN)) {
                 createUser.setRoles(user.getRoles());
             }
 
@@ -116,6 +110,7 @@ public class UserService {
     };
 
     public UserDTO updateUser(UserDTO userDTO, Part avatar) {
+        UserDomain currentUser = modelFactory.create(authenticationService.loadAuthenticated(), UserDomain.class);
         UserDomain user = modelFactory.create(userDTO, UserDomain.class);
         if (userRepository.existsByUsername(user.getUsername())) {
             UserDomain updateUser = userRepository.load(user.getUsername());
@@ -150,7 +145,7 @@ public class UserService {
                 updateUser.setPassword(passwordEncoder.encode(user.getPassword()));
             }
 
-            if (authUser().getRoles().contains(UserRole.ADMIN)) {
+            if (currentUser.getRoles().contains(UserRole.ADMIN)) {
                 updateUser.setRoles(user.getRoles());
             }
 
