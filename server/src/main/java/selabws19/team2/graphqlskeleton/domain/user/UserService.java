@@ -14,7 +14,7 @@ import selabws19.team2.graphqlskeleton.domain.user.data.model.DepartmentDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.UserDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.repository.DepartmentRepository;
 import selabws19.team2.graphqlskeleton.domain.user.data.repository.UserRepository;
-import selabws19.team2.graphqlskeleton.infrastructure.file.StorageService;
+import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
 
 import javax.servlet.http.Part;

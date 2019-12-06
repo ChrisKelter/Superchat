@@ -3,7 +3,7 @@ package selabws19.team2.graphqlskeleton.config;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import selabws19.team2.graphqlskeleton.infrastructure.file.StorageService;
+import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 
 /**
  * Configuration to initialize {@link StorageService}

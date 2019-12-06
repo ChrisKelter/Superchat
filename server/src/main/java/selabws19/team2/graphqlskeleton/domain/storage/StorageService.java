@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.infrastructure.file;
+package selabws19.team2.graphqlskeleton.domain.storage;
 
 import org.apache.commons.io.FilenameUtils;
 import org.slf4j.Logger;
