@@ -27,9 +27,8 @@ public class User {
     private String office;
     @ManyToOne
     private Department department;
+    @Column(columnDefinition = "boolean default true", nullable = false)
     private boolean enabled;
-    @Column(columnDefinition = "boolean default false", nullable = false)
-
 
     @Fetch(FetchMode.SELECT)
     @ElementCollection(targetClass = UserRole.class, fetch = FetchType.EAGER)
