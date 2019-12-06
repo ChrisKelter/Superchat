@@ -18,9 +18,9 @@ import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticat
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
 
 /**
- * AuthenticationService bridges between persistence and graphql
+ * AuthenticationService bridges between Authentication domain and the application layer
  * @author Christopher Kelter
- * @version 1.1
+ * @version 2.0
  */
 @Service
 public class AuthenticationService {
