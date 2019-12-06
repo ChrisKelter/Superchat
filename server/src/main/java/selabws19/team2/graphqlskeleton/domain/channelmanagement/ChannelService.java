@@ -4,14 +4,11 @@ import io.reactivex.Flowable;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
-import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
-import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
 
 import java.io.Serializable;
@@ -28,18 +25,18 @@ public class ChannelService implements Serializable {
     private final AuthenticationService authenticationService;
     private Logger logger = LoggerFactory.getLogger(ChannelService.class);
 
-    private final ModelFactory modelFactory;
+    private final Factory factory;
 
-    public ChannelService(ChannelRepository channelRepository, ChannelUserRepository userRepository, AuthenticationService authenticationService, ModelFactory modelFactory) {
+    public ChannelService(ChannelRepository channelRepository, ChannelUserRepository userRepository, AuthenticationService authenticationService, Factory factory) {
         this.channelRepository = channelRepository;
         this.userRepository = userRepository;
         this.authenticationService = authenticationService;
-        this.modelFactory = modelFactory;
+        this.factory = factory;
     }
 
 
     Set<ChannelDTO> findInvitationsOfUser(ChannelUser user) {
-        return toDTO(channelRepository.findInvitationsByUser(user));
+        return factory.toDTOSet(channelRepository.findInvitationsByUser(user));
     }
 
     boolean exists(int id) {
@@ -50,13 +47,13 @@ public class ChannelService implements Serializable {
         Optional<ChannelDomain> channel = channelRepository.findById(id);
         if (channel.isPresent()) {
             if (isEditor()) {
-                return toDTO(channel.get());
+                return factory.toDTO(channel.get());
             } else {
                 ChannelUser currentUser = userRepository.current();
                 if (channel.get().users.contains(currentUser) ||
                         channel.get().invited.contains(currentUser))
                 {
-                    return toDTO(channel.get());
+                    return factory.toDTO(channel.get());
                 }
             }
         }
@@ -64,7 +61,7 @@ public class ChannelService implements Serializable {
     }
 
     private ChannelDTO save(ChannelDomain channel) {
-        return toDTO(channelRepository.save(channel));
+        return factory.toDTO(channelRepository.save(channel));
     }
 
     public List<ChannelDTO> getAll() {
@@ -93,7 +90,7 @@ public class ChannelService implements Serializable {
                 ChannelDomain savedChannel = channelRepository.save(channel);
                 if (savedChannel != null) {
                     logger.info("New channel '{}' created by '{}'", channel.name, creator.username);
-                    return toDTO(savedChannel);
+                    return factory.toDTO(savedChannel);
                 }
             } catch (AccessDeniedException e) {
                 logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.username, channel.name);
@@ -125,7 +122,7 @@ public class ChannelService implements Serializable {
                     original.isPublic = updated.isPublic;
                     ChannelDomain saved = channelRepository.save(original);
                     logger.info("Channel '{}' updated by '{}'", saved.name, currentUser.username);
-                    return toDTO(saved);
+                    return factory.toDTO(saved);
                 } else {
                     throw new AccessDeniedException("Current User is not a moderator of this channel!");
                 }
@@ -175,7 +172,7 @@ public class ChannelService implements Serializable {
                     ChannelDomain joined = channelRepository.save(channel);
                     if (joined != null) {
                         logger.info("'{}' joined channel with id '{}'", currentUser.username, joined.id);
-                        return toDTO(joined);
+                        return factory.toDTO(joined);
                     } else {
                         logger.error("'{}' failed to join channel with id '{}'", currentUser.username, channel.id);
                     }
@@ -191,11 +188,11 @@ public class ChannelService implements Serializable {
         return null;
     }
 
-    /**
+  /*  *//**
      * every time a channel gets updated the user gets a list of all his invitations
      *
      * @return
-     */
+     *//*
     public Publisher<Set<ChannelDTO>> invitationSubscription() {
         ChannelUser user = userRepository.current();
         if (user == null) {
@@ -208,7 +205,7 @@ public class ChannelService implements Serializable {
                 .filter(channel -> channel.invited.contains(user))
                 .map(c -> findInvitationsOfUser(user));
     }
-
+*/
     /**
      * Invites multiple users with given usernames to a channel with given id
      * Fails if current user is not a moderator of this channel
@@ -268,23 +265,15 @@ public class ChannelService implements Serializable {
     }
 
 
-    ChannelDTO toDTO(ChannelDomain channelDomain) {
-        return modelFactory.create(channelDomain, ChannelDTO.class);
-    }
-
-    private Set<ChannelDTO> toDTO(Set<ChannelDomain> channelDomainSet) {
-        return modelFactory.createSet(channelDomainSet, ChannelDTO.class);
-    }
-
     private List<ChannelDTO> toDTO(List<ChannelDomain> channelDomainSet) {
-        return modelFactory.createList(channelDomainSet, ChannelDTO.class);
+        return factory.toDTOList(channelDomainSet);
     }
 
     private ChannelDomain toDomain(ChannelDTO channelDTO) {
-        return modelFactory.create(channelDTO, ChannelDomain.class);
+        return factory.create(channelDTO, ChannelDomain.class);
     }
     private ChannelUser toChannelUser(UserDTO userDTO) {
-        return modelFactory.create(userDTO, ChannelUser.class);
+        return factory.create(userDTO, ChannelUser.class);
     }
 
 }

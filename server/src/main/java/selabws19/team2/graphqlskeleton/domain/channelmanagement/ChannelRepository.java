@@ -1,10 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
-import org.checkerframework.checker.units.qual.A;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
-import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 import selabws19.team2.graphqlskeleton.infrastructure.repository.ChannelJpaRepository;
@@ -20,17 +16,17 @@ public class ChannelRepository {
 
     private final ChannelJpaRepository channelJpaRepository;
     private final UserJpaRepository userJpaRepository;
-    private final ModelFactory modelFactory;
+    private final Factory factory;
 
-    public ChannelRepository(UserJpaRepository userJpaRepository, ModelFactory modelFactory, ChannelJpaRepository channelJpaRepository) {
+    public ChannelRepository(UserJpaRepository userJpaRepository, ChannelJpaRepository channelJpaRepository, Factory factory) {
         this.userJpaRepository = userJpaRepository;
-        this.modelFactory = modelFactory;
         this.channelJpaRepository = channelJpaRepository;
+        this.factory = factory;
     }
 
     public ChannelDomain findFirstByName(String name) {
         Channel firstByName = channelJpaRepository.findFirstByName(name);
-        return modelFactory.create(firstByName, ChannelDomain.class);
+        return factory.toDomain(firstByName);
     }
 
     public boolean existsByName(String name) {
@@ -40,26 +36,26 @@ public class ChannelRepository {
     public Set<ChannelDomain> findInvitationsByUser(ChannelUser user) {
         User jpaUser = userJpaRepository.findFirstByUsername(user.username);
         Set<Channel> invitedChannels = channelJpaRepository.findInvitationsByInvitedContains(jpaUser);
-        return invitedChannels.stream().map(this::toDomain).collect(Collectors.toSet());
+        return invitedChannels.stream().map(factory::toDomain).collect(Collectors.toSet());
     }
 
     public Optional<ChannelDomain> findById(int id) {
         Optional<Channel> optionalChannel = channelJpaRepository.findById(id);
-        return optionalChannel.map(this::toDomain);
+        return optionalChannel.map(factory::toDomain);
     }
 
     public ChannelDomain save(ChannelDomain channel) {
-        Channel c = toJPA(channel);
-        return toDomain(channelJpaRepository.save(c));
+        Channel c = factory.toJPA(channel);
+        return factory.toDomain(channelJpaRepository.save(c));
     }
 
     public void delete(ChannelDomain channel) {
-        Channel toDelete = toJPA(channel);
+        Channel toDelete = factory.toJPA(channel);
         channelJpaRepository.delete(toDelete);
     }
 
     public List<ChannelDomain> findAll() {
-        return channelJpaRepository.findAll().stream().map(this::toDomain).collect(Collectors.toList());
+        return channelJpaRepository.findAll().stream().map(factory::toDomain).collect(Collectors.toList());
     }
 
     public boolean existsById(int id) {
@@ -67,11 +63,4 @@ public class ChannelRepository {
     }
 
 
-    private ChannelDomain toDomain(Channel channel) {
-        return modelFactory.create(channel, ChannelDomain.class);
-    }
-
-    private Channel toJPA(ChannelDomain channel) {
-        return modelFactory.create(channel, Channel.class);
-    }
 }

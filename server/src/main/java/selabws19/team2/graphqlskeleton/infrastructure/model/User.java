@@ -28,7 +28,6 @@ public class User {
     @ManyToOne
     private Department department;
     private boolean enabled;
-    @Column(columnDefinition = "boolean default false", nullable = false)
 
 
     @Fetch(FetchMode.SELECT)

@@ -3,7 +3,6 @@ package selabws19.team2.graphqlskeleton.infrastructure.model;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
-import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelListener;
 
 import javax.persistence.*;
 import java.util.Collection;
@@ -13,7 +12,6 @@ import java.util.stream.Collectors;
 
 
 @Entity
-@EntityListeners(ChannelListener.class)
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
