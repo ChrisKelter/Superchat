@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.domain.channelmanagement;
+package selabws19.team2.graphqlskeleton.application.resolver;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
@@ -6,6 +6,8 @@ import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
 import org.reactivestreams.Publisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
+import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelService;
 
 import java.util.List;
 import java.util.Set;
@@ -23,20 +25,20 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         this.channelService = channelService;
     }
 
-    public List<ChannelDomain> allChannels() {
+    public List<ChannelDTO> allChannels() {
         return channelService.getAll();
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
-    public ChannelDomain createChannel(ChannelDomain channel) {
+    public ChannelDTO createChannel(ChannelDTO channel) {
         return channelService.create(channel);
     }
 
-    public ChannelDomain channelById(Integer id) {
+    public ChannelDTO channelById(Integer id) {
         return channelService.load(id);
     }
 
-    public ChannelDomain updateChannel(ChannelDomain channel) {
+    public ChannelDTO updateChannel(ChannelDTO channel) {
         return channelService.update(channel);
     }
 
@@ -48,11 +50,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return channelService.invite(channelId, usernames);
     }
 
-    public Publisher<Set<ChannelDomain>> invitations() {
+    public Publisher<Set<ChannelDTO>> invitations() {
         return channelService.invitationSubscription();
     }
 
-    public ChannelDomain joinChannel(int channelId) {
+    public ChannelDTO joinChannel(int channelId) {
         return channelService.join(channelId);
     }
 }
