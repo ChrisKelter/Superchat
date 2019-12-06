@@ -15,4 +15,6 @@ public class UserDTO {
     public String office;
     public DepartmentDTO department;
     public Set<UserRole> roles;
+    boolean enabled;
+
 }
