@@ -10,6 +10,9 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.application.model.DepartmentDTO;
+import selabws19.team2.graphqlskeleton.application.model.UserDTO;
+import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.DepartmentDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.UserDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.repository.DepartmentRepository;
@@ -34,33 +37,39 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final DepartmentRepository departmentRepository;
     private final UserRepository userRepository;
+    private final ModelFactory modelFactory;
 
     public UserService(
             PasswordEncoder passwordEncoder,
             StorageService storageService,
             DepartmentRepository departmentRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            ModelFactory modelFactory) {
         this.passwordEncoder = passwordEncoder;
         this.storageService = storageService;
         this.departmentRepository = departmentRepository;
         this.userRepository = userRepository;
+        this.modelFactory = modelFactory;
     }
 
-    public UserDomain authUser() {
+    public UserDTO authUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth != null ? userRepository.load(auth.getName()) : null;
+        UserDomain user =  auth != null ? userRepository.load(auth.getName()) : null;
+        return modelFactory.create(user, UserDTO.class);
     }
 
-    public UserDomain userByUsername(String username) {
-        return userRepository.load(username);
-    };
+    public UserDTO userByUsername(String username) {
+        UserDomain user = userRepository.load(username);
+        return modelFactory.create(user, UserDTO.class);
+    }
 
-    public List<UserDomain> allUsers() {
-        return userRepository.loadAll();
-    };
+    public List<UserDTO> allUsers() {
+        List<UserDomain> userDomains = userRepository.loadAll();
+        return modelFactory.createList(userDomains, UserDTO.class);
+    }
 
-    public UserDomain createUser(UserDomain user, Part tmp, DataFetchingEnvironment env) {
-        Part avatar = env.getArgument("avatar");
+    public UserDTO createUser(UserDTO userDTO, Part avatar) {
+        UserDomain user = modelFactory.create(userDTO, UserDomain.class);
         if (!userRepository.existsByUsername(user.getUsername())) {
             UserDomain createUser = new UserDomain();
 
@@ -83,6 +92,7 @@ public class UserService {
             } else {
                 createUser.setDepartment(user.getDepartment());
             }
+
             createUser.setOffice(user.getOffice());
             createUser.setPhone(user.getPhone());
             createUser.setUsername(user.getUsername());
@@ -95,17 +105,18 @@ public class UserService {
                 createUser.setRoles(user.getRoles());
             }
 
-            // sets the roles for user and saves in database
+            // saves in database
             logger.info("new user created with username " + user.getUsername());
-            return userRepository.save(createUser);
+            UserDomain savedUser =  userRepository.save(createUser);
+            return modelFactory.create(savedUser, UserDTO.class);
         } else {
             logger.info("user already existed");
             return null;    //username already exists
         }
     };
 
-    public UserDomain updateUser(UserDomain user, Part tmp, DataFetchingEnvironment env) {
-        Part avatar = env.getArgument("avatar");
+    public UserDTO updateUser(UserDTO userDTO, Part avatar) {
+        UserDomain user = modelFactory.create(userDTO, UserDomain.class);
         if (userRepository.existsByUsername(user.getUsername())) {
             UserDomain updateUser = userRepository.load(user.getUsername());
             DepartmentDomain oldDepartment = updateUser.getDepartment();
@@ -148,7 +159,8 @@ public class UserService {
                 // delete department if it is not assigned to other users
                 departmentRepository.delete(oldDepartment);
             }
-            return userRepository.save(updateUser);
+            UserDomain savedUser = userRepository.save(updateUser);
+            return modelFactory.create(savedUser, UserDTO.class);
         }
 
         else {
@@ -156,8 +168,9 @@ public class UserService {
         }
     }
 
-    public List<DepartmentDomain> allDepartments() {
-        return this.departmentRepository.loadAll();
+    public List<DepartmentDTO> allDepartments() {
+        List<DepartmentDomain> departmentDomains = this.departmentRepository.loadAll();
+        return modelFactory.createList(departmentDomains, DepartmentDTO.class);
     }
 
     public boolean deleteUser(String username) {
@@ -168,5 +181,5 @@ public class UserService {
         } catch (AccessDeniedException e) {
             return false;   //tried do delete own user
         }
-    };
+    }
 }

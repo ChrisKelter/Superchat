@@ -17,7 +17,7 @@ import java.util.function.Function;
 /**
  * JWTTokenUtil is responsible for performing JWT operations.
  * It makes use of the io.jsonwebtoken.Jwts for achieving this.
- * Source: https://dzone.com/articles/spring-boot-security-json-web-tokenjwt-hello-world
+ * Source <a href="https://dzone.com/articles/spring-boot-security-json-web-tokenjwt-hello-world">dzone jwt</a>
  * @author Christopher Kelter
  */
 @Component
