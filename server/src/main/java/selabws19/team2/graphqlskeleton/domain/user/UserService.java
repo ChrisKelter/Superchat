@@ -3,12 +3,15 @@ package selabws19.team2.graphqlskeleton.domain.user;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.application.model.DepartmentDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.DepartmentDomain;
 import selabws19.team2.graphqlskeleton.domain.user.data.model.UserDomain;
@@ -53,6 +56,12 @@ public class UserService {
 
     public UserDTO userByUsername(String username) {
         UserDomain user = userRepository.load(username);
+        return modelFactory.create(user, UserDTO.class);
+    }
+
+    public UserDTO loadAuthenticated() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        UserDomain user = auth != null ? userRepository.load(auth.getName()) : null;
         return modelFactory.create(user, UserDTO.class);
     }
 

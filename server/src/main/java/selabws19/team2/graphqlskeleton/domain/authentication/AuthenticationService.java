@@ -29,19 +29,16 @@ public class AuthenticationService {
     private final RefreshTokenUtil refreshTokenService;
     private final AuthUserRepository authUserRepository;
     private final ModelFactory modelFactory;
-    private final UserService userService;
 
     public AuthenticationService(
             JWTAuthenticationUtil jwtAuthentication,
             RefreshTokenUtil refreshTokenService,
             AuthUserRepository authUserRepository,
-            ModelFactory modelFactory,
-            UserService userService) {
+            ModelFactory modelFactory) {
         this.jwtAuthentication = jwtAuthentication;
         this.refreshTokenService = refreshTokenService;
         this.authUserRepository = authUserRepository;
         this.modelFactory = modelFactory;
-        this.userService = userService;
     }
 
 
@@ -77,6 +74,7 @@ public class AuthenticationService {
 
     public UserDTO loadAuthenticated() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        return auth != null ? userService.userByUsername(auth.getName()) : null;
+        AuthUser user = auth != null ? authUserRepository.load(auth.getName()) : null;
+        return modelFactory.create(user, UserDTO.class);
     }
 }

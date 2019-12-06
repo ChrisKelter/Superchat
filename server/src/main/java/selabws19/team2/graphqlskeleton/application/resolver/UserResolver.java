@@ -6,6 +6,7 @@ import graphql.schema.DataFetchingEnvironment;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.DepartmentDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
+import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import javax.servlet.http.Part;
@@ -15,12 +16,14 @@ import java.util.List;
 public class UserResolver  implements GraphQLQueryResolver, GraphQLMutationResolver {
     private final UserService userService;
 
-    public UserResolver(UserService userService) {
+    public UserResolver(
+            UserService userService,
+            AuthenticationService authenticationService) {
         this.userService = userService;
     }
 
     public UserDTO authUser() {
-        return userService.authUser();
+        return userService.loadAuthenticated();
     }
 
     public UserDTO userByUsername(String username) {
