@@ -52,7 +52,7 @@ public class ChannelService implements Serializable {
         return channelRepository.existsById(id);
     }
 
-    Collection<Message> getAllMessagesFromChannel(int id) {
+    public Collection<Message> getAllMessagesFromChannel(int id) {
         Channel channel = channelRepository.findById(id).orElse(null);
         if(channel!=null){
             logger.info("message is size {}", channel.getMessages().size());

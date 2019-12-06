@@ -2,11 +2,15 @@ package selabws19.team2.graphqlskeleton.data.message;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
+import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
+import io.reactivex.Flowable;
+import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.data.channel.Channel;
+import selabws19.team2.graphqlskeleton.data.channel.ChannelListener;
 import selabws19.team2.graphqlskeleton.data.channel.ChannelService;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
@@ -16,7 +20,7 @@ import java.util.Date;
 import java.util.Set;
 
 @Component
-public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationResolver {
+public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
 
     private final MessageService messageService;
     private final ChannelService channelService;
@@ -52,5 +56,19 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
             logger.info("'{}' tried to create message '{}' with insufficient rights", creator.getUsername(), message.getText());
             return null;
         }
+    }
+
+
+    public Publisher<Collection<Message>> messages(int channel_id) {
+        Channel channel = channelService.load(channel_id);
+        if (channel == null) {
+            return null;
+        }
+
+        logger.info(channel.getName() + " subscribed to messages");
+        Flowable<Message> publisher = MessageListener.getPublisher();
+        //publisher.doOnEach(System.out::println).subscribe();
+        return publisher
+                .map(message -> channelService.getAllMessagesFromChannel(channel_id));
     }
 }

@@ -1,10 +1,12 @@
 package selabws19.team2.graphqlskeleton.data.message;
 
+import selabws19.team2.graphqlskeleton.data.channel.ChannelListener;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import javax.persistence.*;
 import java.util.Date;
 
 @Entity
+@EntityListeners(MessageListener.class)
 public class Message {
 
     @Id

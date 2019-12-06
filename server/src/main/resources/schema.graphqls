@@ -30,6 +30,7 @@ type Mutation {
 
 type Subscription{
     invitations: [Channel]
+    messages(id:ID): [Message]
 }
 
 type Channel {
@@ -63,13 +64,6 @@ input ChannelInput {
     name:String
     isPublic:Boolean
 }
-
-
-
-type SubscriptionResolver {
-    messages: MessageUpdate!
-}
-
 
 type User {
     username: ID!

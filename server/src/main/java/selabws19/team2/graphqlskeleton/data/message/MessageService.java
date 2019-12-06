@@ -23,7 +23,10 @@ public class MessageService {
     @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     Message save(Message message){
         logger.info("message" + message.getText() + "saved");
-        return messageRepository.save(message);
+
+        Message save = messageRepository.save(message);
+        MessageListener.onMessageSend(save);
+        return save;
     }
 
     @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
