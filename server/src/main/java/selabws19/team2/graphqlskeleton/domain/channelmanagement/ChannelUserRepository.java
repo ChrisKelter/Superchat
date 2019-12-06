@@ -15,12 +15,12 @@ class ChannelUserRepository {
 
     public ChannelUserRepository(UserRepository userJpaRepository, ModelFactory modelFactory) {
         this.userJpaRepository = userJpaRepository;
-        this.modelFactory = modelFactory;
+        this.factory = factory;
     }
 
     ChannelUser load(String username) {
         User user = userJpaRepository.findFirstByUsername(username);
-        return modelFactory.create(user, ChannelUser.class);
+        return factory.toDomain(user);
     }
 
     ChannelUser current() {

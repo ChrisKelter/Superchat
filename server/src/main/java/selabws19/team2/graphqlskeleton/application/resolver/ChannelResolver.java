@@ -52,7 +52,8 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     }
 
     public Publisher<Set<ChannelDTO>> invitations() {
-        return channelService.invitationSubscription();
+        return null;
+        //return channelService.invitationSubscription();
     }
 
     public ChannelDTO joinChannel(int channelId) {

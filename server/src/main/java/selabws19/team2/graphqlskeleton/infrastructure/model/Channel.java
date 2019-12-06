@@ -14,7 +14,6 @@ import java.util.stream.Collectors;
 
 
 @Entity
-@EntityListeners(ChannelListener.class)
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
