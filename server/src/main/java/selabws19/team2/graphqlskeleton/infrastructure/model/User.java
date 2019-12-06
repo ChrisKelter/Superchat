@@ -29,16 +29,21 @@ public class User {
     private Department department;
     private boolean enabled;
     @Column(columnDefinition = "boolean default false", nullable = false)
-    private boolean deleted;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private RefreshToken refreshToken;
 
     @Fetch(FetchMode.SELECT)
     @ElementCollection(targetClass = UserRole.class, fetch = FetchType.EAGER)
     @CollectionTable(name = "User_UserRole")
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
+
+
+    private boolean deleted;
+
+    // just for cascading delete
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private RefreshToken refreshToken;
+
 
     public String getAvatar() {
         return avatar;

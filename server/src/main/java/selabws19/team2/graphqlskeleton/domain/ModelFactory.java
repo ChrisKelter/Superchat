@@ -11,7 +11,9 @@ import org.springframework.stereotype.Component;
 import javax.annotation.PostConstruct;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Component
 public class ModelFactory {
@@ -47,5 +49,16 @@ public class ModelFactory {
             e.printStackTrace();
         }
         return new ArrayList<>();
+    }
+
+    public <To, From> Set<To> createSet(Set<From> object, Class<To> c) {
+        try {
+            String json  = mapper.writeValueAsString(object);
+            TypeFactory typeFactory = mapper.getTypeFactory();
+            return mapper.readValue(json, typeFactory.constructCollectionType(Set.class, c));
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }
+        return new HashSet<>();
     }
 }

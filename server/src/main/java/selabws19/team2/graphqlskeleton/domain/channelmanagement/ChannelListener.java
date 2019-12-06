@@ -5,6 +5,7 @@ import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 
 import javax.persistence.PostPersist;
@@ -19,7 +20,8 @@ import javax.persistence.PostUpdate;
  */
 
 @Component
-public class ChannelListener {
+public
+class ChannelListener {
 
     private static final PublishSubject<ChannelDomain> subject = PublishSubject.create();
     private static final Observable<ChannelDomain> publish = subject.publish().autoConnect();
@@ -41,8 +43,8 @@ public class ChannelListener {
     @PostPersist
     @PostUpdate
     public static void onChannelChange(Channel changedChannel) {
-        ChannelFactory channelFactory = new ChannelFactory();
+        ModelFactory channelFactory = new ModelFactory();
         System.out.println(changedChannel + " in onchange");
-        subject.onNext(channelFactory.createChannelDTO(changedChannel));
+        subject.onNext(channelFactory.create(changedChannel, ChannelDomain.class));
     }
 }

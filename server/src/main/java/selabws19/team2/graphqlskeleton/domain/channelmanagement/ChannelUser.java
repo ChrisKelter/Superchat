@@ -2,14 +2,8 @@ package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 import java.util.Objects;
 
-public class ChannelUser {
-    private String username;
-    String getUsername() {
-        return username;
-    }
-    public void setUsername(String username) {
-        this.username = username;
-    }
+class ChannelUser {
+    String username;
 
     @Override
     public boolean equals(Object o) {
