@@ -37,7 +37,7 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
 
-
+    @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
 
     // just for cascading delete
