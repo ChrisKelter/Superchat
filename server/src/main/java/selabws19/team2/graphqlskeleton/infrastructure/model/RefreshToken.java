@@ -1,7 +1,5 @@
 package selabws19.team2.graphqlskeleton.infrastructure.model;
 
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
-
 import javax.persistence.*;
 import java.util.Date;
 

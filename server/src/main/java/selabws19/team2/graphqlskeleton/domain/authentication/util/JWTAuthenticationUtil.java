@@ -1,6 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain.authentication.util;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
@@ -8,13 +7,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenExpiredException;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenExpiredException;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
-import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTTokenUtil;
-import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
 
 
 /**
@@ -25,17 +22,20 @@ import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUt
  */
 @Component
 public class JWTAuthenticationUtil {
-    @Autowired
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
 
-    @Autowired
-    private RefreshTokenUtil refreshTokenUtil;
+    private final RefreshTokenUtil refreshTokenUtil;
 
-    @Autowired
-    private JWTTokenUtil tokenUtil;
+    private final JWTTokenUtil tokenUtil;
 
-    @Autowired
-    private AuthUserRepository authUserRepository;
+    private final AuthUserRepository authUserRepository;
+
+    public JWTAuthenticationUtil(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, AuthUserRepository authUserRepository) {
+        this.authenticationManager = authenticationManager;
+        this.refreshTokenUtil = refreshTokenUtil;
+        this.tokenUtil = tokenUtil;
+        this.authUserRepository = authUserRepository;
+    }
 
     /**
      * Using the Spring Authentication Manager to authenticate the username and password.

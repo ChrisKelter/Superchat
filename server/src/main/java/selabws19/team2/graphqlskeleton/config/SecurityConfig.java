@@ -27,11 +27,14 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
-    @Autowired
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
-    @Autowired
-    private JWTRequestFilter requestFilter;
+    private final JWTRequestFilter requestFilter;
+
+    public SecurityConfig(DataSource dataSource, JWTRequestFilter requestFilter) {
+        this.dataSource = dataSource;
+        this.requestFilter = requestFilter;
+    }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {

@@ -1,12 +1,7 @@
 package selabws19.team2.graphqlskeleton.domain.user.data.model;
 
-import org.hibernate.annotations.Fetch;
-import org.hibernate.annotations.FetchMode;
-import selabws19.team2.graphqlskeleton.infrastructure.model.Department;
-import selabws19.team2.graphqlskeleton.infrastructure.model.RefreshToken;
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
 
-import javax.persistence.*;
 import java.util.Set;
 
 public class UserDomain {

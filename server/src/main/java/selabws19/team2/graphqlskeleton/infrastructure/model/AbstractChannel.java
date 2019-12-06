@@ -1,9 +1,11 @@
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 import org.checkerframework.common.aliasing.qual.Unique;
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
-import javax.persistence.*;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
+import javax.persistence.ManyToOne;
+import javax.persistence.MappedSuperclass;
 
 /**
  * Entity that represents a channel

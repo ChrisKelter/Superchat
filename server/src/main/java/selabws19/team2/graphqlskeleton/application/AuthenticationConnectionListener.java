@@ -1,12 +1,11 @@
 
-package selabws19.team2.graphqlskeleton.data.channel;
+package selabws19.team2.graphqlskeleton.application;
 
 import graphql.servlet.core.ApolloSubscriptionConnectionListener;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.MalformedJwtException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.AuthorityUtils;
@@ -27,8 +26,11 @@ class AuthenticationConnectionListener implements ApolloSubscriptionConnectionLi
 
     private static final Logger logger = LoggerFactory.getLogger(AuthenticationConnectionListener.class);
 
-    @Autowired
-    private JWTTokenUtil tokenUtil;
+    private final JWTTokenUtil tokenUtil;
+
+    public AuthenticationConnectionListener(JWTTokenUtil tokenUtil) {
+        this.tokenUtil = tokenUtil;
+    }
 
     public Optional<Object> onConnect(Object payload) {
         logger.debug("onConnect with payload {}", payload.getClass());

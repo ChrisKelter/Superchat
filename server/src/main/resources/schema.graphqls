@@ -4,7 +4,6 @@ type Query {
     authUser: User
     userByUsername(username: ID): User
     allUsers: [User]
-    channelByName(name:String):Channel
     channelById(id:ID):Channel
     allChannels: [Channel]
     allDepartments: [Department]
@@ -43,8 +42,6 @@ input ChannelInput {
     name:String
     isPublic:Boolean
 }
-
-
 
 
 type User {

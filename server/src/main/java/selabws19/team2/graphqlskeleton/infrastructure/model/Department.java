@@ -23,9 +23,6 @@ public class Department {
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "department", fetch = FetchType.EAGER)
-    private Set<User> users;
-
     public long getId() {
         return id;
     }
@@ -36,14 +33,6 @@ public class Department {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public Set<User> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<User> users) {
-        this.users = users;
     }
 
     @Override

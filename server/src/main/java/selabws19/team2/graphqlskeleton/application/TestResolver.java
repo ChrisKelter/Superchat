@@ -3,7 +3,6 @@ package selabws19.team2.graphqlskeleton.application;
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import graphql.schema.DataFetchingEnvironment;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.domain.email.Email;
@@ -21,11 +20,14 @@ import java.util.List;
  */
 @Component
 public class TestResolver implements GraphQLMutationResolver, GraphQLQueryResolver {
-    @Autowired
-    private StorageService storageService;
+    private final StorageService storageService;
 
-    @Autowired
-    private EmailService emailService;
+    private final EmailService emailService;
+
+    public TestResolver(StorageService storageService, EmailService emailService) {
+        this.storageService = storageService;
+        this.emailService = emailService;
+    }
 
     public Boolean testMultiFilesUpload(List<Part> parts, DataFetchingEnvironment env) {
         // get file parts from DataFetchingEnvironment, the parts parameter is not use

@@ -1,9 +1,10 @@
 package selabws19.team2.graphqlskeleton.domain.authentication;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenExpiredException;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
@@ -13,6 +14,7 @@ import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshT
 import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
+import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelUser;
 
 /**
  * AuthenticationService bridges between persistence and graphql
@@ -21,15 +23,18 @@ import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUt
  */
 @Service
 public class AuthenticationService implements GraphQLMutationResolver {
-    @Autowired
+    final
     JWTAuthenticationUtil jwtAuthentication;
 
-    @Autowired
-    private RefreshTokenUtil refreshTokenService;
+    private final RefreshTokenUtil refreshTokenService;
 
-    @Autowired
-    private AuthUserRepository authUserRepository;
+    private final AuthUserRepository authUserRepository;
 
+    public AuthenticationService(JWTAuthenticationUtil jwtAuthentication, RefreshTokenUtil refreshTokenService, AuthUserRepository authUserRepository) {
+        this.jwtAuthentication = jwtAuthentication;
+        this.refreshTokenService = refreshTokenService;
+        this.authUserRepository = authUserRepository;
+    }
 
 
     public AuthData login(String username, String password) {
@@ -55,5 +60,10 @@ public class AuthenticationService implements GraphQLMutationResolver {
         catch (RefreshTokenExpiredException | RefreshTokenNonExistenceException e) {
             return new AuthData(e.getMessage(), false);
         }
+    }
+
+    public AuthUser loadAuthenticated() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null ? authUserRepository.load(auth.getName()) : null;
     }
 }
