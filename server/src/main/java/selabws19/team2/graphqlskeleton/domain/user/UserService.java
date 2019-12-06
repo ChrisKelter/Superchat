@@ -27,7 +27,7 @@ import java.util.List;
  * @version 1.1
  */
 @Service
-public class UserService implements GraphQLQueryResolver, GraphQLMutationResolver {
+public class UserService {
     private final Logger logger = LoggerFactory.getLogger(UserService.class);
 
     private final StorageService storageService;

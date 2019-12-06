@@ -9,9 +9,9 @@ import graphql.schema.GraphQLSchema;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.application.resolver.AuthenticationResolver;
+import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
 import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelResolver;
-import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;
@@ -30,20 +30,18 @@ import java.net.URL;
 public class GraphQLProvider {
     private GraphQL graphQL;
 
-    private final UserService userResolver;
-    private final AuthenticationService authenticationService;
+    private final UserResolver userResolver;
+    private final AuthenticationResolver authenticationResolver;
     private final ChannelResolver channelResolver;
     private final TestResolver testResolver;
 
     public GraphQLProvider(
-            UserService userResolver,
-            AuthenticationService authenticationService,
+            UserResolver userResolver,
+            AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
-            TestResolver testResolver
-    )
-    {
+            TestResolver testResolver) {
         this.userResolver = userResolver;
-        this.authenticationService = authenticationService;
+        this.authenticationResolver = authenticationResolver;
         this.channelResolver = channelResolver;
         this.testResolver = testResolver;
     }
@@ -71,7 +69,7 @@ public class GraphQLProvider {
                 .scalars(ApolloScalars.Upload)
                 .resolvers(
                         userResolver,
-                        authenticationService,
+                        authenticationResolver,
                         channelResolver,
                         testResolver
                 )
