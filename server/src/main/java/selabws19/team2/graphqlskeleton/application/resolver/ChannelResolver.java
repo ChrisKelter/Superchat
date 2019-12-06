@@ -7,6 +7,7 @@ import org.reactivestreams.Publisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
+import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelService;
 
 import java.util.List;
@@ -46,7 +47,7 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return channelService.delete(id);
     }
 
-    public boolean inviteUsers(int channelId, List<String> usernames) {
+    public boolean inviteUsers(int channelId, List<UserDTO> usernames) {
         return channelService.invite(channelId, usernames);
     }
 

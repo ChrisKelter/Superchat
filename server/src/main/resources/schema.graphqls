@@ -20,7 +20,7 @@ type Mutation {
     updateChannel(input:ChannelInput):Channel
     deleteChannel(id:ID):Boolean
     testMultiFilesUpload(files: [Upload!]!): Boolean
-    inviteUsers(channelId:ID!, usernames:[ID]):Boolean
+    inviteUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
 }
 
