@@ -1,21 +1,21 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
+
 import java.util.HashSet;
 import java.util.Set;
 
-public class ChannelDTO {
 
+public class ChannelDomain {
     private String name;
     private int id;
     private ChannelUser creator;
     private boolean isPublic;
     private Set<ChannelUser> moderators = new HashSet<>();
     private Set<ChannelUser> users = new HashSet<>();
-    ;
+
     private Set<ChannelUser> invited = new HashSet<>();
-    ;
+
     private Set<SubChannelDTO> subChannels = new HashSet<>();
-    ;
 
     public void setName(String name) {
         this.name = name;
@@ -78,7 +78,7 @@ public class ChannelDTO {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
 
-        ChannelDTO that = (ChannelDTO) o;
+        ChannelDomain that = (ChannelDomain) o;
 
         return id == that.id;
     }

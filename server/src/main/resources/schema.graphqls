@@ -32,19 +32,15 @@ type Channel {
     id:ID!
     name:String
     isPublic:Boolean
-    creator:ChannelUser
-    users:[ChannelUser]
-    invited:[ChannelUser]
-    moderators:[ChannelUser]
+    creator:User
+    users:[User]
+    invited:[User]
+    moderators:[User]
 }
 input ChannelInput {
     id:ID
     name:String
     isPublic:Boolean
-}
-
-type ChannelUser{
-    username: ID!
 }
 
 

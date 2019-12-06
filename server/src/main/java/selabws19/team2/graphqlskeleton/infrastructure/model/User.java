@@ -128,13 +128,6 @@ public class User {
         this.department = department;
     }
 
-    public boolean isDeleted() {
-        return deleted;
-    }
-
-    public void setDeleted(boolean deleted) {
-        this.deleted = deleted;
-    }
 
     @Override
     public boolean equals(Object o) {

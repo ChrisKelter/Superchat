@@ -21,14 +21,14 @@ import javax.persistence.PostUpdate;
 @Component
 public class ChannelListener {
 
-    private static final PublishSubject<ChannelDTO> subject = PublishSubject.create();
-    private static final Observable<ChannelDTO> publish = subject.publish().autoConnect();
+    private static final PublishSubject<ChannelDomain> subject = PublishSubject.create();
+    private static final Observable<ChannelDomain> publish = subject.publish().autoConnect();
 
 
     /**
      * @return a Publisher which will have all changed Channels
      */
-    public static Flowable<ChannelDTO> getPublisher() {
+    public static Flowable<ChannelDomain> getPublisher() {
         return publish.toFlowable(BackpressureStrategy.BUFFER);
     }
 

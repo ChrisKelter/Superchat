@@ -31,7 +31,7 @@ public class ChannelService implements Serializable {
     }
 
 
-    Set<ChannelDTO> findInvitationsOfUser(ChannelUser user) {
+    Set<ChannelDomain> findInvitationsOfUser(ChannelUser user) {
         return channelRepository.findInvitationsByUser(user);
     }
 
@@ -39,8 +39,8 @@ public class ChannelService implements Serializable {
         return channelRepository.existsById(id);
     }
 
-    ChannelDTO load(int id) {
-        Optional<ChannelDTO> channel = channelRepository.findById(id);
+    ChannelDomain load(int id) {
+        Optional<ChannelDomain> channel = channelRepository.findById(id);
         if (channel.isPresent()) {
             if (isEditor()) {
                 return channel.get();
@@ -56,11 +56,11 @@ public class ChannelService implements Serializable {
         return null;
     }
 
-    ChannelDTO save(ChannelDTO channel) {
+    ChannelDomain save(ChannelDomain channel) {
         return channelRepository.save(channel);
     }
 
-    List<ChannelDTO> getAll() {
+    List<ChannelDomain> getAll() {
         if (isEditor()) {
             return channelRepository.findAll();
         } else {
@@ -73,18 +73,22 @@ public class ChannelService implements Serializable {
 
     }
 
-    public ChannelDTO create(ChannelDTO channel) {
+    public ChannelDomain create(ChannelDomain channel) {
         ChannelUser creator = userRepository.current();
+        if (channel.getName() != null && !channel.getName().isEmpty()) {
             try {
                 channel.getModerators().add(creator);
                 channel.setCreator(creator);
                 channel.getUsers().add(creator);
-                ChannelDTO savedChannel = save(channel);
+                ChannelDomain savedChannel = save(channel);
                 logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
                 return savedChannel;
             } catch (AccessDeniedException e) {
                 logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.getUsername(), channel.getName());
             }
+        } else {
+            logger.warn("'{}' tried to create channel without name", creator.getUsername());
+        }
         return null;
     }
 
@@ -92,19 +96,19 @@ public class ChannelService implements Serializable {
     /**
      * Can change name of channel and public state
      */
-    public ChannelDTO update(ChannelDTO updated) {
+    public ChannelDomain update(ChannelDomain updated) {
 
         ChannelUser currentUser = userRepository.current();
 
         if (exists(updated.getId())) {
             try {
-                ChannelDTO original = load(updated.getId());
+                ChannelDomain original = load(updated.getId());
                 if (original.getModerators().contains(currentUser)) {
                     if (updated.getName() != null && !updated.getName().isEmpty()) {
                         original.setName(updated.getName());
                     }
                     original.setIsPublic(updated.isPublic());
-                    ChannelDTO saved = save(original);
+                    ChannelDomain saved = save(original);
                     logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
                     return saved;
                 } else {
@@ -120,18 +124,14 @@ public class ChannelService implements Serializable {
     }
 
     public boolean delete(int id) {
-        ChannelDTO toDelete = load(id);
+        ChannelDomain toDelete = load(id);
         ChannelUser currentUser = userRepository.current();
         if (toDelete != null) {
             if (isModeratorOfChannel(toDelete, currentUser)) {
                 try {
-                    boolean isDeleted = delete(toDelete.getId());
-                    if (isDeleted) {
-                        logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
-                    } else {
-                        logger.error("Channel '{}' deletion failed by '{}'", id, currentUser.getUsername());
-                    }
-                    return isDeleted;
+                    channelRepository.delete(toDelete);
+                    logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
+                    return true;
                 } catch (AccessDeniedException e) {
                     logger.info("'{}' tried to delete channel with insufficient rights '{}'", currentUser.getUsername(), id);
                     return false;
@@ -146,13 +146,14 @@ public class ChannelService implements Serializable {
         }
     }
 
-    public ChannelDTO join(int channelId) {
+
+    public ChannelDomain join(int channelId) {
         ChannelUser currentUser = userRepository.current();
-        ChannelDTO channel = load(channelId);
+        ChannelDomain channel = load(channelId);
         if (currentUser != null && channel != null) {
             if (channel.isPublic() || channel.getInvited().contains(currentUser)) {
                 if (channel.getUsers().add(currentUser)) {
-                    ChannelDTO joined = save(channel);
+                    ChannelDomain joined = save(channel);
                     if (joined != null) {
                         logger.info("'{}' joined channel with id '{}'", currentUser.getUsername(), joined.getId());
                     } else {
@@ -174,14 +175,14 @@ public class ChannelService implements Serializable {
     /**
      * every time a channel gets updated the user gets a list of all his invitations
      */
-    public Publisher<Set<ChannelDTO>> invitationSubscription() {
+    public Publisher<Set<ChannelDomain>> invitationSubscription() {
         ChannelUser user = userRepository.current();
         if (user == null) {
             return null;
         }
 
         logger.info(user.getUsername() + " subscribed to invitations");
-        Flowable<ChannelDTO> publisher = ChannelListener.getPublisher();
+        Flowable<ChannelDomain> publisher = ChannelListener.getPublisher();
         return publisher
                 .filter(channel -> channel.getInvited().contains(user))
                 .map(c -> findInvitationsOfUser(user));
@@ -191,39 +192,47 @@ public class ChannelService implements Serializable {
      * Invites multiple users with given usernames to a channel with given id
      * Fails if current user is not a moderator of this channel
      *
-     * @param id channel id where users get invited to
+     * @param id        channel id where users get invited to
      * @param usernames names of users to invite
      * @return true if sucessfully invited
      */
     public boolean invite(int id, List<String> usernames) {
-        ChannelDTO channel = load(id);
+        ChannelDomain channel = load(id);
         ChannelUser currentUser = userRepository.current();
         if (channel != null && currentUser != null) {
             if (isModeratorOfChannel(channel, currentUser)) {
                 try {
                     Set<ChannelUser> users = usernames.stream().map(userRepository::load).collect(Collectors.toSet());
                     if (channel.getInvited().addAll(users)) {
-                        return save(channel) != null;
-                    } else return false;
+                        ChannelDomain saved = save(channel);
+                        if (saved != null) {
+                            users.forEach(user ->
+                                    logger.info("'{}' invited {} into channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+                            return true;
+                        } else {
+                            logger.error("'{}' tried to invite into channel with id {} but saving failed", currentUser.getUsername(), id);
+                        }
+                    } else {
+                        logger.warn("'{}' tried to invite into channel with id '{}' but no new user was added", currentUser.getUsername(), id);
+                    }
                 } catch (AccessDeniedException e) {
-                    logger.info("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
+                    logger.warn("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
                 }
             } else {
-                logger.info("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
+                logger.warn("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
             }
         } else {
-            logger.info("'{}' tried to invite into channel that doesn't exist '{}'", currentUser != null ? currentUser.getUsername() : "null", id);
+            logger.warn("'{}' tried to invite into channel that doesn't exist '{}'", currentUser != null ? currentUser.getUsername() : "null", id);
         }
         return false;
     }
 
     /**
-     *
      * @param channel
      * @param user
      * @return
      */
-    private boolean isModeratorOfChannel(ChannelDTO channel, ChannelUser user) {
+    private boolean isModeratorOfChannel(ChannelDomain channel, ChannelUser user) {
         return channel.getModerators()
                 .stream().anyMatch(moderator ->
                         moderator.getUsername().equals(user.getUsername()));

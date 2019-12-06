@@ -24,7 +24,7 @@ public class ChannelRepository {
         this.channelFactory = channelFactory;
     }
 
-    public ChannelDTO findFirstByName(String name) {
+    public ChannelDomain findFirstByName(String name) {
         Channel firstByName = channelJpaRepository.findFirstByName(name);
         return channelFactory.createChannelDTO(firstByName);
     }
@@ -33,28 +33,28 @@ public class ChannelRepository {
         return channelJpaRepository.existsByName(name);
     }
 
-    public Set<ChannelDTO> findInvitationsByUser(ChannelUser user) {
+    public Set<ChannelDomain> findInvitationsByUser(ChannelUser user) {
         User jpaUser = userJpaRepository.findFirstByUsername(user.getUsername());
         Set<Channel> invitedChannels = channelJpaRepository.findInvitationsByInvitedContains(jpaUser);
         return invitedChannels.stream().map(channelFactory::createChannelDTO).collect(Collectors.toSet());
     }
 
-    public Optional<ChannelDTO> findById(int id) {
+    public Optional<ChannelDomain> findById(int id) {
         Optional<Channel> optionalChannel = channelJpaRepository.findById(id);
         return optionalChannel.map(channelFactory::createChannelDTO);
     }
 
-    public ChannelDTO save(ChannelDTO channel) {
+    public ChannelDomain save(ChannelDomain channel) {
         Channel c = channelFactory.createChannel(channel);
         return channelFactory.createChannelDTO(channelJpaRepository.save(c));
     }
 
-    public void delete(ChannelDTO channel) {
+    public void delete(ChannelDomain channel) {
         Channel toDelete = channelFactory.createChannel(channel);
         channelJpaRepository.delete(toDelete);
     }
 
-    public List<ChannelDTO> findAll() {
+    public List<ChannelDomain> findAll() {
         return channelJpaRepository.findAll().stream().map(channelFactory::createChannelDTO).collect(Collectors.toList());
     }
 

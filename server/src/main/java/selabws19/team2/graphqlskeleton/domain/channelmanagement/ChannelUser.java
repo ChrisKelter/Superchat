@@ -7,6 +7,9 @@ public class ChannelUser {
     String getUsername() {
         return username;
     }
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -21,9 +24,5 @@ public class ChannelUser {
     @Override
     public int hashCode() {
         return username != null ? username.hashCode() : 0;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
     }
 }

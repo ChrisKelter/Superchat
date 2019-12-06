@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
+
 public class SubChannelDTO {
     private String name;
     private int id;

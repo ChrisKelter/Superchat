@@ -23,20 +23,20 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         this.channelService = channelService;
     }
 
-    public List<ChannelDTO> allChannels() {
+    public List<ChannelDomain> allChannels() {
         return channelService.getAll();
     }
 
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
-    public ChannelDTO createChannel(ChannelDTO channel) {
+    public ChannelDomain createChannel(ChannelDomain channel) {
         return channelService.create(channel);
     }
 
-    public ChannelDTO channelById(Integer id) {
+    public ChannelDomain channelById(Integer id) {
         return channelService.load(id);
     }
 
-    public ChannelDTO updateChannel(ChannelDTO channel) {
+    public ChannelDomain updateChannel(ChannelDomain channel) {
         return channelService.update(channel);
     }
 
@@ -48,11 +48,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return channelService.invite(channelId, usernames);
     }
 
-    public Publisher<Set<ChannelDTO>> invitations() {
+    public Publisher<Set<ChannelDomain>> invitations() {
         return channelService.invitationSubscription();
     }
 
-    public ChannelDTO joinChannel(int channelId) {
+    public ChannelDomain joinChannel(int channelId) {
         return channelService.join(channelId);
     }
 }

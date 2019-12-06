@@ -17,17 +17,17 @@ public class ChannelFactory {
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
 
-    public ChannelDTO createChannelDTO(Channel channel) {
+    public ChannelDomain createChannelDTO(Channel channel) {
         try {
             String json = mapper.writeValueAsString(channel);
-            return mapper.readValue(json, ChannelDTO.class);
+            return mapper.readValue(json, ChannelDomain.class);
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
-        return new ChannelDTO();
+        return new ChannelDomain();
     }
 
-    public Channel createChannel(ChannelDTO channel) {
+    public Channel createChannel(ChannelDomain channel) {
         try {
             String json = mapper.writeValueAsString(channel);
             return mapper.readValue(json, Channel.class);
