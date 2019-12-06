@@ -14,6 +14,7 @@ import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshT
 import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
+import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelUser;
 
 /**
  * AuthenticationService bridges between persistence and graphql
