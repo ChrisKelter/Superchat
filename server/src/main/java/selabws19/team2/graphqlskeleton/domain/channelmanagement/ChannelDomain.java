@@ -1,6 +1,7 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +10,7 @@ import java.util.Set;
 
 @Getter
 @Setter
+@EqualsAndHashCode(of = "id")
 class ChannelDomain {
     private String name;
     private int id;
@@ -19,19 +21,25 @@ class ChannelDomain {
     private Set<ChannelUser> invited = new HashSet<>();
     private Set<SubChannelDomain> subChannels = new HashSet<>();
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-
-        ChannelDomain that = (ChannelDomain) o;
-
-        return getId() == that.getId();
+    public boolean invite(Set<ChannelUser> toInvite) {
+        // Don't invite users that are alredy in channel
+        toInvite.removeAll(users);
+        return invited.addAll(toInvite);
     }
 
-    @Override
-    public int hashCode() {
-        return getId();
+    public boolean join(ChannelUser toJoin){
+        if (invited.contains(toJoin)) {
+            invited.remove(toJoin);
+            return users.add(toJoin);
+        } else if (isPublic || toJoin.isEditor()) {
+            return users.add(toJoin);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean isModerator(ChannelUser user) {
+        return moderators.contains(user);
     }
 
 }
