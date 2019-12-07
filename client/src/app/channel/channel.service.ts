@@ -71,11 +71,9 @@ export class ChannelService {
   }
 
   public invite(channelId, users: User[]) {
-    const usernames = users.map(user => user.username);
-
     return this.apollo.mutate<InviteUsers>({
       mutation: inviteUsers,
-      variables: {channelId, usernames}
+      variables: {channelId, users}
     }).pipe(
       map(result => result.data.inviteUsers)
     );
