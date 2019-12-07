@@ -91,18 +91,31 @@ export const inviteUsers = gql`
   }
 `;
 
-
 export interface InvitationSubscription {
   invitations: [Channel];
 }
 
 export const invitationSubscription = gql`
-subscription invitations{
-  invitations{
-    id
-    name
+  subscription invitations{
+    invitations{
+      id
+      name
     }
-}`;
+  }`;
+
+export interface MessageSubscription {
+  messages: [Message];
+}
+
+export const messageSubscription = gql`
+  subscription messages($channelId:ID!){
+    messages(id:$channelId){
+      id
+      text
+    }
+  }`;
+
+
 
 export interface JoinChannel {
   joinChannel: Channel;

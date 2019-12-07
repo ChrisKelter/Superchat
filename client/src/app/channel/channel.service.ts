@@ -23,7 +23,7 @@ import {
   AllMessagesFromChannel,
   getAllMessagesFromChannel,
   MessageForChannel,
-  createMessageForChannel,
+  createMessageForChannel, MessageSubscription, messageSubscription,
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -114,6 +114,14 @@ export class ChannelService {
       variables: {id}
     }).pipe(map(result => {
       return result.data.joinChannel;
+    }));
+  }
+
+  public getMessages(channelId) {
+    return this.apollo.subscribe<MessageSubscription>({
+      query: messageSubscription,
+    }).pipe(map(result => {
+      return result.data.messages;
     }));
   }
 

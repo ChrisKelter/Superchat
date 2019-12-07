@@ -93,6 +93,12 @@ export class ChatComponent implements OnInit, OnChanges {
     });
   }
 
+  subscription(){
+    this.channelService.getMessages(this.selectedChannel.id).subscribe(messages =>{
+      this.tableSource.data = messages;
+    })
+  }
+
 }
 
 function compare(a: number | string, b: number | string, isAsc: boolean) {
