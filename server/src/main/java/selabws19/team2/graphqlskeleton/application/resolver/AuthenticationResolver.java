@@ -20,4 +20,12 @@ public class AuthenticationResolver implements GraphQLMutationResolver {
     public AuthDataDTO refreshAccessToken(String token) {
         return authenticationService.refreshAccessToken(token);
     }
+
+    public boolean initResetPassword(String username) {
+        return authenticationService.initResetPassword(username);
+    }
+
+    public boolean resetPassword(String username, String password, String token) {
+        return authenticationService.resetPassword(username, password, token);
+    }
 }

@@ -12,9 +12,11 @@ import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.Refr
 import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthData;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain.authentication.data.model.PasswordResetDomain;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
 import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
+import selabws19.team2.graphqlskeleton.domain.authentication.util.PasswordResetUtil;
 import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
@@ -27,16 +29,19 @@ import selabws19.team2.graphqlskeleton.domain.user.UserService;
 public class AuthenticationService {
     private final JWTAuthenticationUtil jwtAuthentication;
     private final RefreshTokenUtil refreshTokenService;
+    private final PasswordResetUtil passwordResetUtil;
     private final AuthUserRepository authUserRepository;
     private final ModelFactory modelFactory;
 
     public AuthenticationService(
             JWTAuthenticationUtil jwtAuthentication,
             RefreshTokenUtil refreshTokenService,
+            PasswordResetUtil passwordResetUtil,
             AuthUserRepository authUserRepository,
             ModelFactory modelFactory) {
         this.jwtAuthentication = jwtAuthentication;
         this.refreshTokenService = refreshTokenService;
+        this.passwordResetUtil = passwordResetUtil;
         this.authUserRepository = authUserRepository;
         this.modelFactory = modelFactory;
     }
@@ -76,5 +81,19 @@ public class AuthenticationService {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         AuthUser user = auth != null ? authUserRepository.load(auth.getName()) : null;
         return modelFactory.create(user, UserDTO.class);
+    }
+
+    public boolean initResetPassword(String username) {
+        AuthUser authUser = authUserRepository.load(username);
+        if(authUser == null) {
+            return false;
+        } else {
+            PasswordResetDomain passwordResetDomain = passwordResetUtil.generatePasswordReset(authUser);
+            return true;
+        }
+    }
+
+    public boolean resetPassword(String username, String password, String token) {
+        return false;
     }
 }

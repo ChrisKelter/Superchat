@@ -43,6 +43,10 @@ public class User {
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private RefreshToken refreshToken;
 
+    // just for cascading delete
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private PasswordReset passwordReset;
+
 
     public String getAvatar() {
         return avatar;

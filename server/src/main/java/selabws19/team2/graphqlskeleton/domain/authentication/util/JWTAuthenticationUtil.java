@@ -24,11 +24,8 @@ import selabws19.team2.graphqlskeleton.infrastructure.util.JWTTokenUtil;
 @Component
 public class JWTAuthenticationUtil {
     private final AuthenticationManager authenticationManager;
-
     private final RefreshTokenUtil refreshTokenUtil;
-
     private final JWTTokenUtil tokenUtil;
-
     private final AuthUserRepository authUserRepository;
 
     public JWTAuthenticationUtil(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, AuthUserRepository authUserRepository) {
