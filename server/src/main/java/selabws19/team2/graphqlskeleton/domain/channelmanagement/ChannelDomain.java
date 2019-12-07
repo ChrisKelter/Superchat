@@ -42,4 +42,7 @@ class ChannelDomain {
         return moderators.contains(user);
     }
 
+    public void add(SubChannelDomain subChannel) {
+        subChannels.add(subChannel);
+    }
 }

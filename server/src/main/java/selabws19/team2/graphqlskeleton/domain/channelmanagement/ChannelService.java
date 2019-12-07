@@ -245,4 +245,18 @@ public class ChannelService implements Serializable {
             return false;
         }
     }
+
+    public ChannelDTO addSubChannel(int channelId, String name) {
+        // TODO eroor checking and handling
+        ChannelUser currentUser = userRepository.current();
+        Optional<ChannelDomain> optional = channelRepository.findById(channelId);
+        ChannelDomain channel = optional.get();
+
+        SubChannelDomain subChannel = new SubChannelDomain();
+        subChannel.setCreator(currentUser);
+        subChannel.setName(name);
+        SubChannelDomain savedSubChannel = channelRepository.save(channelRepository.save(subChannel));
+        channel.add(savedSubChannel);
+        return factory.toDTO(channelRepository.save(channel));
+    }
 }

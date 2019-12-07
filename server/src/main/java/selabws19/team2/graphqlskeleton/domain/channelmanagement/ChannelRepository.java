@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 import selabws19.team2.graphqlskeleton.domain2.user.User;
@@ -9,19 +10,20 @@ import selabws19.team2.graphqlskeleton.domain2.user.UserRepository;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 @Repository
 class ChannelRepository {
 
     private final ChannelJpaRepository channelJpaRepository;
+    private final SubChannelJpaRepository subChannelJpaRepository;
     private final UserJpaRepository userJpaRepository;
     private final Factory factory;
 
-    public ChannelRepository(UserJpaRepository userJpaRepository, ChannelJpaRepository channelJpaRepository, Factory factory) {
+    public ChannelRepository(UserJpaRepository userJpaRepository, ChannelJpaRepository channelJpaRepository, Factory factory, SubChannelJpaRepository subChannelJpaRepository) {
         this.userJpaRepository = userJpaRepository;
         this.channelJpaRepository = channelJpaRepository;
         this.factory = factory;
+        this.subChannelJpaRepository = subChannelJpaRepository;
     }
 
     public ChannelDomain findFirstByName(String name) {
@@ -55,6 +57,12 @@ class ChannelRepository {
     }
 
     public List<ChannelDomain> findAll() {
-        return channelJpaRepository.findAll().stream().map(factory::toDomain).collect(Collectors.toList());
+        return factory.toChannelDomainList(channelJpaRepository.findAll());
+    }
+
+    public SubChannelDomain save(SubChannelDomain subChannel) {
+        SubChannel toSave = factory.toJPA(subChannel);
+        SubChannel save = subChannelJpaRepository.save(toSave);
+        return factory.toDomain(save);
     }
 }

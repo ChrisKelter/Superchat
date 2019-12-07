@@ -7,6 +7,6 @@ import java.util.List;
 public class SubChannelDTO {
     public int id;
     public String name;
-    public User creator;
+    public UserDTO creator;
     public List<MessageDTO> messages;
 }
