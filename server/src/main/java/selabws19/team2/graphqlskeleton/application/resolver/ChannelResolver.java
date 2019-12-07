@@ -3,13 +3,11 @@ package selabws19.team2.graphqlskeleton.application.resolver;
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
-import org.reactivestreams.Publisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelService;
-import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 
 import java.util.List;
 import java.util.Set;
@@ -63,5 +61,9 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
 
     public ChannelDTO joinChannel(int channelId) {
         return channelService.join(channelId);
+    }
+
+    public ChannelDTO addSubChannel(int channelId, String name){
+        return channelService.addSubChannel(channelId, name);
     }
 }

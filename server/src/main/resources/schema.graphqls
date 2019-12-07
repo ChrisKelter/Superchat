@@ -23,6 +23,7 @@ type Mutation {
     testMultiFilesUpload(files: [Upload!]!): Boolean
     inviteUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
+    addSubChannel(channelId:ID!,name:String):Channel
 }
 
 type Subscription{
@@ -37,7 +38,15 @@ type Channel {
     users:[User]
     invited:[User]
     moderators:[User]
+    subChannels:[SubChannel]
 }
+
+type SubChannel {
+    id :ID!
+    name: String
+    creator: User
+}
+
 input ChannelInput {
     id:ID
     name:String

@@ -1,4 +1,4 @@
-import {Channel} from './Channel';
+import {Channel, SubChannel} from './Channel';
 import gql from 'graphql-tag';
 
 export interface AllChannels {
@@ -35,6 +35,10 @@ export const getChannelById = gql`
       invited{username, firstName, lastName}
       moderators{username, firstName, lastName}
       creator{username}
+      subChannels{
+        id
+        name
+      }
     }
   }
 `;
@@ -94,13 +98,14 @@ export const inviteUsers = gql`
 export interface Invitation {
   invitations: Channel[]
 }
+
 export const invitations = gql`
-query invitations{
-  invitations{
-    id
-    name
+  query invitations{
+    invitations{
+      id
+      name
+    }
   }
-}
 `
 
 export interface InvitationSubscription {
@@ -108,22 +113,40 @@ export interface InvitationSubscription {
 }
 
 export const invitationSubscription = gql`
-subscription invitations{
-  invitations{
-    id
-    name
+  subscription invitations{
+    invitations{
+      id
+      name
     }
-}`;
+  }`;
 
 export interface JoinChannel {
   joinChannel: Channel;
 }
 
 export const joinMutation = gql`
-mutation joinChannel($id:ID!){
-  joinChannel(id:$id){
-    id
-    name
+  mutation joinChannel($id:ID!){
+    joinChannel(id:$id){
+      id
+      name
     }
-}`;
+  }`;
 
+export interface AddSubChannel {
+  addSubChannel: Channel
+}
+
+export const addSubChannel = gql`
+  mutation addSubChannel($channelId:ID!,$name:String!){
+  addSubChannel(channelId:$channelId,name:$name){
+    id,
+    subChannels{
+      id
+      creator{
+        username
+      }
+      name
+    }
+  }
+  }
+`;

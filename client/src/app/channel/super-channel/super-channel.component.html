@@ -44,11 +44,15 @@
         <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>
-              {{channel.users.length}} Messages
+              {{channel.subChannels.length}} SubChannels
             </mat-panel-title>
           </mat-expansion-panel-header>
+          <button mat-raised-button color="primary" (click)="addSubChannel()">
+            <mat-icon>library_add</mat-icon>
+            Add SubChannel
+          </button>
           <mat-list>
-            <mat-list-item *ngFor="let message of channel.messages">{{message}}</mat-list-item>
+            <mat-list-item *ngFor="let sub of channel.subChannels">{{sub.name}}</mat-list-item>
           </mat-list>
         </mat-expansion-panel>
 

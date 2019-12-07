@@ -4,6 +4,8 @@ import {Observable} from 'rxjs';
 import {Channel} from './Channel';
 import {map} from 'rxjs/operators';
 import {
+  addSubChannel,
+  AddSubChannel,
   AllChannels,
   ChannelById,
   CreateChannel,
@@ -22,6 +24,7 @@ import {
   UpdateChannel
 } from './channel.queries';
 import {User} from '../data/user/user';
+
 
 @Injectable({
   providedIn: 'root'
@@ -106,5 +109,13 @@ export class ChannelService {
   }
 
 
+  addSubChannel(channelId: number, name: string) {
+    return this.apollo.mutate<AddSubChannel>({
+      mutation: addSubChannel,
+      variables:{channelId, name}
+    }).pipe(map(result=>{
+      return result.data.addSubChannel;
+    }))
+  }
 }
 

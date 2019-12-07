@@ -7,6 +7,7 @@ import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
+import selabws19.team2.graphqlskeleton.infrastructure.model.SubChannel;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import javax.annotation.PostConstruct;
@@ -53,5 +54,17 @@ class Factory extends ModelFactory{
 
     public Set<ChannelUser> toUserDomainSet(Set<UserDTO> userDTOList) {
         return createSet(userDTOList, ChannelUser.class);
+    }
+
+    public List<ChannelDomain> toChannelDomainList(List<Channel> channelList) {
+        return createList(channelList, ChannelDomain.class);
+    }
+
+    public SubChannel toJPA(SubChannelDomain subChannel) {
+        return create(subChannel, SubChannel.class);
+    }
+
+    public SubChannelDomain toDomain(SubChannel subChannel) {
+        return create(subChannel, SubChannelDomain.class);
     }
 }

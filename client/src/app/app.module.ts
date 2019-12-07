@@ -27,7 +27,7 @@ import {MatMenuModule} from '@angular/material/menu';
 import {MatRadioModule} from '@angular/material/radio';
 import {MatTableModule} from '@angular/material/table';
 import {MatToolbarModule} from '@angular/material/toolbar';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatSelectModule} from '@angular/material/select';
 import {MatPaginatorModule} from '@angular/material/paginator';
 import {MatSortModule} from '@angular/material/sort';
@@ -45,6 +45,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import { SettingsComponent } from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
+import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
 
 @NgModule({
   declarations: [
@@ -63,7 +64,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     SettingsComponent,
     SuperChannelComponent,
     UserAddDialogComponent,
-    InvitationsComponent
+    InvitationsComponent,
+    SubChannelDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -97,7 +99,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     MatAutocompleteModule,
     MatTabsModule,
     MatRippleModule,
-    MatExpansionModule
+    MatExpansionModule,
+    FormsModule
   ],
   providers: [
     AuthGuardService,
@@ -117,7 +120,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     ConfirmDialogComponent,
     ManageUserDialogComponent,
     ManageChannelDialogComponent,
-    UserAddDialogComponent
+    UserAddDialogComponent,
+    SubChannelDialogComponent
   ]
 })
 export class AppModule { }

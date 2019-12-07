@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
+import selabws19.team2.graphqlskeleton.infrastructure.model.SubChannel;
 import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
 
 import java.io.Serializable;
@@ -244,5 +246,19 @@ public class ChannelService implements Serializable {
             logger.warn("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
+    }
+
+    public ChannelDTO addSubChannel(int channelId, String name) {
+        // TODO eroor checking and handling
+        ChannelUser currentUser = userRepository.current();
+        Optional<ChannelDomain> optional = channelRepository.findById(channelId);
+        ChannelDomain channel = optional.get();
+
+        SubChannelDomain subChannel = new SubChannelDomain();
+        subChannel.setCreator(currentUser);
+        subChannel.setName(name);
+        SubChannelDomain savedSubChannel = channelRepository.save(channelRepository.save(subChannel));
+        channel.add(savedSubChannel);
+        return factory.toDTO(channelRepository.save(channel));
     }
 }
