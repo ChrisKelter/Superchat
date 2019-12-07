@@ -82,8 +82,8 @@ export interface InviteUsers {
 }
 
 export const inviteUsers = gql`
-  mutation inviteUsers($channelId:ID!,$usernames:[ID]){
-    inviteUsers(channelId:$channelId, usernames:$usernames)
+  mutation inviteUsers($channelId:ID!,$users:[UserInput]){
+    inviteUsers(channelId:$channelId, users:$users)
   }
 `;
 

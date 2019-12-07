@@ -1,7 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
-import io.reactivex.Flowable;
-import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
@@ -50,8 +48,8 @@ public class ChannelService implements Serializable {
                 return factory.toDTO(channel.get());
             } else {
                 ChannelUser currentUser = userRepository.current();
-                if (channel.get().users.contains(currentUser) ||
-                        channel.get().invited.contains(currentUser))
+                if (channel.get().getUsers().contains(currentUser) ||
+                        channel.get().getInvited().contains(currentUser))
                 {
                     return factory.toDTO(channel.get());
                 }
@@ -70,8 +68,8 @@ public class ChannelService implements Serializable {
         } else {
             return toDTO(
                     channelRepository.findAll().stream()
-                            .filter(c -> c.isPublic ||
-                                    c.users.contains(userRepository.current()))
+                            .filter(c -> c.isPublic() ||
+                                    c.getUsers().contains(userRepository.current()))
                             .collect(Collectors.toList()));
         }
 
@@ -82,18 +80,18 @@ public class ChannelService implements Serializable {
         ChannelUser creator = userRepository.current();
 
 
-        if (channel.name != null && !channel.name.isEmpty()) {
+        if (channel.getName() != null && !channel.getName().isEmpty()) {
             try {
-                channel.moderators.add(creator);
-                channel.creator = (creator);
-                channel.users.add(creator);
+                channel.getModerators().add(creator);
+                channel.setCreator((creator));
+                channel.getUsers().add(creator);
                 ChannelDomain savedChannel = channelRepository.save(channel);
                 if (savedChannel != null) {
-                    logger.info("New channel '{}' created by '{}'", channel.name, creator.username);
+                    logger.info("New channel '{}' created by '{}'", channel.getName(), creator.username);
                     return factory.toDTO(savedChannel);
                 }
             } catch (AccessDeniedException e) {
-                logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.username, channel.name);
+                logger.info("'{}' tried to create channel '{}' with insufficient rights", creator.username, channel.getName());
             }
         } else {
             logger.warn("'{}' tried to create channel without name", creator.username);
@@ -115,13 +113,13 @@ public class ChannelService implements Serializable {
         if (originalOptional.isPresent()) {
             try {
                 ChannelDomain original = originalOptional.get();
-                if (original.moderators.contains(currentUser)) {
+                if (original.getModerators().contains(currentUser)) {
                     if (updated.name != null && !updated.name.isEmpty()) {
-                        original.name = updated.name;
+                        original.setName(updated.name);
                     }
-                    original.isPublic = updated.isPublic;
+                    original.setPublic(updated.isPublic);
                     ChannelDomain saved = channelRepository.save(original);
-                    logger.info("Channel '{}' updated by '{}'", saved.name, currentUser.username);
+                    logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.username);
                     return factory.toDTO(saved);
                 } else {
                     throw new AccessDeniedException("Current User is not a moderator of this channel!");
@@ -167,20 +165,20 @@ public class ChannelService implements Serializable {
 
         if (currentUser != null && optional.isPresent()) {
             ChannelDomain channel = optional.get();
-            if (channel.isPublic || channel.invited.contains(currentUser)) {
-                if (channel.users.add(currentUser)) {
+            if (channel.isPublic() || channel.getInvited().contains(currentUser)) {
+                if (channel.getUsers().add(currentUser)) {
                     ChannelDomain joined = channelRepository.save(channel);
                     if (joined != null) {
-                        logger.info("'{}' joined channel with id '{}'", currentUser.username, joined.id);
+                        logger.info("'{}' joined channel with id '{}'", currentUser.username, joined.getId());
                         return factory.toDTO(joined);
                     } else {
-                        logger.error("'{}' failed to join channel with id '{}'", currentUser.username, channel.id);
+                        logger.error("'{}' failed to join channel with id '{}'", currentUser.username, channel.getId());
                     }
                 } else {
-                    logger.error("'{}' failed to join channel with id '{}'", currentUser.username, channel.id);
+                    logger.error("'{}' failed to join channel with id '{}'", currentUser.username, channel.getId());
                 }
             } else {
-                logger.info("'{}' tried to join channel with insufficient rights '{}'", currentUser.username, channel.id);
+                logger.info("'{}' tried to join channel with insufficient rights '{}'", currentUser.username, channel.getId());
             }
         } else {
             logger.info("'{}' tried to join channel with id '{}' that doesn't exist", currentUser != null ? currentUser.username : "null", id);
@@ -234,7 +232,7 @@ public class ChannelService implements Serializable {
         }
         try {
             Set<ChannelUser> users = invitedUsers.stream().map(this::toChannelUser).collect(Collectors.toSet());
-            if (!channel.invited.addAll(users)) {
+            if (!channel.getInvited().addAll(users)) {
                 logger.warn("'{}' tried to invite into channel with id '{}' but no new user was added", currentUser.username, id);
                 return false;
             }
@@ -255,7 +253,7 @@ public class ChannelService implements Serializable {
 
 
     private boolean isModeratorOfChannel(ChannelDomain channel, ChannelUser user) {
-        return channel.moderators.stream()
+        return channel.getModerators().stream()
                 .anyMatch(moderator ->
                         moderator.username.equals(user.username));
     }

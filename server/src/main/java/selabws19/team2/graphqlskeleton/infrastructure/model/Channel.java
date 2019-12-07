@@ -18,10 +18,6 @@ import java.util.stream.Collectors;
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
 
-    // needed so the chennellistener gets called when an manytomany gets updated
-    @Version
-    private Long version;
-
     boolean isPublic;
 
     @ManyToMany(fetch = FetchType.EAGER)

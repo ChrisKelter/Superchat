@@ -1,84 +1,23 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.HashSet;
 import java.util.Set;
 
-
-public class ChannelDomain {
-    String name;
-    int id;
-    ChannelUser creator;
-    boolean isPublic;
-    Set<ChannelUser> moderators = new HashSet<>();
-    Set<ChannelUser> users = new HashSet<>();
-    Set<ChannelUser> invited = new HashSet<>();
-
-    Set<SubChannelDomain> subChannels = new HashSet<>();
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public ChannelUser getCreator() {
-        return creator;
-    }
-
-    public void setCreator(ChannelUser creator) {
-        this.creator = creator;
-    }
-
-    public boolean isPublic() {
-        return isPublic;
-    }
-
-    public void setPublic(boolean aPublic) {
-        isPublic = aPublic;
-    }
-
-    public Set<ChannelUser> getModerators() {
-        return moderators;
-    }
-
-    public void setModerators(Set<ChannelUser> moderators) {
-        this.moderators = moderators;
-    }
-
-    public Set<ChannelUser> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<ChannelUser> users) {
-        this.users = users;
-    }
-
-    public Set<ChannelUser> getInvited() {
-        return invited;
-    }
-
-    public void setInvited(Set<ChannelUser> invited) {
-        this.invited = invited;
-    }
-
-    public Set<SubChannelDomain> getSubChannels() {
-        return subChannels;
-    }
-
-    public void setSubChannels(Set<SubChannelDomain> subChannels) {
-        this.subChannels = subChannels;
-    }
+@Getter
+@Setter
+class ChannelDomain {
+    private String name;
+    private int id;
+    private ChannelUser creator;
+    private boolean isPublic;
+    private Set<ChannelUser> moderators = new HashSet<>();
+    private Set<ChannelUser> users = new HashSet<>();
+    private Set<ChannelUser> invited = new HashSet<>();
+    private Set<SubChannelDomain> subChannels = new HashSet<>();
 
     @Override
     public boolean equals(Object o) {
@@ -87,11 +26,12 @@ public class ChannelDomain {
 
         ChannelDomain that = (ChannelDomain) o;
 
-        return id == that.id;
+        return getId() == that.getId();
     }
 
     @Override
     public int hashCode() {
-        return id;
+        return getId();
     }
+
 }

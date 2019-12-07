@@ -86,8 +86,8 @@ export class ChannelListComponent implements OnInit {
       if (confirmed) {
         this.channelService.delete(channel.id).subscribe(deleted => {
           if (deleted) {
-            this.loadChannels();
             console.log('Deleted successfully');
+            this.loadChannels();
           } else {
             console.log('Couldnt delete');
           }
