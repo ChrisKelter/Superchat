@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Repository
-public class ChannelRepository {
+class ChannelRepository {
 
     private final ChannelJpaRepository channelJpaRepository;
     private final UserJpaRepository userJpaRepository;
@@ -34,9 +34,9 @@ public class ChannelRepository {
     }
 
     public Set<ChannelDomain> findInvitationsByUser(ChannelUser user) {
-        User jpaUser = userJpaRepository.findFirstByUsername(user.username);
+        User jpaUser = userJpaRepository.findFirstByUsername(user.getUsername());
         Set<Channel> invitedChannels = channelJpaRepository.findInvitationsByInvitedContains(jpaUser);
-        return invitedChannels.stream().map(factory::toDomain).collect(Collectors.toSet());
+        return factory.toChannelDomainSet(invitedChannels);
     }
 
     public Optional<ChannelDomain> findById(int id) {
@@ -57,10 +57,4 @@ public class ChannelRepository {
     public List<ChannelDomain> findAll() {
         return channelJpaRepository.findAll().stream().map(factory::toDomain).collect(Collectors.toList());
     }
-
-    public boolean existsById(int id) {
-        return channelJpaRepository.existsById(id);
-    }
-
-
 }

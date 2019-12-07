@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
+import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
@@ -13,7 +14,7 @@ import java.util.List;
 import java.util.Set;
 
 @Component
-public class Factory extends ModelFactory{
+class Factory extends ModelFactory{
 
     private ObjectMapper mapper = new ObjectMapper();
 
@@ -46,4 +47,11 @@ public class Factory extends ModelFactory{
         return createList(channelDomainSet,ChannelDTO.class);
     }
 
+    public Set<ChannelDomain> toChannelDomainSet(Set<Channel> channelSet){
+        return createSet(channelSet, ChannelDomain.class);
+    }
+
+    public Set<ChannelUser> toUserDomainSet(Set<UserDTO> userDTOList) {
+        return createSet(userDTOList, ChannelUser.class);
+    }
 }

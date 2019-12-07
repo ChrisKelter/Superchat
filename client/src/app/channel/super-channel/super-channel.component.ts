@@ -42,7 +42,7 @@ export class SuperChannelComponent implements OnInit {
   }
 
   inviteUser() {
-    this.dialogConfig.data = {currentUsers: this.channel.invited};
+    this.dialogConfig.data = {currentUsers: this.channel.invited.concat(this.channel.users)};
     const dialogRef: MatDialogRef<UserAddDialogComponent, User[]> = this.dialog.open(UserAddDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(dialogResult => {
       if (dialogResult && dialogResult.length > 0) {

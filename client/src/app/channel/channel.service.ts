@@ -11,7 +11,7 @@ import {
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById,
+  getChannelById, Invitation, invitations,
   InvitationSubscription,
   invitationSubscription,
   InviteUsers,
@@ -79,7 +79,15 @@ export class ChannelService {
     );
   }
 
-  public getInvitations() {
+  public getInvitations(){
+    return this.apollo.query<Invitation>({
+      query: invitations
+    }).pipe(map(res =>{
+      return res.data.invitations;
+    }));
+  }
+
+  public getInvitationsSubscription() {
     return this.apollo.subscribe<InvitationSubscription>({
       query: invitationSubscription,
     }).pipe(map(result => {

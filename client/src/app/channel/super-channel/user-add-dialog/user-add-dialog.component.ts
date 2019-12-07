@@ -10,8 +10,6 @@ import {FormControl} from '@angular/forms';
   styleUrls: ['./user-add-dialog.component.css']
 })
 export class UserAddDialogComponent implements OnInit {
-
-  dialogResult = {success: false, users: null};
   private currentUsers: User[];
   private selectableUsers: User[];
   selectedUsers = new FormControl();
@@ -23,7 +21,7 @@ export class UserAddDialogComponent implements OnInit {
 
   ngOnInit() {
     this.userService.getAllUsers().subscribe(allUsers => {
-      this.selectableUsers = allUsers.filter(user => !this.currentUsers.includes(user));
+      this.selectableUsers = allUsers.filter(u=> !this.currentUsers.map(cu=>cu.username).includes(u.username))
     });
   }
 

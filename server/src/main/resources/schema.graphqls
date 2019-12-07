@@ -8,6 +8,7 @@ type Query {
     allChannels: [Channel]
     allDepartments: [Department]
     sendTestMail: Boolean
+    invitations: [Channel]
 }
 
 type Mutation {

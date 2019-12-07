@@ -1,24 +1,28 @@
 package selabws19.team2.graphqlskeleton.infrastructure.model;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
 import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelListener;
 import selabws19.team2.graphqlskeleton.domain2.user.User;
 
-import javax.persistence.*;
-import java.util.Collection;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.ManyToMany;
+import javax.persistence.OneToMany;
 import java.util.HashSet;
 import java.util.Set;
-import java.util.stream.Collectors;
 
-
+@Getter
+@Setter
 @Entity
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 public class Channel extends AbstractChannel {
 
-    boolean isPublic;
+    private boolean isPublic;
 
     @ManyToMany(fetch = FetchType.EAGER)
     private Set<User> moderators = new HashSet<>();
@@ -33,59 +37,6 @@ public class Channel extends AbstractChannel {
     private Set<SubChannel> subChannels = new HashSet<>();
 
 
-    boolean getIsPublic() {
-        return isPublic;
-    }
-
-    public void setIsPublic(boolean aPublic) {
-        isPublic = aPublic;
-    }
-
-    Set<User> getUsers() {
-        return users;
-    }
-
-    public Set<User> getModerators() {
-        return moderators;
-    }
-
-    public Set<SubChannel> getSubChannels() {
-        return subChannels;
-    }
-
-
-    public boolean addModerator(User moderator) {
-        boolean wasAdded = moderators.add(moderator);
-        users.add(moderator);
-        return wasAdded;
-    }
-
-    public boolean addUser(User user) {
-        return this.users.add(user);
-    }
-
-    public boolean removeUser(User user) {
-        return this.users.remove(user);
-    }
-
-    public Set<User> getInvited() {
-        return invited;
-    }
-
-    public boolean invite(User user) {
-        return this.invited.add(user);
-    }
-
-    public boolean invite(Collection<User> usersToInvite) {
-        usersToInvite = usersToInvite.stream().filter(user -> !this.users.contains(user)).collect(Collectors.toSet());
-        return invited.addAll(usersToInvite);
-    }
-
-    public boolean unInvite(User user) {
-        return this.invited.remove(user);
-    }
-
-
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -94,13 +45,5 @@ public class Channel extends AbstractChannel {
         Channel channel = (Channel) o;
 
         return id == channel.id;
-    }
-
-    public boolean join(User user) {
-        if (isPublic || invited.contains(user)) {
-            invited.remove(user);
-            return users.add(user);
-        }
-        return false;
     }
 }

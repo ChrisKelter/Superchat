@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.channelmanagement.ChannelService;
+import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
 
 import java.util.List;
 import java.util.Set;
@@ -47,14 +48,18 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return channelService.delete(id);
     }
 
-    public boolean inviteUsers(int channelId, List<UserDTO> usernames) {
+    public boolean inviteUsers(int channelId, Set<UserDTO> usernames) {
         return channelService.invite(channelId, usernames);
     }
 
-    public Publisher<Set<ChannelDTO>> invitations() {
-        return null;
-        //return channelService.invitationSubscription();
+    public Set<ChannelDTO> invitations(){
+        return channelService.invitations();
     }
+
+//    public Publisher<Set<ChannelDTO>> invitations() {
+//        return null;
+//        return channelService.invitationSubscription();
+//    }
 
     public ChannelDTO joinChannel(int channelId) {
         return channelService.join(channelId);

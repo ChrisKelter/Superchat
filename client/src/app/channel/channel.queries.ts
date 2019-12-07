@@ -6,7 +6,7 @@ export interface AllChannels {
 }
 
 
-export const getAllChannels = gql(`
+export const getAllChannels = gql`
   query allChannels{
     allChannels{
       id
@@ -14,28 +14,30 @@ export const getAllChannels = gql(`
       isPublic
       creator{
         username
+        firstName
+        lastName
       }
     }
   }
-`);
+`;
 
 export interface ChannelById {
   channelById: Channel;
 }
 
-export const getChannelById = gql(`
+export const getChannelById = gql`
   query channelById($id:ID){
     channelById(id:$id){
       id
       name
       isPublic
-      users {username}
-      invited{username}
-      moderators{username}
+      users {username, firstName, lastName, avatar}
+      invited{username, firstName, lastName}
+      moderators{username, firstName, lastName}
       creator{username}
     }
   }
-`);
+`;
 
 export interface CreateChannel {
   createChannel: Channel;
@@ -48,6 +50,8 @@ export const createChannel = gql`
       isPublic
       creator{
         username
+        firstName
+        lastName
       }
     }
   }
@@ -87,6 +91,17 @@ export const inviteUsers = gql`
   }
 `;
 
+export interface Invitation {
+  invitations: Channel[]
+}
+export const invitations = gql`
+query invitations{
+  invitations{
+    id
+    name
+  }
+}
+`
 
 export interface InvitationSubscription {
   invitations: [Channel];
