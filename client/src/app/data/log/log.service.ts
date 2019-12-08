@@ -19,7 +19,7 @@ export class LogService {
    * Retrieve all logs
    * @return Observable<Log[]>
    */
-  public getAllUsers(): Observable<Log[]> {
+  public getAllLogs(): Observable<Log[]> {
     return this.apollo
       .query<AllLogs>({
         query: allLogs,
