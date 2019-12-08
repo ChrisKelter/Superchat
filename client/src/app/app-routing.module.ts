@@ -12,6 +12,7 @@ import {TagsComponent} from './tags/tags.component';
 import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
 import {SettingsComponent} from './user/settings/settings.component';
 import {InvitationsComponent} from './invitations/invitations.component';
+import {LogComponent} from './log/log.component';
 
 /**
  * Routes of application
@@ -28,6 +29,7 @@ const routes: Routes = [
   {path: 'invitations', component: InvitationsComponent, canActivate: [AuthGuardService]},
   {path: 'login', component: LoginComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
+  {path: 'system-log', component: LogComponent},
   {path: 'not-found', component: NotFoundComponent},
   {path: '**', redirectTo: 'not-found'}  // all paths which are not defined redirect to not found page
 ];

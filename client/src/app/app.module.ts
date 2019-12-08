@@ -47,6 +47,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import { SettingsComponent } from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
+import { LogComponent } from './log/log.component';
 
 
 @NgModule({
@@ -68,7 +69,8 @@ import {MatTabsModule} from '@angular/material/tabs';
     SettingsComponent,
     SuperChannelComponent,
     UserAddDialogComponent,
-    InvitationsComponent
+    InvitationsComponent,
+    LogComponent
   ],
   imports: [
     BrowserModule,
