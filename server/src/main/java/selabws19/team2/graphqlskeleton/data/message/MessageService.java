@@ -22,7 +22,7 @@ public class MessageService {
 
     @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     Message save(Message message){
-        logger.info("message" + message.getText() + "saved");
+        logger.info("message " + message.getText() + " saved");
 
         Message save = messageRepository.save(message);
         MessageListener.onMessageSend(save);

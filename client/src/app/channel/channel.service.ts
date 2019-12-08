@@ -117,9 +117,10 @@ export class ChannelService {
     }));
   }
 
-  public getMessages(channelId) {
+  public getMessages(channelId: number) {
     return this.apollo.subscribe<MessageSubscription>({
       query: messageSubscription,
+      variables: {channelId}
     }).pipe(map(result => {
       return result.data.messages;
     }));
