@@ -1,12 +1,18 @@
 package selabws19.team2.graphqlskeleton.application.model;
 
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 import selabws19.team2.graphqlskeleton.infrastructure.model.User;
 
 import java.util.List;
 
+@Getter
+@Setter
+@EqualsAndHashCode(of = "id")
 public class SubChannelDTO {
-    public int id;
-    public String name;
-    public UserDTO creator;
-    public List<MessageDTO> messages;
+    private int id;
+    private String name;
+    private UserDTO creator;
+    private List<MessageDTO> messages;
 }
