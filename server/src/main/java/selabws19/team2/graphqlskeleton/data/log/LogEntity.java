@@ -11,6 +11,7 @@ import java.util.Date;
  * @author Lukas Dötlinger
  */
 @Entity
+@Table(name = "log")
 class LogEntity {
 
   @Id
@@ -24,12 +25,12 @@ class LogEntity {
   private User user;
 
   @Temporal(TemporalType.TIMESTAMP)
-  private Date date;
+  private Date create_date;
 
   private String logMessage;
 
   public LogEntity() {
-    this.date = new Date();
+    this.create_date = new Date();
   }
 
   public LogEvent getEvent() {
@@ -61,10 +62,10 @@ class LogEntity {
   }
 
   public Date getDate() {
-    return date;
+    return create_date;
   }
 
   public void setDate(Date date) {
-    this.date = date;
+    this.create_date = date;
   }
 }
