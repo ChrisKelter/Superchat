@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.data.user.User;
+import selabws19.team2.graphqlskeleton.data.user.UserService;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -22,8 +23,12 @@ public class LogService implements Serializable {
     @Autowired
     private LogRepository logRepository;
 
+    @Autowired
+    private UserService userService;
 
-    public void log(User user, LogEvent event, String message) {
+
+    public void log(String username, LogEvent event, String message) {
+        User user = userService.load(username);
         LogEntity newEntry = new LogEntity();
         newEntry.setUser(user);
         newEntry.setEvent(event);
