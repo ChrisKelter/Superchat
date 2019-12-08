@@ -5,11 +5,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import java.io.Serializable;
 
 import java.util.Collection;
 
 @Service
-public class MessageService {
+public class MessageService implements Serializable {
 
     @Autowired
     private MessageRepository messageRepository;
@@ -22,10 +23,9 @@ public class MessageService {
 
     @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     Message save(Message message){
-        logger.info("message " + message.getText() + " saved");
-
         Message save = messageRepository.save(message);
-        MessageListener.onMessageSend(save);
+        MessageListener.onMessageSend(message);
+        logger.info("message " + message.getText() + " saved");
         return save;
     }
 
