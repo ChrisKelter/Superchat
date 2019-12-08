@@ -27,7 +27,7 @@ class ChannelDomain {
         return invited.addAll(toInvite);
     }
 
-    public boolean join(ChannelUser toJoin){
+    public boolean join(ChannelUser toJoin) {
         if (invited.contains(toJoin)) {
             invited.remove(toJoin);
             return users.add(toJoin);
@@ -42,7 +42,15 @@ class ChannelDomain {
         return moderators.contains(user);
     }
 
-    public void add(SubChannelDomain subChannel) {
-        subChannels.add(subChannel);
+    public boolean add(SubChannelDomain subChannel) {
+        return subChannels.add(subChannel);
+    }
+
+    public boolean addModerator(ChannelUser moderator) {
+        return moderators.add(moderator);
+    }
+
+    public boolean addUser(ChannelUser creator) {
+        return users.add(creator);
     }
 }
