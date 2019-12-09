@@ -49,7 +49,9 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
 
         try{
             Message savedMessage = messageService.save(newMessage);
+            logger.info("Created message '{}' ", savedMessage.getText());
             Channel savedChannel = channelService.save(channel);
+            MessageListener.onMessageSend(message);
             logger.info("Created message '{}' in channel '{}'", savedMessage.getText(), savedChannel.getName());
             return savedMessage;
         }catch (AccessDeniedException e){
