@@ -9,6 +9,8 @@ type Query {
     allChannels: [Channel]
     allDepartments: [Department]
     sendTestMail: Boolean
+    allTags: [Tag]
+    allMessagesFromChannel(id:ID):[Message]
 }
 
 type Mutation {
@@ -23,10 +25,12 @@ type Mutation {
     testMultiFilesUpload(files: [Upload!]!): Boolean
     inviteUsers(channelId:ID!, usernames:[ID]):Boolean
     joinChannel(id:ID!):Channel
+    createMessage(input:MessageInput, id:ID):Message
 }
 
 type Subscription{
     invitations: [Channel]
+    messages(id:ID): [Message]
 }
 
 type Channel {
@@ -38,14 +42,28 @@ type Channel {
     invited:[User]
     moderators:[User]
 }
+
+type Message {
+    id: ID
+    text: String
+    timestamp: String
+    creator: User
+}
+
+input MessageInput {
+    text:String
+}
+
+type Tag{
+    id: ID
+    name: String
+}
+
 input ChannelInput {
     id:ID
     name:String
     isPublic:Boolean
 }
-
-
-
 
 type User {
     username: ID!

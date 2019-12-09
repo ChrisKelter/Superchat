@@ -1,4 +1,4 @@
-import {Channel} from './Channel';
+import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
 
 export interface AllChannels {
@@ -91,18 +91,31 @@ export const inviteUsers = gql`
   }
 `;
 
-
 export interface InvitationSubscription {
   invitations: [Channel];
 }
 
 export const invitationSubscription = gql`
-subscription invitations{
-  invitations{
-    id
-    name
+  subscription invitations{
+    invitations{
+      id
+      name
     }
-}`;
+  }`;
+
+export interface MessageSubscription {
+  messages: [Message];
+}
+
+export const messageSubscription = gql`
+  subscription messages($channelId:ID!){
+    messages(id:$channelId){
+      id
+      text
+    }
+  }`;
+
+
 
 export interface JoinChannel {
   joinChannel: Channel;
@@ -115,4 +128,39 @@ mutation joinChannel($id:ID!){
     name
     }
 }`;
+
+export interface AllMessagesFromChannel {
+  allMessagesFromChannel: Message[];
+}
+
+export const getAllMessagesFromChannel = gql`
+    query allMessagesFromChannel($id:ID){
+        allMessagesFromChannel(id:$id){
+            id
+            text
+            timestamp
+            creator{
+                username
+            }
+        }
+    }
+`;
+
+
+export interface MessageForChannel {
+  messageForChannel: Message;
+}
+
+export const createMessageForChannel = gql`
+    mutation createMessage($message:MessageInput, $id:ID){
+        createMessage(input:$message, id:$id){
+          id
+          text
+          timestamp
+          creator{
+            username
+          }
+        }
+    }
+`;
 

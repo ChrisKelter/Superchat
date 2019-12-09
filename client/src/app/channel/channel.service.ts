@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
-import {Channel} from './Channel';
+import {Channel, Message} from './Channel';
 import {map} from 'rxjs/operators';
 import {
   AllChannels,
@@ -19,7 +19,11 @@ import {
   JoinChannel,
   joinMutation,
   updateChannel,
-  UpdateChannel
+  UpdateChannel,
+  AllMessagesFromChannel,
+  getAllMessagesFromChannel,
+  MessageForChannel,
+  createMessageForChannel, MessageSubscription, messageSubscription,
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -61,6 +65,20 @@ export class ChannelService {
     }).pipe(map(res => res.data.updateChannel));
   }
 
+  public getAllMessagesFromChannel(id: number): Observable<Message[]> {
+    return this.apollo.query<AllMessagesFromChannel>({
+      query: getAllMessagesFromChannel,
+      variables: {id}
+    }).pipe(map(result => result.data.allMessagesFromChannel));
+  }
+
+  public sendMessage(message: Message, id: number) {
+    return this.apollo.mutate<MessageForChannel>({
+      mutation: createMessageForChannel,
+      variables: {message, id}
+    }).pipe(map(result => result.data.messageForChannel));
+  }
+
   public getById(id: number) {
     return this.apollo.query<ChannelById>({
       query: getChannelById,
@@ -96,6 +114,15 @@ export class ChannelService {
       variables: {id}
     }).pipe(map(result => {
       return result.data.joinChannel;
+    }));
+  }
+
+  public getMessages(channelId: number) {
+    return this.apollo.subscribe<MessageSubscription>({
+      query: messageSubscription,
+      variables: {channelId}
+    }).pipe(map(result => {
+      return result.data.messages;
     }));
   }
 

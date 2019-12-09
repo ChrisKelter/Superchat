@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.data.message.Message;
 import selabws19.team2.graphqlskeleton.data.user.User;
 import selabws19.team2.graphqlskeleton.data.user.UserService;
 
@@ -111,6 +112,10 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
             logger.info("'{}' tried to delete channel '{}'", currentUser.getUsername(), id);
             return false;
         }
+    }
+
+    public List<Message> allMessagesFromChannel(int id){
+        return new ArrayList<>(channelService.getAllMessagesFromChannel(id));
     }
 
     public boolean inviteUsers(int channelId, List<String> usernames) {

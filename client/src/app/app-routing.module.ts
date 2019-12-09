@@ -7,6 +7,8 @@ import {ManageUserComponent} from './manage-user/manage-user.component';
 import {AccessDeniedComponent} from './error/access-denied/access-denied.component';
 import {NotFoundComponent} from './error/not-found/not-found.component';
 import {ChannelListComponent} from './channel/channel-list/channel-list.component';
+import {ChatComponent} from './chat/chat.component';
+import {TagsComponent} from './tags/tags.component';
 import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
 import {SettingsComponent} from './user/settings/settings.component';
 import {InvitationsComponent} from './invitations/invitations.component';
@@ -20,6 +22,8 @@ const routes: Routes = [
   {path: 'settings', component: SettingsComponent, canActivate: [AuthGuardService]},
   {path: 'manage-user', component: ManageUserComponent, canActivate: [AuthGuardService], data: {allowedRoles: ['ADMIN']}},
   {path: 'channels', component: ChannelListComponent, canActivate: [AuthGuardService]},
+  {path: 'chat', component: ChatComponent, canActivate: [AuthGuardService]},
+  {path: 'tags', component: TagsComponent},
   {path: 'channel/:id', component: SuperChannelComponent, canActivate: [AuthGuardService]},
   {path: 'invitations', component: InvitationsComponent, canActivate: [AuthGuardService]},
   {path: 'login', component: LoginComponent},

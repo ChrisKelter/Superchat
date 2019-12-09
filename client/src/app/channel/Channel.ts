@@ -10,3 +10,13 @@ export class Channel {
   isPublic: boolean;
   messages: string[];
 }
+
+export class Message {
+  id: number;
+  text: string;
+  timestamp: string;
+  creator: User;
+}
+
+
+

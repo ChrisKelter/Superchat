@@ -5,9 +5,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.data.message.Message;
 import selabws19.team2.graphqlskeleton.data.user.User;
 
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 
@@ -27,7 +29,7 @@ public class ChannelService implements Serializable {
         return channelRepository.findFirstByName(name);
     }
 
-    Channel load(int id){
+    public Channel load(int id){
         return channelRepository.findById(id).orElse(null);
     }
 
@@ -35,7 +37,7 @@ public class ChannelService implements Serializable {
         return channelRepository.findAll();
     }
 
-    Channel save(Channel channel) {
+    public Channel save(Channel channel) {
         Channel save = channelRepository.save(channel);
         ChannelListener.onChannelChange(save);
         return save;
@@ -48,6 +50,15 @@ public class ChannelService implements Serializable {
 
     boolean exists(int id){
         return channelRepository.existsById(id);
+    }
+
+    public Collection<Message> getAllMessagesFromChannel(int id) {
+        Channel channel = channelRepository.findById(id).orElse(null);
+        if(channel!=null){
+            logger.info("message is size {}", channel.getMessages().size());
+            return channel.getMessages();
+        }
+        return null;
     }
     boolean exists(String name){
         return channelRepository.existsByName(name);
