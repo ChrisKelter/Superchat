@@ -18,9 +18,11 @@ export class ChatComponent implements OnInit, OnChanges {
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
+  displayedMessageColumns = ['name','timestamp', 'creator']
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
+
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
@@ -85,6 +87,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   onMessageSelect(message: Message) {
     this.selectedMessage = message;
+    this.subscription();
   }
 
   private loadMessagesFromSelectedChannel() {
@@ -93,7 +96,7 @@ export class ChatComponent implements OnInit, OnChanges {
     });
   }
 
-  subscription() {
+  private subscription() {
     this.channelService.getMessages(this.selectedChannel.id).subscribe(messages => {
       this.tableSource.data = messages;
     });
