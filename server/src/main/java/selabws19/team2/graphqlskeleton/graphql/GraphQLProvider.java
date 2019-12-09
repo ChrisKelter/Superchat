@@ -13,6 +13,7 @@ import selabws19.team2.graphqlskeleton.authentication.AuthenticationResolver;
 import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
 import selabws19.team2.graphqlskeleton.data.message.MessageResolver;
 import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
+import selabws19.team2.graphqlskeleton.data.log.LogResolver;
 import selabws19.team2.graphqlskeleton.data.user.UserResolver;
 
 import javax.annotation.PostConstruct;
@@ -38,14 +39,16 @@ public class GraphQLProvider {
     private final TestResolver testResolver;
     private final TagResolver tagResolver;
     private final MessageResolver messageResolver;
+    private final LogResolver logResolver;
 
     public GraphQLProvider(
             UserResolver userResolver,
             AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
-            TestResolver testResolver,
             TagResolver tagResolver,
-            MessageResolver messageResolver
+            MessageResolver messageResolver,
+            TestResolver testResolver,
+            LogResolver logResolver
     )
     {
         this.userResolver = userResolver;
@@ -54,6 +57,7 @@ public class GraphQLProvider {
         this.testResolver = testResolver;
         this.tagResolver = tagResolver;
         this.messageResolver = messageResolver;
+        this.logResolver = logResolver;
     }
 
     @Bean
@@ -81,8 +85,9 @@ public class GraphQLProvider {
                         userResolver,
                         authenticationResolver,
                         channelResolver,
-                        tagResolver,
                         testResolver,
+                        logResolver,
+                        tagResolver,
                         messageResolver
                 )
                 .build()

@@ -7,6 +7,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.data.log.LogEvent;
+import selabws19.team2.graphqlskeleton.data.log.LogService;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -14,12 +16,16 @@ import java.util.Set;
 
 /**
  * Service for accessing and manipulating user data.
- * @author Christopher Kelter
+ * @author Christopher Kelter, Lukas Dötlinger
  */
 @Service
 public class UserService implements Serializable {
+
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private LogService logService;
 
     private Logger logger = LoggerFactory.getLogger(UserService.class);
 
@@ -35,6 +41,8 @@ public class UserService implements Serializable {
 
     @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
     public User save(User user) {
+        // TODO: Refactor log statement (created for testing purpose)
+        logService.log(user.getUsername(), LogEvent.LOGIN, "saved his settings");
         return userRepository.save(user);
     }
 
@@ -56,7 +64,7 @@ public class UserService implements Serializable {
     }
 
     public User loadAuthenticated(){
-            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return auth != null ? load(auth.getName()) : null;
     }
 
