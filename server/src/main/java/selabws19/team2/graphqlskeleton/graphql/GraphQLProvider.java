@@ -46,7 +46,7 @@ public class GraphQLProvider {
             AuthenticationResolver authenticationResolver,
             ChannelResolver channelResolver,
             TagResolver tagResolver,
-            MessageResolver messageResolver
+            MessageResolver messageResolver,
             TestResolver testResolver,
             LogResolver logResolver
     )
@@ -86,7 +86,7 @@ public class GraphQLProvider {
                         authenticationResolver,
                         channelResolver,
                         testResolver,
-                        logResolver
+                        logResolver,
                         tagResolver,
                         messageResolver
                 )
