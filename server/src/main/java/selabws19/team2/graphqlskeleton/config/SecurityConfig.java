@@ -49,8 +49,8 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers("/file/**").permitAll()
                 //Permit access  graphql
                 .antMatchers("/graphql/**").permitAll()
-                // Permit access to static resources
-                .antMatchers("/index.html").permitAll()
+                // Permit access to static resources (the main webapp)
+                .antMatchers("/superchat/**").permitAll()
                 .antMatchers("/*.js").permitAll()
                 // Permit access to subscriptions websocket endpoint
                 .antMatchers("/subscriptions/**").permitAll()
