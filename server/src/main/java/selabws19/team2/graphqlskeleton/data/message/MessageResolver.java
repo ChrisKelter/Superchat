@@ -34,6 +34,12 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
         this.userService = userService;
     }
 
+    /**
+     *  Method for creating a new Message
+     * @param message
+     * @param channel_id
+     * @return
+     */
     public Message createMessage(Message message, int channel_id) {
         User creator = userService.loadAuthenticated();
 
@@ -60,7 +66,11 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
-
+    /**
+     * Method for subscription to channel
+     * @param channel_id
+     * @return
+     */
     public Publisher<Collection<Message>> messages(int channel_id) {
         Channel channel = channelService.load(channel_id);
         if (channel == null) {
