@@ -83,11 +83,11 @@ export class ChatComponent implements OnInit, OnChanges {
   onSelect(channel: Channel): void {
     this.selectedChannel = channel;
     this.loadMessagesFromSelectedChannel();
+    this.subscription();
   }
 
   onMessageSelect(message: Message) {
     this.selectedMessage = message;
-    this.subscription();
   }
 
   private loadMessagesFromSelectedChannel() {
