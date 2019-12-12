@@ -112,6 +112,10 @@ export const messageSubscription = gql`
     messages(id:$channelId){
       id
       text
+      timestamp
+      creator{
+        username
+      }
     }
   }`;
 
