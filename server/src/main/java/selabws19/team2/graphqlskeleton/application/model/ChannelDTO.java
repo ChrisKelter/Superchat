@@ -1,8 +1,5 @@
 package selabws19.team2.graphqlskeleton.application.model;
 
-import selabws19.team2.graphqlskeleton.domain.user.data.model.UserDomain;
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;

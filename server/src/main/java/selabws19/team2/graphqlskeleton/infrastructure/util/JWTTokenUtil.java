@@ -5,13 +5,10 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
+import selabws19.team2.graphqlskeleton.domain2.user.UserRole;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 
 /**
@@ -91,13 +88,14 @@ public class JWTTokenUtil implements Serializable {
 
     /**
      * Generates and returns token for user
-     * @param user data to add to token
+     * @param username to add to token
+     * @param roles list of roles of user
      * @return String
      */
-    public String generateToken(AuthUser user) {
+    public String generateToken(String username, Set<UserRole> roles) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("roles", user.getRoles());
-        return doGenerateToken(claims, user.getUsername());
+        claims.put("roles", roles);
+        return doGenerateToken(claims, username);
     }
 
     /**

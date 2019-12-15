@@ -9,8 +9,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
-import selabws19.team2.graphqlskeleton.domain.storage.FileNotFoundException;
-import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
+import selabws19.team2.graphqlskeleton.domain2.storage.FileNotFoundException;
+import selabws19.team2.graphqlskeleton.domain2.storage.StorageService;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;

@@ -1,6 +1,6 @@
 package selabws19.team2.graphqlskeleton.application.model;
 
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
+import selabws19.team2.graphqlskeleton.domain2.user.User;
 
 import java.util.List;
 

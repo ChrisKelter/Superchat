@@ -4,15 +4,13 @@ import io.reactivex.Flowable;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
-import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
-import selabws19.team2.graphqlskeleton.infrastructure.model.UserRole;
+import selabws19.team2.graphqlskeleton.domain2.user.UserRole;
 
 import java.io.Serializable;
 import java.util.List;

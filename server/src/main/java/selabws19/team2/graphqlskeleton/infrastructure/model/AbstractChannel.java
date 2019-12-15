@@ -1,6 +1,7 @@
 package selabws19.team2.graphqlskeleton.infrastructure.model;
 
 import org.checkerframework.common.aliasing.qual.Unique;
+import selabws19.team2.graphqlskeleton.domain2.user.User;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;

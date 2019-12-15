@@ -1,14 +1,11 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
-import org.checkerframework.checker.units.qual.A;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
+import selabws19.team2.graphqlskeleton.domain2.user.User;
 import selabws19.team2.graphqlskeleton.infrastructure.repository.ChannelJpaRepository;
-import selabws19.team2.graphqlskeleton.infrastructure.repository.UserJpaRepository;
+import selabws19.team2.graphqlskeleton.domain2.user.UserRepository;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,10 +16,10 @@ import java.util.stream.Collectors;
 public class ChannelRepository {
 
     private final ChannelJpaRepository channelJpaRepository;
-    private final UserJpaRepository userJpaRepository;
+    private final UserRepository userJpaRepository;
     private final ModelFactory modelFactory;
 
-    public ChannelRepository(UserJpaRepository userJpaRepository, ModelFactory modelFactory, ChannelJpaRepository channelJpaRepository) {
+    public ChannelRepository(UserRepository userJpaRepository, ModelFactory modelFactory, ChannelJpaRepository channelJpaRepository) {
         this.userJpaRepository = userJpaRepository;
         this.modelFactory = modelFactory;
         this.channelJpaRepository = channelJpaRepository;

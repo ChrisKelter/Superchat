@@ -4,16 +4,16 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Repository;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
-import selabws19.team2.graphqlskeleton.infrastructure.model.User;
-import selabws19.team2.graphqlskeleton.infrastructure.repository.UserJpaRepository;
+import selabws19.team2.graphqlskeleton.domain2.user.User;
+import selabws19.team2.graphqlskeleton.domain2.user.UserRepository;
 
 @Repository
 class ChannelUserRepository {
 
     private final ModelFactory modelFactory;
-    private final UserJpaRepository userJpaRepository;
+    private final UserRepository userJpaRepository;
 
-    public ChannelUserRepository(UserJpaRepository userJpaRepository, ModelFactory modelFactory) {
+    public ChannelUserRepository(UserRepository userJpaRepository, ModelFactory modelFactory) {
         this.userJpaRepository = userJpaRepository;
         this.modelFactory = modelFactory;
     }

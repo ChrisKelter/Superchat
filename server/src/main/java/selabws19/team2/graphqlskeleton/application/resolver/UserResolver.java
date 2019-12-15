@@ -6,8 +6,8 @@ import graphql.schema.DataFetchingEnvironment;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.model.DepartmentDTO;
 import selabws19.team2.graphqlskeleton.application.model.UserDTO;
-import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
-import selabws19.team2.graphqlskeleton.domain.user.UserService;
+import selabws19.team2.graphqlskeleton.domain2.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.domain2.user.UserService;
 
 import javax.servlet.http.Part;
 import java.util.List;
@@ -15,23 +15,25 @@ import java.util.List;
 @Component
 public class UserResolver  implements GraphQLQueryResolver, GraphQLMutationResolver {
     private final UserService userService;
+    private final AuthenticationService authenticationService;
 
     public UserResolver(
             UserService userService,
             AuthenticationService authenticationService) {
         this.userService = userService;
+        this.authenticationService = authenticationService;
     }
 
     public UserDTO authUser() {
-        return userService.loadAuthenticated();
+        return authenticationService.loadAuthenticatedUser();
     }
 
     public UserDTO userByUsername(String username) {
-        return userService.userByUsername(username);
+        return userService.load(username);
     }
 
     public List<UserDTO> allUsers() {
-        return userService.allUsers();
+        return userService.loadAll();
     }
 
     public UserDTO createUser(UserDTO user, Part tmp, DataFetchingEnvironment env) {
@@ -49,6 +51,6 @@ public class UserResolver  implements GraphQLQueryResolver, GraphQLMutationResol
     }
 
     public boolean deleteUser(String username) {
-        return userService.deleteUser(username);
+        return userService.delete(username);
     }
 }
