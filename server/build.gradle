@@ -1,6 +1,7 @@
 plugins {
 	id 'org.springframework.boot' version '2.2.0.RELEASE'
 	id 'io.spring.dependency-management' version '1.0.8.RELEASE'
+	id 'com.bmuschko.clover' version '2.2.4'
 	id 'java'
 }
 
@@ -34,6 +35,7 @@ dependencies {
 	// reactivex for subscription
 	compile "io.reactivex.rxjava2:rxjava:2.1.5"
 
+	clover 'org.openclover:clover:4.3.1'
 	// lombok against boilerplate
 	compileOnly 'org.projectlombok:lombok:1.18.10'
 	annotationProcessor 'org.projectlombok:lombok:1.18.10'
@@ -47,6 +49,49 @@ dependencies {
 
 test {
 	useJUnitPlatform()
+}
+
+// based on the example given at https://github.com/bmuschko/gradle-clover-plugin
+clover {
+	testIncludes = ['/test/**/*.java']
+
+	targetPercentage = '0%'
+
+	compiler {
+		encoding = 'UTF-8'
+		debug = true
+	}
+
+	contexts {
+		method {
+			name = 'main'
+			regexp = 'public static void main\\(String args\\[\\]\\).*'
+		}
+		method {
+			name = 'getters'
+			regexp = 'public [^\\s]+ get[A-Z][^\\s]+\\(\\)'
+			maxStatements = 1
+		}
+		method {
+			name = 'setters'
+			regexp = 'public void set[A-Z][^\\s]+\\(.+\\)'
+			maxStatements = 1
+		}
+	}
+
+	report {
+		html = true
+		pdf = false
+		xml = false
+		filter = 'main,getters,setters'
+
+		columns {
+			coveredMethods format: 'longbar', min: '75'
+			coveredStatements format: '%'
+			coveredBranches format: 'raw'
+			totalPercentageCovered format: '%', scope: 'package'
+		}
+	}
 }
 
 bootRun.dependsOn ':client:packageStatics'
