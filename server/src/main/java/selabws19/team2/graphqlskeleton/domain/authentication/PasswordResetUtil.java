@@ -18,10 +18,10 @@ public class PasswordResetUtil {
         this.passwordResetRepository = passwordResetRepository;
     }
 
-    @Value("${auth.resttoken.validity}")
+    @Value("${auth.resettoken.validity}")
     private int validityMinutes;
 
-    @Value("${auth.resttoken.length}")
+    @Value("${auth.resettoken.length}")
     private int resetTokenLength;
 
     public PasswordReset generatePasswordReset(AuthUser authUser) {

@@ -106,7 +106,7 @@ export const invitations = gql`
       name
     }
   }
-`
+`;
 
 export interface InvitationSubscription {
   invitations: [Channel];

@@ -89,7 +89,7 @@ export class ChannelListComponent implements OnInit {
             console.log('Deleted successfully');
             this.loadChannels();
           } else {
-            console.log('Couldnt delete');
+            console.log('Could not delete');
           }
         });
       }
