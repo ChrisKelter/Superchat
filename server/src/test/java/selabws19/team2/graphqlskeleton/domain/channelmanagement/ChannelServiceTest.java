@@ -142,7 +142,7 @@ class ChannelServiceTest {
         newChannel.setPublic(false);
         ChannelDTO savedChannel = channelService.create(newChannel);
 
-        UserDTO toInvite = userService.allUsers().get(4);
+        UserDTO toInvite = userService.loadAll().get(4);
 
         boolean invited = channelService.invite(savedChannel.getId(), Collections.singleton(toInvite));
         assertTrue(invited);
