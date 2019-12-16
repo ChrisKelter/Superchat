@@ -1,80 +1,84 @@
 package selabws19.team2.graphqlskeleton.domain.authentication;
 
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.application.model.AuthDataDTO;
-import selabws19.team2.graphqlskeleton.application.model.UserDTO;
-import selabws19.team2.graphqlskeleton.domain.ModelFactory;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenExpiredException;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.exception.RefreshTokenNonExistenceException;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthData;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.model.AuthUser;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.model.RefreshTokenDomain;
-import selabws19.team2.graphqlskeleton.domain.authentication.data.repository.AuthUserRepository;
-import selabws19.team2.graphqlskeleton.domain.authentication.util.JWTAuthenticationUtil;
-import selabws19.team2.graphqlskeleton.domain.authentication.util.RefreshTokenUtil;
+import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenExpiredException;
+import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenNonExistenceException;
+import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
-/**
- * AuthenticationService bridges between Authentication domain and the application layer
- * @author Christopher Kelter
- * @version 2.0
- */
 @Service
 public class AuthenticationService {
-    private final JWTAuthenticationUtil jwtAuthentication;
-    private final RefreshTokenUtil refreshTokenService;
-    private final AuthUserRepository authUserRepository;
-    private final ModelFactory modelFactory;
-
-    public AuthenticationService(
-            JWTAuthenticationUtil jwtAuthentication,
-            RefreshTokenUtil refreshTokenService,
-            AuthUserRepository authUserRepository,
-            ModelFactory modelFactory) {
-        this.jwtAuthentication = jwtAuthentication;
-        this.refreshTokenService = refreshTokenService;
-        this.authUserRepository = authUserRepository;
-        this.modelFactory = modelFactory;
+    private UserService userService;
+    private final AuthUserUtil authUserUtil;
+    private final JWTAuthenticationController authenticationController;
+    private final RefreshTokenUtil refreshTokenUtil;
+    private final PasswordResetUtil passwordResetUtil;
+    public AuthenticationService(@Lazy UserService userService,
+                                 AuthUserUtil authUserutil,
+                                 JWTAuthenticationController authenticationController,
+                                 RefreshTokenUtil refreshTokenUtil,
+                                 PasswordResetUtil passwordResetUtil) {
+        this.userService = userService;
+        this.authUserUtil = authUserutil;
+        this.authenticationController = authenticationController;
+        this.refreshTokenUtil = refreshTokenUtil;
+        this.passwordResetUtil = passwordResetUtil;
     }
 
+    public void saveAuthUser(UserDTO userDTO) {
+        AuthUser newUser = new AuthUser();
+        newUser.setUsername(userDTO.getUsername());
+        authUserUtil.save(newUser);
+    }
 
-    public AuthDataDTO authenticate(String username, String password) {
-        AuthData data;
+    public UserDTO loadAuthenticatedUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null ? userService.load(auth.getName()) : null;
+    }
+
+    public boolean initResetPassword(String username) {
+        AuthUser authUser = authUserUtil.load(username);
+        if(authUser == null) {
+            return false;
+        } else {
+            PasswordReset passwordReset = passwordResetUtil.generatePasswordReset(authUser);
+            //TODO send mail
+            return true;
+        }
+    }
+
+    public boolean resetPassword(String username, String password, String token) {
+        //TODO: logic
+        return false;
+    }
+
+    public AuthData authenticate(String username, String password) {
         try {
-            String accessToken = jwtAuthentication.authenticateViaSpringSecurity(username, password);
+            String accessToken = authenticationController.authenticateViaSpringSecurity(username, password);
 
-            AuthUser user = authUserRepository.load(username);
-            RefreshTokenDomain refreshToken = refreshTokenService.generateRefreshToken(user);
-            data = new AuthData(accessToken, refreshToken.getToken(), true);
+            AuthUser user = authUserUtil.load(username);
+            RefreshToken refreshToken = refreshTokenUtil.generateRefreshToken(user);
+            return new AuthData(accessToken, refreshToken.getToken(), true);
         }
 
         catch (DisabledException | BadCredentialsException e) {
-            data =  new AuthData(e.getMessage(), false);
+            return new AuthData(e.getMessage(), false);
         }
-
-        return modelFactory.create(data, AuthDataDTO.class);
     }
 
-    public AuthDataDTO refreshAccessToken(String token) {
-        AuthData data;
+    public AuthData refreshAccessToken(String token) {
         try {
-            String accessToken = jwtAuthentication.generateNewAccessToken(token);
-            data = new AuthData(accessToken, token, true);
+            String accessToken = authenticationController.generateNewAccessToken(token);
+            return new AuthData(accessToken, token, true);
         }
 
         catch (RefreshTokenExpiredException | RefreshTokenNonExistenceException e) {
-            data =  new AuthData(e.getMessage(), false);
+            return new AuthData(e.getMessage(), false);
         }
-        return modelFactory.create(data, AuthDataDTO.class);
-    }
-
-    public UserDTO loadAuthenticated() {
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        AuthUser user = auth != null ? authUserRepository.load(auth.getName()) : null;
-        return modelFactory.create(user, UserDTO.class);
     }
 }
