@@ -13,5 +13,7 @@ import java.util.Collection;
 @Repository
 interface LogRepository extends JpaRepository<LogEntity, Long> {
 
-    Collection<LogEntity> findLogsByEvent(LogEvent event);
+    Collection<LogEntity> findLogEntitiesByEvent(LogEvent event);
+
+    Collection<LogEntity> findLogEntitiesByUsername(String username);
 }

@@ -26,4 +26,8 @@ public class LogResolver implements GraphQLQueryResolver {
     public Collection<Log> allLogsByEvent(LogEvent event) {
         return logService.getLogsByEvent(event);
     }
+
+    public Collection<Log> allLogsByUsername(String username) {
+        return logService.getLogsByUsername(username);
+    }
 }
