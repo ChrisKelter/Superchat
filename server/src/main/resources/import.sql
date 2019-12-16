@@ -23,3 +23,5 @@ insert into user_user_role values ('user1', 'CHANNEL_EDITOR');
 insert into user_user_role values ('user1', 'USER');
 insert into user (username, password, first_name, last_name, enabled) values ('user2', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Susi', 'Kaufgern', 1);
 insert into user_user_role values ('user2', 'USER');
+
+insert into auth_user select username from user

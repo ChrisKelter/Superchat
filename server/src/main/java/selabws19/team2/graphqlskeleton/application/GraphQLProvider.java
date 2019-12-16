@@ -10,8 +10,8 @@ import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.application.resolver.AuthenticationResolver;
-import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.ChannelResolver;
+import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;

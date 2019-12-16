@@ -4,14 +4,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
 import selabws19.team2.graphqlskeleton.GraphqlSkeletonApplication;
-import selabws19.team2.graphqlskeleton.application.model.ChannelDTO;
-import selabws19.team2.graphqlskeleton.application.model.UserDTO;
+import selabws19.team2.graphqlskeleton.domain.messaging.ChannelDTO;
+import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
-import selabws19.team2.graphqlskeleton.infrastructure.model.Channel;
+import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
 
-import javax.validation.constraints.AssertTrue;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;

@@ -33,13 +33,11 @@ class AuthenticationConnectionListener implements ApolloSubscriptionConnectionLi
     }
 
     public Optional<Object> onConnect(Object payload) {
-        logger.debug("onConnect with payload {}", payload.getClass());
+
         String jwtToken = ((Map<String, String>) payload).get("authToken");
         if (jwtToken == null) {
             return Optional.empty();
         }
-        logger.info("Token: {}", jwtToken);
-
 
         //TODO extract to method, as it is nearly the same in JWTInterceptor
         String username = null;
@@ -66,7 +64,6 @@ class AuthenticationConnectionListener implements ApolloSubscriptionConnectionLi
                 SecurityContextHolder.getContext().setAuthentication(authentication);
                 logger.info("user authenticated");
                 auth = SecurityContextHolder.getContext().getAuthentication();
-                logger.info(auth.toString());
             }
         }
 
