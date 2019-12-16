@@ -46,7 +46,7 @@ public class UserService {
 
     public UserDTO load(String username) {
         User user = userUtil.load(username);
-        return new UserDTO();   //instead of factory
+        return UserFactory.createUserDTO(user);
     }
 
     public Set<UserRole> loadRoles(String username) {
@@ -55,8 +55,8 @@ public class UserService {
     }
 
     public List<UserDTO> loadAll() {
-        List<User> userDomains = userUtil.loadAll();
-        return new ArrayList<>();
+        List<User> users = userUtil.loadAll();
+        return UserFactory.createUserDTO(users);
     }
 
     public UserDTO createUser(UserDTO userDTO, Part avatar) {
