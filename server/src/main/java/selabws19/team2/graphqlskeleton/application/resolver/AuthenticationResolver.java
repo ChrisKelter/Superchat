@@ -2,8 +2,8 @@ package selabws19.team2.graphqlskeleton.application.resolver;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.application.model.AuthDataDTO;
-import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.application.model.AuthData;
+import selabws19.team2.graphqlskeleton.domain2.authentication.AuthenticationService;
 
 @Component
 public class AuthenticationResolver implements GraphQLMutationResolver {
@@ -13,11 +13,11 @@ public class AuthenticationResolver implements GraphQLMutationResolver {
         this.authenticationService = authenticationService;
     }
 
-    public AuthDataDTO login(String username, String password) {
+    public AuthData login(String username, String password) {
         return authenticationService.authenticate(username, password);
     }
 
-    public AuthDataDTO refreshAccessToken(String token) {
+    public AuthData refreshAccessToken(String token) {
         return authenticationService.refreshAccessToken(token);
     }
 
