@@ -16,8 +16,7 @@ import java.util.Set;
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 class Channel extends AbstractChannel {
-
-    private boolean isPublic;
+    private Boolean isPublic;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private Set<MessagingUser> moderators = new HashSet<>();
