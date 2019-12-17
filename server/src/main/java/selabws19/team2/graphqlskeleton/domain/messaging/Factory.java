@@ -24,6 +24,8 @@ class Factory extends ModelFactory {
 
     ChannelDTO toDTO(ChannelDomain channel) {
         ChannelDTO dto = create(channel, ChannelDTO.class);
+        dto.setIsPublic(channel.getIsPublic());
+
         dto.setCreator(userService.load(dto.getCreator().username));
         dto.setInvited(dto.getInvited().stream().map(userDTO ->
                 userService.load(userDTO.username)).collect(Collectors.toSet()));
@@ -72,5 +74,10 @@ class Factory extends ModelFactory {
 
     public SubChannelDomain toDomain(SubChannel subChannel) {
         return create(subChannel, SubChannelDomain.class);
+    }
+
+    public ChannelDomain toDomain(ChannelDTO channelDTO) {
+        ChannelDomain channelDomain = create(channelDTO, ChannelDomain.class);
+        return channelDomain;
     }
 }

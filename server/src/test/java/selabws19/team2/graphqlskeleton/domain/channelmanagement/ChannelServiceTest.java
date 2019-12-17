@@ -6,9 +6,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import selabws19.team2.graphqlskeleton.GraphqlSkeletonApplication;
 import selabws19.team2.graphqlskeleton.domain.messaging.ChannelDTO;
+import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
-import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
 
 import java.util.Collections;
 import java.util.List;
@@ -48,6 +48,22 @@ class ChannelServiceTest {
         assertNotEquals(0, savedChannel.getId());
         assertEquals(newChannel.getName(), savedChannel.getName());
         assertNotNull(savedChannel.getCreator());
+        assertFalse(savedChannel.getIsPublic());
+    }
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void createPublic() {
+        ChannelDTO newChannel = new ChannelDTO();
+        newChannel.setName("Cool new Channel");
+        newChannel.setIsPublic(true);
+
+        ChannelDTO savedChannel = channelService.create(newChannel);
+
+        assertNotNull(savedChannel);
+        assertNotEquals(0, savedChannel.getId());
+        assertEquals(newChannel.getName(), savedChannel.getName());
+        assertNotNull(savedChannel.getCreator());
+        assertTrue(savedChannel.getIsPublic());
     }
 
 
@@ -84,7 +100,6 @@ class ChannelServiceTest {
 
         assertTrue(loadedChannels.contains(savedChannel1));
         assertTrue(loadedChannels.contains(savedChannel2));
-
     }
 
 
@@ -96,12 +111,12 @@ class ChannelServiceTest {
         ChannelDTO savedChannel = channelService.create(newChannel);
 
         savedChannel.setName("Blabla");
-        savedChannel.setPublic(false);
+        savedChannel.setIsPublic(true);
         ChannelDTO updatedChannel = channelService.update(savedChannel);
 
         assertEquals(savedChannel, updatedChannel);
         assertEquals(savedChannel.getName(), updatedChannel.getName());
-        assertEquals(savedChannel.isPublic(), updatedChannel.isPublic());
+        assertEquals(savedChannel.getIsPublic(), updatedChannel.getIsPublic());
     }
 
     @Test
@@ -139,7 +154,7 @@ class ChannelServiceTest {
     void invite() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
-        newChannel.setPublic(false);
+        newChannel.setIsPublic(false);
         ChannelDTO savedChannel = channelService.create(newChannel);
 
         UserDTO toInvite = userService.loadAll().get(4);
@@ -158,7 +173,7 @@ class ChannelServiceTest {
     void addSubChannel() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
-        newChannel.setPublic(false);
+        newChannel.setIsPublic(false);
         ChannelDTO savedChannel = channelService.create(newChannel);
 
         String subchannelName = "Fancy Subchannel";

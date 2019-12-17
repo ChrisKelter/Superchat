@@ -17,7 +17,7 @@ class ChannelDomain {
     private String name;
     private int id;
     private MessagingUser creator;
-    private boolean isPublic;
+    private Boolean isPublic;
     private Set<MessagingUser> moderators = new HashSet<>();
     private Set<MessagingUser> users = new HashSet<>();
     private Set<MessagingUser> invited = new HashSet<>();

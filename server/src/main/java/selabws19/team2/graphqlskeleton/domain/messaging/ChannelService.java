@@ -22,36 +22,36 @@ import java.util.stream.Collectors;
 @Service
 public class ChannelService implements Serializable {
     private final ChannelRepository channelRepository;
-    private final ChannelUserRepository userRepository;
     private Logger logger = LoggerFactory.getLogger(ChannelService.class);
 
     private final Factory factory;
 
-    public ChannelService(ChannelRepository channelRepository, ChannelUserRepository userRepository, Factory factory) {
+    public ChannelService(ChannelRepository channelRepository, Factory factory) {
         this.channelRepository = channelRepository;
-        this.userRepository = userRepository;
         this.factory = factory;
     }
 
     /**
      * Retrieve all the Channels the current user is invited to
+     *
      * @return Set of invited channels
      */
     @PreAuthorize("hasAuthority('USER')")
     public Set<ChannelDTO> invitations() {
-        MessagingUser user = userRepository.current();
+        MessagingUser user = AuthUtil.currentUser();
         logger.info("Getting invitations of {}", user.getUsername());
         return factory.toDTOSet(channelRepository.findInvitationsByUser(user));
     }
 
     /**
      * Retrieve a Channel by it's id
+     *
      * @param id the id of the channel to load
      * @return The loaded Channel, null if not allowed / possible
      */
     public ChannelDTO load(int id) {
         Optional<ChannelDomain> optional = channelRepository.findById(id);
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
 
         if (!optional.isPresent()) {
             logger.warn("{} tried to access non existing channel with id {}", currentUser.getUsername(), id);
@@ -75,16 +75,17 @@ public class ChannelService implements Serializable {
      * Retrieve all Channels that the current user is allowed to view
      * CHANNEL_EDITOR may view all
      * others may view all public, joined and invited
+     *
      * @return Set of channels
      */
     public List<ChannelDTO> getAll() {
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
         if (AuthUtil.isEditor()) {
             return factory.toDTOList(channelRepository.findAll());
         } else {
             return factory.toDTOList(channelRepository.findAll().stream()
-                    .filter(c -> c.isPublic() ||
-                            c.getUsers().contains(currentUser)||
+                    .filter(c -> c.getIsPublic() ||
+                            c.getUsers().contains(currentUser) ||
                             c.getInvited().contains(currentUser))
                     .collect(Collectors.toList()));
         }
@@ -95,14 +96,19 @@ public class ChannelService implements Serializable {
     /**
      * Create a new Channel
      * only a CHANNEL_EDITOR may perform this action
+     *
      * @param channelDTO the Channel to create
      * @return the created channel, null if not allowed / possible
      */
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     public ChannelDTO create(ChannelDTO channelDTO) {
-        ChannelDomain channel = factory.create(channelDTO, ChannelDomain.class);
-        MessagingUser creator = userRepository.current();
+        ChannelDomain channel = factory.toDomain(channelDTO);
+        MessagingUser creator = AuthUtil.currentUser();
 
+        // default of channel is non public
+        if(channel.getIsPublic()==null){
+            channel.setIsPublic(false);
+        }
 
         if (channel.getName() == null || channel.getName().isEmpty()) {
             logger.warn("'{}' tried to create channel without name", creator.getUsername());
@@ -129,13 +135,14 @@ public class ChannelService implements Serializable {
     /**
      * Change the name of channel and/or its public state
      * Only a moderator of  that channel may perform this action
+     *
      * @param updated The Channel with modified name/public
      * @return the updated Channel, null if  not allowed / possible
      */
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     public ChannelDTO update(ChannelDTO updated) {
 
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
         Optional<ChannelDomain> originalOptional = channelRepository.findById(updated.getId());
         if (!originalOptional.isPresent()) {
             logger.info("'{}' tried to update non existing channel '{}'", currentUser.getUsername(), updated.getName());
@@ -149,7 +156,7 @@ public class ChannelService implements Serializable {
             if (updated.getName() != null && !updated.getName().isEmpty()) {
                 original.setName(updated.getName());
             }
-            original.setPublic(updated.getIsPublic());
+            original.setIsPublic(updated.getIsPublic());
             ChannelDomain saved = channelRepository.save(original);
             logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
             return factory.toDTO(saved);
@@ -161,13 +168,14 @@ public class ChannelService implements Serializable {
 
     /**
      * Delete a channel
+     *
      * @param id the id of the channel to delete
      * @return true if deleted, false if not allowed / possible
      */
     @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
     public boolean delete(int id) {
         Optional<ChannelDomain> optional = channelRepository.findById(id);
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
         if (!optional.isPresent()) {
             logger.info("'{}' tried to delete channel with id '{}' that doesn't exist", currentUser.getUsername(), id);
             return false;
@@ -196,12 +204,12 @@ public class ChannelService implements Serializable {
      */
     @PreAuthorize("hasAuthority('USER')")
     public ChannelDTO join(int id) {
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
 
         Optional<ChannelDomain> optional = channelRepository.findById(id);
 
-        if (currentUser == null || !optional.isPresent()) {
-            logger.info("'{}' tried to join channel with id '{}' that doesn't exist", currentUser != null ? currentUser.getUsername() : "null", id);
+        if (!optional.isPresent()) {
+            logger.info("'{}' tried to join channel with id '{}' that doesn't exist", currentUser.getUsername(), id);
             return null;
         }
         ChannelDomain channel = optional.get();
@@ -226,7 +234,7 @@ public class ChannelService implements Serializable {
 //     * @return
 //     **/
 //    public Publisher<Set<ChannelDTO>> invitationSubscription() {
-//        ChannelUser user = userRepository.current();
+//        ChannelUser user =  AuthUtil.currentUser();
 //        if (user == null) {
 //            return null;
 //        }
@@ -237,6 +245,7 @@ public class ChannelService implements Serializable {
 //                .filter(channel -> channel.invited.contains(user))
 //                .map(c -> findInvitationsOfUser(user));
 //    }
+
     /**
      * Invites multiple users with given usernames to a channel with given id
      * Fails if current user is not a moderator of this channel
@@ -246,11 +255,7 @@ public class ChannelService implements Serializable {
      * @return true if successfully invited
      */
     public boolean invite(int id, Set<UserDTO> invitedUsers) {
-        MessagingUser currentUser = userRepository.current();
-        if (currentUser == null) {
-            logger.warn("not authenticated user tried to invite into channel with id '{}'", id);
-            return false;
-        }
+        MessagingUser currentUser = AuthUtil.currentUser();
 
         Optional<ChannelDomain> optional = channelRepository.findById(id);
         if (!optional.isPresent()) {
@@ -286,13 +291,14 @@ public class ChannelService implements Serializable {
 
     /**
      * Creates a SubChannel in a given Channel
+     *
      * @param channelId The id of the Channel where the SubChannel gets created
-     * @param name The name of the SubChannel that gets created
+     * @param name      The name of the SubChannel that gets created
      * @return The Channel where the SubChannel was created, null if not allowed / possible
      */
     public ChannelDTO addSubChannel(int channelId, String name) {
         // TODO eroor checking and handling
-        MessagingUser currentUser = userRepository.current();
+        MessagingUser currentUser = AuthUtil.currentUser();
         Optional<ChannelDomain> optional = channelRepository.findById(channelId);
         ChannelDomain channel = optional.get();
 
