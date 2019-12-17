@@ -149,7 +149,7 @@ public class ChannelService implements Serializable {
             if (updated.getName() != null && !updated.getName().isEmpty()) {
                 original.setName(updated.getName());
             }
-            original.setPublic(updated.isPublic());
+            original.setPublic(updated.getIsPublic());
             ChannelDomain saved = channelRepository.save(original);
             logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
             return factory.toDTO(saved);

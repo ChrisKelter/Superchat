@@ -6,7 +6,6 @@ import org.checkerframework.common.aliasing.qual.Unique;
 
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.persistence.ManyToOne;
 import javax.persistence.MappedSuperclass;
 
 /**
@@ -28,6 +27,5 @@ abstract class AbstractChannel {
     @Unique
     private String name;
 
-    @ManyToOne
     private MessagingUser creator;
 }

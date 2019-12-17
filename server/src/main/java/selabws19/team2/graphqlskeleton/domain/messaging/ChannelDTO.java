@@ -16,7 +16,7 @@ public class ChannelDTO {
     private int id;
     private String name;
     private UserDTO creator;
-    private boolean isPublic;
+    private Boolean isPublic;
     private Set<UserDTO> moderators = new HashSet<>();
     private Set<UserDTO> users = new HashSet<>();
     private Set<UserDTO> invited = new HashSet<>();

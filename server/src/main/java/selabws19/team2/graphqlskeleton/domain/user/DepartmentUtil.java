@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-public class DepartmentUtil {
+class DepartmentUtil {
     private final Logger logger = LoggerFactory.getLogger(DepartmentUtil.class);
     private final DepartmentRepository departmentRepository;
 
