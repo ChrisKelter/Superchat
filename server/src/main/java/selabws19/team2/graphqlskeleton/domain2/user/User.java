@@ -1,10 +1,7 @@
 package selabws19.team2.graphqlskeleton.domain2.user;
 
 import org.hibernate.annotations.*;
-import selabws19.team2.graphqlskeleton.domain2.authentication.PasswordReset;
-import selabws19.team2.graphqlskeleton.domain2.authentication.RefreshToken;
 
-import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.*;
 import java.util.Date;

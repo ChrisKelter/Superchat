@@ -8,7 +8,7 @@ import java.util.Date;
  * @author Christopher Kelter
  */
 @Entity
-public class RefreshToken {
+class RefreshToken {
     @GeneratedValue
     @Id
     private int id;

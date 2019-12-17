@@ -5,8 +5,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.domain2.authentication.AuthUser;
-import selabws19.team2.graphqlskeleton.domain2.authentication.RefreshTokenRepository;
 
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -20,7 +18,7 @@ import java.util.Random;
  * @author Christopher Kelter
  */
 @Service
-public class RefreshTokenUtil implements Serializable {
+class RefreshTokenUtil implements Serializable {
     private final RefreshTokenRepository refreshTokenRepository;
 
     @Value("${jwt.refreshtoken.validity}")

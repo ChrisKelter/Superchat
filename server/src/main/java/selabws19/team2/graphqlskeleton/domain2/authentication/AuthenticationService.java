@@ -19,6 +19,7 @@ public class AuthenticationService {
     private final JWTAuthenticationController authenticationController;
     private final RefreshTokenUtil refreshTokenUtil;
     private final PasswordResetUtil passwordResetUtil;
+
     public AuthenticationService(@Lazy UserService userService,
                                  AuthUserUtil authUserutil,
                                  JWTAuthenticationController authenticationController,

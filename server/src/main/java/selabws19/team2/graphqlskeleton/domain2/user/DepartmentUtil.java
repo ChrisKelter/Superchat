@@ -3,12 +3,11 @@ package selabws19.team2.graphqlskeleton.domain2.user;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.domain.user.data.model.DepartmentDomain;
 
 import java.util.List;
 
 @Component
-public class DepartmentUtil {
+class DepartmentUtil {
     private final Logger logger = LoggerFactory.getLogger(DepartmentUtil.class);
     private final DepartmentRepository departmentRepository;
 

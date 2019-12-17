@@ -4,7 +4,7 @@ import javax.persistence.*;
 import java.util.Date;
 
 @Entity
-public class PasswordReset {
+class PasswordReset {
     @Id
     @OneToOne(cascade = CascadeType.REMOVE)
     private AuthUser user;

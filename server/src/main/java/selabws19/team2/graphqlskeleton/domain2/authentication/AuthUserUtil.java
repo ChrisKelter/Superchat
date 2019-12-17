@@ -1,6 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain2.authentication;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
