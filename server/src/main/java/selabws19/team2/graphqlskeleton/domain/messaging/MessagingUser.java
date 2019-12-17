@@ -4,14 +4,12 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import javax.persistence.Embeddable;
 
 @Getter
 @Setter
 @EqualsAndHashCode(of = "username")
-@Entity
+@Embeddable
 class MessagingUser {
-    @Id
     private String username;
 }
