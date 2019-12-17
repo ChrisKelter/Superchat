@@ -11,7 +11,7 @@ import java.util.GregorianCalendar;
 import java.util.Random;
 
 @Service
-public class PasswordResetUtil {
+class PasswordResetUtil {
     private final PasswordResetRepository passwordResetRepository;
 
     public PasswordResetUtil(PasswordResetRepository passwordResetRepository) {

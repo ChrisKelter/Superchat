@@ -23,7 +23,7 @@ import java.util.Set;
  * @author Christopher Kelter
  */
 @Component
-public class JWTAuthenticationController {
+class JWTAuthenticationController {
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenUtil refreshTokenUtil;
     private final JWTTokenUtil tokenUtil;

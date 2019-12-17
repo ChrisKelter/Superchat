@@ -18,7 +18,7 @@ import java.util.Random;
  * @author Christopher Kelter
  */
 @Service
-public class RefreshTokenUtil implements Serializable {
+class RefreshTokenUtil implements Serializable {
     private final RefreshTokenRepository refreshTokenRepository;
 
     @Value("${jwt.refreshtoken.validity}")
