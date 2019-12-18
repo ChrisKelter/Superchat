@@ -7,10 +7,15 @@ import org.hibernate.annotations.Where;
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
 
+/**
+ * Represents a SubChannel in the MessagingDomain
+ *
+ * @author Oskar Neuhuber
+ */
 @Entity
 @SQLDelete(sql = "UPDATE SUB_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
-public class SubChannel extends AbstractChannel {
+class SubChannel extends AbstractChannel {
 
     @ManyToOne
     private Channel channel;

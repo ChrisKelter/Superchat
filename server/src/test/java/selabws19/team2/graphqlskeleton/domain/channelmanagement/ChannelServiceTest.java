@@ -5,13 +5,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import selabws19.team2.graphqlskeleton.GraphqlSkeletonApplication;
-import selabws19.team2.graphqlskeleton.domain.messaging.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
+import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import java.util.Collections;
-import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -94,7 +93,7 @@ class ChannelServiceTest {
         ChannelDTO savedChannel2 = channelService.create(newChannel2);
 
 
-        List<ChannelDTO> loadedChannels = channelService.getAll();
+        Set<ChannelDTO> loadedChannels = channelService.getAll();
         assertNotNull(loadedChannels);
         assertFalse(loadedChannels.isEmpty());
 

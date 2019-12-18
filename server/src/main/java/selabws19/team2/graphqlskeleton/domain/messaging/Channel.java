@@ -10,6 +10,13 @@ import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
+import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor;
+
+/**
+ * Represents a Channel in the MessagingDomain
+ *
+ * @author Oskar Neuhuber
+ */
 @Getter
 @Setter
 @Entity
@@ -31,6 +38,40 @@ class Channel extends AbstractChannel {
     private Set<SubChannel> subChannels = new HashSet<>();
 
 
+    public boolean invite(Set<MessagingUser> toInvite) {
+        // Don't invite users that are alredy in channel
+        toInvite.removeAll(users);
+        return invited.addAll(toInvite);
+    }
+
+    public boolean join(MessagingUser toJoin) {
+        if (invited.contains(toJoin)) {
+            invited.remove(toJoin);
+            return users.add(toJoin);
+        } else if (isPublic) {
+            return users.add(toJoin);
+        } else if (isEditor()) {
+            return users.add(toJoin);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean isModerator(MessagingUser user) {
+        return moderators.contains(user);
+    }
+
+    public boolean add(SubChannel subChannel) {
+        return subChannels.add(subChannel);
+    }
+
+    public boolean addModerator(MessagingUser moderator) {
+        return moderators.add(moderator);
+    }
+
+    public boolean addUser(MessagingUser creator) {
+        return users.add(creator);
+    }
 
 
     @Override

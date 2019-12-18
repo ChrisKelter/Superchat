@@ -1,0 +1,60 @@
+package selabws19.team2.graphqlskeleton.domain.messaging;
+
+import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.domain.ModelFactory;
+import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
+
+import java.util.Collection;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+/**
+ * Factory to transform Channels from Domain to Application Objects
+ *
+ * @author Oskar Neuhuber
+ */
+@Component
+class ChannelFactory extends ModelFactory {
+
+    final UserFactory userFactory;
+
+    private final SubChannelFactory subChannelFactory;
+
+    final MessageFactory messageFactory;
+
+    public ChannelFactory(UserFactory userFactory, SubChannelFactory subChannelFactory, MessageFactory messageFactory) {
+        this.userFactory = userFactory;
+        this.subChannelFactory = subChannelFactory;
+        this.messageFactory = messageFactory;
+    }
+
+
+    ChannelDTO createDTO(Channel channel) {
+        ChannelDTO dto = new ChannelDTO();
+
+        dto.setId(channel.getId());
+        dto.setName(channel.getName());
+        dto.setIsPublic(channel.getIsPublic());
+
+        dto.setMessages(messageFactory.createDTOSet(channel.getMessages()));
+
+        dto.setCreator(userFactory.createDTO(channel.getCreator()));
+
+        dto.setInvited(userFactory.createDTOSet(channel.getInvited()));
+        dto.setUsers(userFactory.createDTOSet(channel.getUsers()));
+        dto.setModerators(userFactory.createDTOSet(channel.getModerators()));
+
+        dto.setSubChannels(subChannelFactory.createDTOSet(channel.getSubChannels()));
+
+        return dto;
+    }
+
+
+    public Set<ChannelDTO> createDTOSet(Collection<Channel> channelDomainSet) {
+        return channelDomainSet.stream().map(this::createDTO).collect(Collectors.toSet());
+    }
+
+    public Channel crateDomain(ChannelDTO channelDTO) {
+        return create(channelDTO, Channel.class);
+    }
+}
