@@ -8,6 +8,11 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Factory to transform SubChannels from Domain to Application Objects
+ *
+ * @author Oskar Neuhuber
+ */
 @Component
 class SubChannelFactory extends ModelFactory {
     public SubChannelDTO createDTO(SubChannel subChannel) {

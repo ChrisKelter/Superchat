@@ -8,6 +8,11 @@ import selabws19.team2.graphqlskeleton.domain.user.UserService;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Factory to transform User from Domain to Application Objects
+ *
+ * @author Oskar Neuhuber
+ */
 @Component
 class UserFactory extends ModelFactory {
 
@@ -17,11 +22,15 @@ class UserFactory extends ModelFactory {
         this.userService = userService;
     }
 
-    public UserDTO createDTO(MessagingUser user){
+    public UserDTO createDTO(MessagingUser user) {
         return userService.load(user.getUsername());
     }
 
     public Set<UserDTO> createDTOSet(Set<MessagingUser> users) {
         return users.stream().map(this::createDTO).collect(Collectors.toSet());
+    }
+
+    public Set<MessagingUser> createDomainSet(Set<UserDTO> userDTOList) {
+        return createSet(userDTOList, MessagingUser.class);
     }
 }

@@ -5,9 +5,14 @@ import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 
 import java.util.Collection;
-import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Factory to transform Messages from Domain to Application Objects
+ *
+ * @author Oskar Neuhuber
+ */
 @Component
 class MessageFactory extends ModelFactory {
 
@@ -17,8 +22,8 @@ class MessageFactory extends ModelFactory {
         this.userFactory = userFactory;
     }
 
-    public List<MessageDTO> createDTOList(Collection<Message> message) {
-        return message.stream().map(this::createDTO).collect(Collectors.toList());
+    public Set<MessageDTO> createDTOSet(Collection<Message> message) {
+        return message.stream().map(this::createDTO).collect(Collectors.toSet());
     }
 
     public MessageDTO createDTO(Message message) {

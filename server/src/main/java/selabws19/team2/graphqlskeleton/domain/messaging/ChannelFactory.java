@@ -3,16 +3,20 @@ package selabws19.team2.graphqlskeleton.domain.messaging;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
-import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.util.Collection;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/**
+ * Factory to transform Channels from Domain to Application Objects
+ *
+ * @author Oskar Neuhuber
+ */
 @Component
 class ChannelFactory extends ModelFactory {
 
-    private final UserFactory userFactory;
+    final UserFactory userFactory;
 
     private final SubChannelFactory subChannelFactory;
 
@@ -25,16 +29,14 @@ class ChannelFactory extends ModelFactory {
     }
 
 
-    ChannelDTO toDTO(Channel channel) {
-        ChannelDTO dto = create(channel, ChannelDTO.class);
-        dto = new ChannelDTO();
-
+    ChannelDTO createDTO(Channel channel) {
+        ChannelDTO dto = new ChannelDTO();
 
         dto.setId(channel.getId());
         dto.setName(channel.getName());
         dto.setIsPublic(channel.getIsPublic());
 
-        dto.setMessages(messageFactory.createDTOList(channel.getMessages()));
+        dto.setMessages(messageFactory.createDTOSet(channel.getMessages()));
 
         dto.setCreator(userFactory.createDTO(channel.getCreator()));
 
@@ -48,15 +50,11 @@ class ChannelFactory extends ModelFactory {
     }
 
 
-    public Set<ChannelDTO> toDTOSet(Collection<Channel> channelDomainSet) {
-        return channelDomainSet.stream().map(this::toDTO).collect(Collectors.toSet());
+    public Set<ChannelDTO> createDTOSet(Collection<Channel> channelDomainSet) {
+        return channelDomainSet.stream().map(this::createDTO).collect(Collectors.toSet());
     }
 
-    public Set<MessagingUser> toUserDomainSet(Set<UserDTO> userDTOList) {
-        return createSet(userDTOList, MessagingUser.class);
-    }
-
-    public Channel toDomain(ChannelDTO channelDTO) {
+    public Channel crateDomain(ChannelDTO channelDTO) {
         return create(channelDTO, Channel.class);
     }
 }

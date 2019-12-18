@@ -5,9 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 @Getter
@@ -22,5 +20,5 @@ public class ChannelDTO {
     private Set<UserDTO> users = new HashSet<>();
     private Set<UserDTO> invited = new HashSet<>();
     private Set<SubChannelDTO> subChannels = new HashSet<>();
-    private List<MessageDTO> messages = new ArrayList<>();
+    private Set<MessageDTO> messages = new HashSet<>();
 }

@@ -8,11 +8,16 @@ import org.hibernate.annotations.SQLDelete;
 import javax.persistence.*;
 import java.util.Date;
 
+/**
+ * Represents a Message in the MessagingDomain
+ *
+ * @author Oskar Neuhuber
+ */
 @Getter
 @Setter
 @Entity
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
-public class Message {
+class Message {
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
 

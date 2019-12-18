@@ -4,6 +4,11 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import selabws19.team2.graphqlskeleton.domain.user.UserRole;
 
+/**
+ * Util to retrieve information about current user from Spring Security Context
+ *
+ * @author Oskar Neuhuber
+ */
 class AuthUtil {
 
     /**
