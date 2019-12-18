@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.domain.messaging;
+package selabws19.team2.graphqlskeleton.domain.messaging.DTO;
 
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

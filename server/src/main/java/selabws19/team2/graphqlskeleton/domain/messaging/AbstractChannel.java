@@ -4,9 +4,9 @@ import lombok.Getter;
 import lombok.Setter;
 import org.checkerframework.common.aliasing.qual.Unique;
 
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.MappedSuperclass;
+import javax.persistence.*;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Entity that represents a Channel and SubChannel
@@ -22,10 +22,16 @@ abstract class AbstractChannel {
     @GeneratedValue
     @Id
     protected int id;
+
+    @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
 
     @Unique
     private String name;
 
     private MessagingUser creator;
+
+    @OneToMany(fetch = FetchType.EAGER)
+    private Set<Message> messages = new LinkedHashSet<>();
+
 }
