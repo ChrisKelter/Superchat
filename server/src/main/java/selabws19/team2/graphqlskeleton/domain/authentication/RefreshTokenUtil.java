@@ -4,7 +4,7 @@ import org.apache.commons.codec.binary.Base64;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
 import java.nio.charset.StandardCharsets;
@@ -16,8 +16,9 @@ import java.util.Random;
 /**
  * Service for accessing and manipulation {@link RefreshToken}
  * @author Christopher Kelter
+ * @version 1.1
  */
-@Service
+@Component
 class RefreshTokenUtil implements Serializable {
     private final RefreshTokenRepository refreshTokenRepository;
 

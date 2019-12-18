@@ -162,6 +162,17 @@ public class UserService {
         }
     }
 
+    public boolean resetPassword(String username, String password) {
+        try {
+            userUtil.resetPassword(username, passwordEncoder.encode(password));
+            return true;
+        } catch (Exception e) {
+            logger.error("Not authorised to reset password");
+            return false;
+        }
+
+    }
+
     private void saveUsersInOtherDomains(User user) {
         UserDTO userDTO = load(user.getUsername());
         authenticationService.saveAuthUser(userDTO);
