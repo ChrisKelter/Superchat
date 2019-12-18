@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.user;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
@@ -23,6 +24,7 @@ class Department {
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
 
+    @JsonIgnore
     @OneToMany(cascade = CascadeType.REMOVE, mappedBy = "department", fetch = FetchType.EAGER)
     private Set<User> users;
 

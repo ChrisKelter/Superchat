@@ -5,7 +5,6 @@ import java.util.Set;
 public class DepartmentDTO {
     private long id;
     private String name;
-    private Set<UserDTO> users;
 
     public long getId() {
         return id;
@@ -21,13 +20,5 @@ public class DepartmentDTO {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public Set<UserDTO> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<UserDTO> users) {
-        this.users = users;
     }
 }
