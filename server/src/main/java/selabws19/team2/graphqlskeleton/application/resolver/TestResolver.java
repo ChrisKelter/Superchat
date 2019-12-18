@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.application;
+package selabws19.team2.graphqlskeleton.application.resolver;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
