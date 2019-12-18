@@ -25,7 +25,7 @@ public class AuthenticationResolver implements GraphQLMutationResolver {
         return authenticationService.initResetPassword(username);
     }
 
-    public boolean resetPassword(String username, String password, String token) {
-        return authenticationService.resetPassword(username, password, token);
+    public boolean resetPassword(String password, String token) {
+        return authenticationService.resetPassword(token, password);
     }
 }
