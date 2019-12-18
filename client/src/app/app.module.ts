@@ -46,6 +46,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import { SettingsComponent } from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
 import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 
 @NgModule({
   declarations: [
@@ -65,7 +66,8 @@ import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-d
     SuperChannelComponent,
     UserAddDialogComponent,
     InvitationsComponent,
-    SubChannelDialogComponent
+    SubChannelDialogComponent,
+    ResetPasswordComponent
   ],
   imports: [
     BrowserModule,

@@ -10,6 +10,7 @@ import {ChannelListComponent} from './channel/channel-list/channel-list.componen
 import {SuperChannelComponent} from './channel/super-channel/super-channel.component';
 import {SettingsComponent} from './user/settings/settings.component';
 import {InvitationsComponent} from './invitations/invitations.component';
+import {ResetPasswordComponent} from './reset-password/reset-password.component';
 
 /**
  * Routes of application
@@ -22,6 +23,8 @@ const routes: Routes = [
   {path: 'channels', component: ChannelListComponent, canActivate: [AuthGuardService]},
   {path: 'channel/:id', component: SuperChannelComponent, canActivate: [AuthGuardService]},
   {path: 'invitations', component: InvitationsComponent, canActivate: [AuthGuardService]},
+  {path: 'password-reset/:token', component: ResetPasswordComponent},
+  {path: 'password-reset', component: ResetPasswordComponent},
   {path: 'login', component: LoginComponent},
   {path: 'access-denied', component: AccessDeniedComponent},
   {path: 'not-found', component: NotFoundComponent},

@@ -19,6 +19,9 @@ import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import javax.mail.MessagingException;
 import javax.xml.soap.SAAJResult;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 
 @Service
 public class AuthenticationService {
@@ -59,6 +62,7 @@ public class AuthenticationService {
     }
 
     public boolean initResetPassword(String username) {
+        authenticationController.authenticateForPasswordReset(username);
         AuthUser authUser = authUserUtil.load(username);
         if(authUser == null) {
             return false;
@@ -90,6 +94,10 @@ public class AuthenticationService {
         return false;
     }
 
+    public boolean resetPasswordTokenExists(String token) {
+        return passwordResetUtil.exists(token);
+    }
+
     public AuthData authenticate(String username, String password) {
         try {
             String accessToken = authenticationController.authenticateViaSpringSecurity(username, password);
@@ -115,10 +123,15 @@ public class AuthenticationService {
         }
     }
 
-    private static String generatePassportResetMail(UserDTO userDTO, String token) {
-        String link = "http://localhost:8080/reset/";
-        return "Mrs./Mr. " + userDTO.getFirstName() + " " + userDTO.getFirstName() + "<br>" +
-                "Your link to reset your password is:<br>" +
+    private String generatePassportResetMail(UserDTO userDTO, String token) {
+        String link = null;
+        try {
+            link = passwordResetLink + URLEncoder.encode(token, StandardCharsets.UTF_8.toString());
+        } catch (UnsupportedEncodingException e) {
+            e.printStackTrace();
+        }
+        return "Dear Mrs./Mr. " + userDTO.getFirstName() + " " + userDTO.getFirstName() + "!<br><br>" +
+                "The link to reset your password is:<br>" +
                 "<a href=" + link + ">" + link + "</a><br><br>" +
                 "If you don't want to reset your password, ignore this email!<br><br>" +
                 "Kind regards.<br><br>Please do not answer to this email, it has been created automatically";
