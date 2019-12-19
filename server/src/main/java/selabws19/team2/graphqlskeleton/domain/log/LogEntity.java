@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.log;
+package selabws19.team2.graphqlskeleton.domain.log;
 
 import javax.persistence.*;
 import java.util.Date;
@@ -19,7 +19,8 @@ class LogEntity {
   @Enumerated(EnumType.STRING)
   private LogEvent event;
 
-  private String user;
+  @Column(nullable = false)
+  private String username;
 
   @Temporal(TemporalType.TIMESTAMP)
   private Date create_date;
@@ -42,12 +43,12 @@ class LogEntity {
     this.event = event;
   }
 
-  public String getUser() {
-    return user;
+  public String getUsername() {
+    return username;
   }
 
-  public void setUser(String user) {
-    this.user = user;
+  public void setUsername(String user) {
+    this.username = user;
   }
 
   public String getLogMessage() {

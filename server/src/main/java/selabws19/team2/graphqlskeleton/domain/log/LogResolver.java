@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.log;
+package selabws19.team2.graphqlskeleton.domain.log;
 
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import org.springframework.stereotype.Component;
@@ -25,5 +25,9 @@ public class LogResolver implements GraphQLQueryResolver {
 
     public Collection<Log> allLogsByEvent(LogEvent event) {
         return logService.getLogsByEvent(event);
+    }
+
+    public Collection<Log> allLogsByUsername(String username) {
+        return logService.getLogsByUsername(username);
     }
 }
