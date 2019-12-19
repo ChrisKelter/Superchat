@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.log;
+package selabws19.team2.graphqlskeleton.domain.log;
 
 import javax.persistence.*;
 import java.util.Date;

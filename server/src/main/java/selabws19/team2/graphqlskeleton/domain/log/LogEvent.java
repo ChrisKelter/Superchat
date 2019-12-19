@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.log;
+package selabws19.team2.graphqlskeleton.domain.log;
 
 /**
  * Enum to represent the different events that can trigger the log.
