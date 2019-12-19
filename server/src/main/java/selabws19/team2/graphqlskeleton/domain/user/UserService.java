@@ -1,0 +1,169 @@
+package selabws19.team2.graphqlskeleton.domain.user;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
+
+import javax.servlet.http.Part;
+import java.io.IOException;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * UserService bridges between user domain and application layer
+ * @author Christopher Kelter
+ * @version 2.0
+ */
+@Service
+public class UserService {
+    private final Logger logger = LoggerFactory.getLogger(UserService.class);
+    private final UserUtil userUtil;
+    private final StorageService storageService;
+    private final DepartmentUtil departmentUtil;
+    private final PasswordEncoder passwordEncoder;
+    private AuthenticationService authenticationService;
+
+    public UserService(
+            @Lazy AuthenticationService authenticationService,
+            UserUtil userUtil,
+            StorageService storageService,
+            DepartmentUtil departmentUtil,
+            PasswordEncoder passwordEncoder) {
+        this.authenticationService = authenticationService;
+        this.userUtil = userUtil;
+        this.storageService = storageService;
+        this.departmentUtil = departmentUtil;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public UserDTO load(String username) {
+        User user = userUtil.load(username);
+        return UserFactory.createUserDTO(user);
+    }
+
+    public Set<UserRole> loadRoles(String username) {
+        User user = userUtil.load(username);
+        return user.getRoles();
+    }
+
+    public List<UserDTO> loadAll() {
+        List<User> users = userUtil.loadAll();
+        return UserFactory.createUserDTO(users);
+    }
+
+    public UserDTO createUser(UserDTO userDTO, Part avatar) {
+        if (!userUtil.exists(userDTO.getUsername())) {
+            User createUser = new User();
+
+            // save avatar if uploaded
+            if(avatar != null) {
+                try {
+                    String fileName = storageService.store(avatar);
+                    createUser.setAvatar(fileName);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            //create department if no exists add assign to user
+            Department convertedDepartment = DepartmentFactory.createEntity(userDTO.getDepartment());
+            Department userDepartment = departmentUtil.load(convertedDepartment);
+            createUser.setDepartment(userDepartment);
+
+            createUser.setOffice(userDTO.getOffice());
+            createUser.setPhone(userDTO.getPhone());
+            createUser.setUsername(userDTO.getUsername());
+            createUser.setFirstName(userDTO.getFirstName());
+            createUser.setLastName(userDTO.getLastName());
+            createUser.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+            createUser.setEnabled(userDTO.isEnabled());
+            createUser.setRoles(userDTO.getRoles());
+
+            // saves in database
+            logger.info("new user created with username " + userDTO.getUsername());
+            User savedUser =  userUtil.save(createUser);
+            saveUsersInOtherDomains(savedUser); //saves user in other domains
+            return UserFactory.createUserDTO(savedUser);
+        } else {
+            logger.info("user already existed");
+            return null;    //username already exists
+        }
+    }
+
+    public UserDTO updateUser(UserDTO userDTO, Part avatar) {
+        if (userUtil.exists(userDTO.getUsername())) {
+            User updateUser = userUtil.load(userDTO.getUsername());
+            Department oldDepartment = updateUser.getDepartment();
+
+            // save avatar if uploaded
+            if(avatar != null) {
+                try {
+                    String fileName = storageService.store(avatar);
+                    updateUser.setAvatar(fileName);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+
+
+            //create department if no exists add assign to user
+            Department convertedDepartment = DepartmentFactory.createEntity(userDTO.getDepartment());
+            Department userDepartment = departmentUtil.load(convertedDepartment);
+            updateUser.setDepartment(userDepartment);
+
+            updateUser.setOffice(userDTO.getOffice());
+            updateUser.setPhone(userDTO.getPhone());
+            updateUser.setFirstName(userDTO.getFirstName());
+            updateUser.setLastName(userDTO.getLastName());
+            updateUser.setEnabled(userDTO.isEnabled());
+            if (!(userDTO.getPassword() == null || userDTO.getPassword().equals("null") || userDTO.getPassword().isEmpty())) {
+                updateUser.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+            }
+
+
+
+            // if department has changed
+            if(oldDepartment != null && !oldDepartment.equals(updateUser.getDepartment())) {
+                // delete department if it is not assigned to other users
+                departmentUtil.delete(oldDepartment);
+            }
+            User savedUser = userUtil.save(updateUser);
+            try {
+                savedUser = userUtil.setRoles(savedUser, userDTO.getRoles());
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            return UserFactory.createUserDTO(savedUser);
+        }
+
+        else {
+            return null;    //user does not exist
+        }
+    }
+
+    public List<DepartmentDTO> allDepartments() {
+        List<Department> departments = this.departmentUtil.loadAll();
+        return DepartmentFactory.createDTO(departments);
+    }
+
+    public boolean delete(String username) {
+        User user = userUtil.load(username);
+        try {
+            userUtil.delete(user);
+            return true;
+        } catch (AccessDeniedException e) {
+            return false;   //tried do delete own user
+        }
+    }
+
+    private void saveUsersInOtherDomains(User user) {
+        UserDTO userDTO = load(user.getUsername());
+        authenticationService.saveAuthUser(userDTO);
+    }
+}

@@ -116,7 +116,7 @@ export class AuthService {
     this.deleteAccessToken();
     this.deleteRefreshToken();
 
-    // delete appolo client cache
+    // delete apollo client cache
     return this.apollo.getClient().clearStore();
   }
 

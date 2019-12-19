@@ -16,7 +16,6 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.session.HttpSessionEventPublisher;
-import selabws19.team2.graphqlskeleton.authentication.JWTRequestFilter;
 
 import javax.sql.DataSource;
 
@@ -28,11 +27,14 @@ import javax.sql.DataSource;
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(prePostEnabled = true)
 public class SecurityConfig extends WebSecurityConfigurerAdapter {
-    @Autowired
-    private DataSource dataSource;
+    private final DataSource dataSource;
 
-    @Autowired
-    private JWTRequestFilter requestFilter;
+    private final JWTRequestFilter requestFilter;
+
+    public SecurityConfig(DataSource dataSource, JWTRequestFilter requestFilter) {
+        this.dataSource = dataSource;
+        this.requestFilter = requestFilter;
+    }
 
     @Override
     protected void configure(HttpSecurity http) throws Exception {

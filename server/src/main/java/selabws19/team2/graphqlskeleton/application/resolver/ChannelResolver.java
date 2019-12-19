@@ -1,0 +1,68 @@
+package selabws19.team2.graphqlskeleton.application.resolver;
+
+import com.coxautodev.graphql.tools.GraphQLMutationResolver;
+import com.coxautodev.graphql.tools.GraphQLQueryResolver;
+import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
+import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
+import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
+
+import java.util.Set;
+
+/**
+ * ChannelResolver bridges between domain and graphql (application)
+ *
+ * @author Oskar Neuhuber
+ */
+@Component
+public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
+    private final ChannelService channelService;
+
+    public ChannelResolver(ChannelService channelService) {
+        this.channelService = channelService;
+    }
+
+    public Set<ChannelDTO> allChannels() {
+        return channelService.getAll();
+    }
+
+    @PreAuthorize("hasAuthority('CHANNEL_EDITOR')")
+    public ChannelDTO createChannel(ChannelDTO channel) {
+        return channelService.create(channel);
+    }
+
+    public ChannelDTO channelById(Integer id) {
+        return channelService.load(id);
+    }
+
+    public ChannelDTO updateChannel(ChannelDTO channel) {
+        return channelService.update(channel);
+    }
+
+    public boolean deleteChannel(int id) {
+        return channelService.delete(id);
+    }
+
+    public boolean inviteUsers(int channelId, Set<UserDTO> usernames) {
+        return channelService.invite(channelId, usernames);
+    }
+
+    public Set<ChannelDTO> invitations(){
+        return channelService.invitations();
+    }
+
+//    public Publisher<Set<ChannelDTO>> invitations() {
+//        return null;
+//        return channelService.invitationSubscription();
+//    }
+
+    public ChannelDTO joinChannel(int channelId) {
+        return channelService.join(channelId);
+    }
+
+    public ChannelDTO addSubChannel(int channelId, String name){
+        return channelService.addSubChannel(channelId, name);
+    }
+}

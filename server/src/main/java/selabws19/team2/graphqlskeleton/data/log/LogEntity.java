@@ -1,7 +1,5 @@
 package selabws19.team2.graphqlskeleton.data.log;
 
-import selabws19.team2.graphqlskeleton.data.user.User;
-
 import javax.persistence.*;
 import java.util.Date;
 
@@ -21,8 +19,7 @@ class LogEntity {
   @Enumerated(EnumType.STRING)
   private LogEvent event;
 
-  @ManyToOne(fetch = FetchType.EAGER)
-  private User user;
+  private String user;
 
   @Temporal(TemporalType.TIMESTAMP)
   private Date create_date;
@@ -45,11 +42,11 @@ class LogEntity {
     this.event = event;
   }
 
-  public User getUser() {
+  public String getUser() {
     return user;
   }
 
-  public void setUser(User user) {
+  public void setUser(String user) {
     this.user = user;
   }
 

@@ -16,8 +16,8 @@ export class InvitationsComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.channelService.getInvitations()
-      .subscribe(invitedChannels => this.channels = (invitedChannels));
+    console.warn("Subscribing to invitations");
+    this.channelService.getInvitations().subscribe(invitedChannels => this.channels = (invitedChannels));
   }
 
   doJoin(channel: Channel) {

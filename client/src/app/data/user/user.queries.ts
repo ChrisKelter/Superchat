@@ -6,7 +6,6 @@ import {Department} from './department';
 export interface AuthUser {
   authUser: User;
 }
-
 export const authUser = gql`
       query authUser{
         authUser {
