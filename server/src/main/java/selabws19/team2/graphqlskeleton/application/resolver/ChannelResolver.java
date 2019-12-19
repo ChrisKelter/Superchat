@@ -12,7 +12,7 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import java.util.Set;
 
 /**
- * ChannelResolver bridges between domain and graphql ( application)
+ * ChannelResolver bridges between domain and graphql (application)
  *
  * @author Oskar Neuhuber
  */

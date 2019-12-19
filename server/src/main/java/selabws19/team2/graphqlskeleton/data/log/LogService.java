@@ -1,11 +1,9 @@
 package selabws19.team2.graphqlskeleton.data.log;
 
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
-import selabws19.team2.graphqlskeleton.data.user.User;
-import selabws19.team2.graphqlskeleton.data.user.UserService;
+import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import java.io.Serializable;
 import java.util.Collection;
@@ -20,15 +18,18 @@ import java.util.stream.Collectors;
 @Service
 public class LogService implements Serializable {
 
-    @Autowired
-    private LogRepository logRepository;
+    private final LogRepository logRepository;
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    public LogService(LogRepository logRepository, UserService userService) {
+        this.logRepository = logRepository;
+        this.userService = userService;
+    }
 
 
     public void log(String username, LogEvent event, String message) {
-        User user = userService.load(username);
+        String user = userService.load(username).username;
         LogEntity newEntry = new LogEntity();
         newEntry.setUser(user);
         newEntry.setEvent(event);
@@ -40,7 +41,7 @@ public class LogService implements Serializable {
     public Collection<Log> getAllLogs() {
         return logRepository.findAll().stream()
                 .map(logEntity -> new Log(
-                        logEntity.getUser().getUsername()+" "+logEntity.getLogMessage(),
+                        logEntity.getUser()+" "+logEntity.getLogMessage(),
                         logEntity.getDate(),
                         logEntity.getEvent()))
                 .sorted(Comparator.comparing(Log::getTimestamp).reversed())

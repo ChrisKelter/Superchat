@@ -13,12 +13,9 @@ import selabws19.team2.graphqlskeleton.application.resolver.AuthenticationResolv
 import selabws19.team2.graphqlskeleton.application.resolver.ChannelResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.TestResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
-import selabws19.team2.graphqlskeleton.authentication.AuthenticationResolver;
-import selabws19.team2.graphqlskeleton.data.channel.ChannelResolver;
-import selabws19.team2.graphqlskeleton.data.message.MessageResolver;
-import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
 import selabws19.team2.graphqlskeleton.data.log.LogResolver;
-import selabws19.team2.graphqlskeleton.data.user.UserResolver;
+import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
+import selabws19.team2.graphqlskeleton.domain.messaging.MessageResolver;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;

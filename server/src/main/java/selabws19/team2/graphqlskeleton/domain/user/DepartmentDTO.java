@@ -1,7 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain.user;
 
-import java.util.Set;
-
 public class DepartmentDTO {
     private long id;
     private String name;

@@ -1,11 +1,10 @@
-package selabws19.team2.graphqlskeleton.data.message;
+package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import io.reactivex.BackpressureStrategy;
 import io.reactivex.Flowable;
 import io.reactivex.Observable;
 import io.reactivex.subjects.PublishSubject;
 import org.springframework.stereotype.Component;
-import selabws19.team2.graphqlskeleton.data.channel.Channel;
 
 /**
  * Message listener for message updates in a channel

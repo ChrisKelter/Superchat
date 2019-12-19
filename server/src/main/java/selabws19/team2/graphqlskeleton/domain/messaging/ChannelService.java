@@ -268,11 +268,9 @@ public class ChannelService implements Serializable {
                 return false;
             }
             Channel saved = repository.save(channel);
-            if (saved == null) {
-                logger.error("'{}' tried to invite into channel with id {} but saving failed", currentUser.getUsername(), id);
-                return false;
-            }
-            users.forEach(user ->
+            Set<MessagingUser> invited = saved.getInvited();
+            invited.retainAll(users);
+            invited.forEach(user ->
                     logger.info("'{}' invited {} into channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
             return true;
         } catch (AccessDeniedException e) {
@@ -300,6 +298,4 @@ public class ChannelService implements Serializable {
         channel.add(subChannel);
         return channelFactory.createDTO(repository.save(channel));
     }
-
-
 }

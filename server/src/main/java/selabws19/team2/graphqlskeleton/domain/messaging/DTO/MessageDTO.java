@@ -14,5 +14,5 @@ public class MessageDTO {
     private int id;
     private UserDTO creator;
     private String text;
-    private Date timStamp;
+    private Date timestamp;
 }

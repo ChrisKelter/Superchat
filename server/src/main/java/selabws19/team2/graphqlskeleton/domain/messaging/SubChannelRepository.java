@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
  *
  * @author Oskar neuhuber
  */
-public interface SubChannelRepository extends JpaRepository<SubChannel, Integer> {
+interface SubChannelRepository extends JpaRepository<SubChannel, Integer> {
 }
