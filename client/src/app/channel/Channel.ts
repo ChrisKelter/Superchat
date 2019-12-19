@@ -9,6 +9,13 @@ export class Channel {
   creator: User;
   isPublic: boolean;
   messages: string[];
+  subChannels: SubChannel[];
+}
+
+export class SubChannel {
+  id: number;
+  name: string;
+  creator: User;
 }
 
 export class Message {

@@ -4,7 +4,6 @@ type Query {
     authUser: User
     userByUsername(username: ID): User
     allUsers: [User]
-    channelByName(name:String):Channel
     channelById(id:ID):Channel
     allChannels: [Channel]
     allDepartments: [Department]
@@ -12,6 +11,7 @@ type Query {
     allTags: [Tag]
     allMessagesFromChannel(id:ID):[Message]
     allLogs: [Log]
+    invitations: [Channel]
 }
 
 type Mutation {
@@ -24,9 +24,10 @@ type Mutation {
     updateChannel(input:ChannelInput):Channel
     deleteChannel(id:ID):Boolean
     testMultiFilesUpload(files: [Upload!]!): Boolean
-    inviteUsers(channelId:ID!, usernames:[ID]):Boolean
+    inviteUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
     createMessage(input:MessageInput, id:ID):Message
+    addSubChannel(channelId:ID!,name:String):Channel
 }
 
 type Subscription{
@@ -42,7 +43,15 @@ type Channel {
     users:[User]
     invited:[User]
     moderators:[User]
+    subChannels:[SubChannel]
 }
+
+type SubChannel {
+    id :ID!
+    name: String
+    creator: User
+}
+
 
 type Message {
     id: ID

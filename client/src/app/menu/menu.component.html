@@ -6,7 +6,7 @@
     <mat-card *ngIf="currentUser" class="app-menu">
       <div class="menu-avatar" *ngIf="avatar" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
       <mat-accordion>
-        <mat-expansion-panel>
+        <mat-expansion-panel [expanded]="true">
           <mat-expansion-panel-header>
             <mat-panel-title>
               <b>{{currentUser.firstName + ' ' + currentUser.lastName}}</b>

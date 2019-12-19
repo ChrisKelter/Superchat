@@ -4,6 +4,8 @@ import {Observable} from 'rxjs';
 import {Channel, Message} from './Channel';
 import {map} from 'rxjs/operators';
 import {
+  addSubChannel,
+  AddSubChannel,
   AllChannels,
   ChannelById,
   CreateChannel,
@@ -11,7 +13,7 @@ import {
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById,
+  getChannelById, Invitation, invitations,
   InvitationSubscription,
   invitationSubscription,
   InviteUsers,
@@ -26,6 +28,7 @@ import {
   createMessageForChannel, MessageSubscription, messageSubscription,
 } from './channel.queries';
 import {User} from '../data/user/user';
+
 
 @Injectable({
   providedIn: 'root'
@@ -89,17 +92,23 @@ export class ChannelService {
   }
 
   public invite(channelId, users: User[]) {
-    const usernames = users.map(user => user.username);
-
     return this.apollo.mutate<InviteUsers>({
       mutation: inviteUsers,
-      variables: {channelId, usernames}
+      variables: {channelId, users}
     }).pipe(
       map(result => result.data.inviteUsers)
     );
   }
 
-  public getInvitations() {
+  public getInvitations(){
+    return this.apollo.query<Invitation>({
+      query: invitations
+    }).pipe(map(res =>{
+      return res.data.invitations;
+    }));
+  }
+
+  public getInvitationsSubscription() {
     return this.apollo.subscribe<InvitationSubscription>({
       query: invitationSubscription,
     }).pipe(map(result => {
@@ -127,5 +136,13 @@ export class ChannelService {
   }
 
 
+  addSubChannel(channelId: number, name: string) {
+    return this.apollo.mutate<AddSubChannel>({
+      mutation: addSubChannel,
+      variables:{channelId, name}
+    }).pipe(map(result=>{
+      return result.data.addSubChannel;
+    }))
+  }
 }
 

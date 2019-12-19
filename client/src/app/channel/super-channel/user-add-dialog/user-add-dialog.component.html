@@ -1,8 +1,13 @@
-<mat-form-field>
-  <mat-label>Invite Users</mat-label>
-  <mat-select [formControl]="selectedUsers" multiple>
-    <mat-option *ngFor="let user of selectableUsers"
-                [value]="user">{{user.firstName}} {{user.lastName}}</mat-option>
-  </mat-select>
-</mat-form-field>
-<button mat-raised-button color="primary" (click)="doSave()">Save</button>
+<h1 mat-dialog-title>Invite Users</h1>
+<div mat-dialog-content>
+  <mat-form-field>
+    <mat-label>Select Users to Invite</mat-label>
+    <mat-select [formControl]="selectedUsers" multiple>
+      <mat-option *ngFor="let user of selectableUsers"
+                  [value]="user">{{user.firstName}} {{user.lastName}}</mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button color="primary" (click)="doSave()">Save</button>
+</div>

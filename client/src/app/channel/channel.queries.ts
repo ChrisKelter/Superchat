@@ -1,45 +1,47 @@
-import {Channel, Message} from './Channel';
+import {Channel, SubChannel, Message} from './Channel';
 import gql from 'graphql-tag';
 
 export interface AllChannels {
   allChannels: Channel[];
 }
 
-const fullUser = `
-  username
-  firstName
-  lastName`;
 
-export const getAllChannels = gql(`
+export const getAllChannels = gql`
   query allChannels{
     allChannels{
       id
       name
       isPublic
-      creator{`
-  + fullUser + `
+      creator{
+        username
+        firstName
+        lastName
       }
     }
   }
-`);
+`;
 
 export interface ChannelById {
   channelById: Channel;
 }
 
-export const getChannelById = gql(`
+export const getChannelById = gql`
   query channelById($id:ID){
     channelById(id:$id){
       id
       name
       isPublic
-      users {` + fullUser + `}
-      invited{` + fullUser + `}
-      moderators{` + fullUser + `}
-      creator{` + fullUser + `}
+      users {username, firstName, lastName, avatar}
+      invited{username, firstName, lastName}
+      moderators{username, firstName, lastName}
+      creator{username}
+      subChannels{
+        id
+        name
+      }
     }
   }
-`);
+`;
 
 export interface CreateChannel {
   createChannel: Channel;
@@ -52,6 +54,8 @@ export const createChannel = gql`
       isPublic
       creator{
         username
+        firstName
+        lastName
       }
     }
   }
@@ -86,8 +90,21 @@ export interface InviteUsers {
 }
 
 export const inviteUsers = gql`
-  mutation inviteUsers($channelId:ID!,$usernames:[ID]){
-    inviteUsers(channelId:$channelId, usernames:$usernames)
+  mutation inviteUsers($channelId:ID!,$users:[UserInput]){
+    inviteUsers(channelId:$channelId, users:$users)
+  }
+`;
+
+export interface Invitation {
+  invitations: Channel[]
+}
+
+export const invitations = gql`
+  query invitations{
+    invitations{
+      id
+      name
+    }
   }
 `;
 
@@ -126,11 +143,29 @@ export interface JoinChannel {
 }
 
 export const joinMutation = gql`
-mutation joinChannel($id:ID!){
-  joinChannel(id:$id){
-    id
-    name
+  mutation joinChannel($id:ID!){
+    joinChannel(id:$id){
+      id
+      name
     }
+  }`;
+
+export interface AddSubChannel {
+  addSubChannel: Channel
+}
+
+export const addSubChannel = gql`
+  mutation addSubChannel($channelId:ID!,$name:String!){
+  addSubChannel(channelId:$channelId,name:$name){
+    id,
+    subChannels{
+      id
+      creator{
+        username
+      }
+      name
+    }
+   }
 }`;
 
 export interface AllMessagesFromChannel {

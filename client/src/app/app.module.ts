@@ -48,7 +48,7 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import { SettingsComponent } from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
 import { LogComponent } from './log/log.component';
-
+import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
 
 @NgModule({
   declarations: [
@@ -69,8 +69,9 @@ import { LogComponent } from './log/log.component';
     SettingsComponent,
     SuperChannelComponent,
     UserAddDialogComponent,
+    LogComponent,
     InvitationsComponent,
-    LogComponent
+    SubChannelDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -125,7 +126,8 @@ import { LogComponent } from './log/log.component';
     ConfirmDialogComponent,
     ManageUserDialogComponent,
     ManageChannelDialogComponent,
-    UserAddDialogComponent
+    UserAddDialogComponent,
+    SubChannelDialogComponent
   ]
 })
 export class AppModule { }

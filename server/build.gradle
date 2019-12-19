@@ -34,7 +34,12 @@ dependencies {
 	// reactivex for subscription
 	compile "io.reactivex.rxjava2:rxjava:2.1.5"
 
+	// lombok against boilerplate
+	compileOnly 'org.projectlombok:lombok:1.18.10'
+	annotationProcessor 'org.projectlombok:lombok:1.18.10'
 
+	testImplementation group: 'junit', name: 'junit', version: '4.12'
+	testImplementation group: 'org.springframework.security', name: 'spring-security-test', version: '5.1.4.RELEASE'
 	testImplementation('org.springframework.boot:spring-boot-starter-test') {
 		exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
 	}
