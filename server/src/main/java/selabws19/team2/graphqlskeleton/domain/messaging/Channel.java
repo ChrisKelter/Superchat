@@ -65,6 +65,8 @@ class Channel extends AbstractChannel {
         return moderators.contains(user);
     }
 
+    public boolean isMember(MessagingUser user){return users.contains(user);}
+
     public boolean add(SubChannel subChannel) {
         return subChannels.add(subChannel);
     }

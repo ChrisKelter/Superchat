@@ -30,10 +30,28 @@ public class MessageService implements Serializable {
         this.messageFactory = messageFactory;
     }
 
-    Collection<Message> getAllMessages() {
-        return messageRepository.findAll();
-    }
+    @PreAuthorize("hasAuthority('USER')")
+    boolean delete(int id) {
+        Optional<Message> optional = messageRepository.findById(id);
+        MessagingUser currentUser = AuthUtil.currentUser();
 
+        if (!optional.isPresent()) {
+            logger.info("'{}' tried to delete message with id '{}' that doesn't exist", currentUser.getUsername(), id);
+            return false;
+        }
+        Message toDelete = optional.get();
+        if (!toDelete.isCreator(currentUser)) {
+            logger.info("'{}' tried to delete message with id '{}' but is not creator of message", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            messageRepository.delete(toDelete);
+            logger.info("Message '{}' was deleted by '{}'", id, currentUser.getUsername());
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.info("'{}' tried to delete message with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
     @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     Message save(Message message) {
         Message save = messageRepository.save(message);
@@ -48,8 +66,16 @@ public class MessageService implements Serializable {
         messageRepository.delete(message);
     }
 
+    @PreAuthorize("hasAuthority('USER')")
     public MessageDTO createMessage(MessageDTO message, int channel_id) {
+
         MessagingUser creator = AuthUtil.currentUser();
+        Channel channel = channelRepository.findById(channel_id).orElse(null);
+
+        // if the current user is no member or moderator of the channel
+        if(!(channel.isMember(creator) || channel.isModerator(creator))){
+            return null;
+        }
 
         Message newMessage = new Message();
         newMessage.setText(message.getText());
@@ -67,7 +93,7 @@ public class MessageService implements Serializable {
         channel.setMessages(messagesOfChannel);
 
         try {
-            Message savedMessage = save(newMessage);
+            Message savedMessage = messageRepository.save(newMessage);
             logger.info("Created message '{}' ", savedMessage.getText());
             Channel savedChannel = channelRepository.save(channel);
             MessageListener.onMessageSend(savedMessage);
@@ -95,7 +121,6 @@ public class MessageService implements Serializable {
     public Collection<MessageDTO> getAllMessagesFromChannel(int id) {
         Channel channel = channelRepository.findById(id).orElse(null);
         if (channel != null) {
-            logger.info("message is size {}", channel.getMessages().size());
             return messageFactory.createDTOSet(channel.getMessages());
         }
         return null;

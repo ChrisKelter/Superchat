@@ -33,4 +33,8 @@ class Message {
     private Date timestamp;
 
     private MessagingUser creator;
+
+    public boolean isCreator(MessagingUser user){return creator.equals(user);}
+
+
 }
