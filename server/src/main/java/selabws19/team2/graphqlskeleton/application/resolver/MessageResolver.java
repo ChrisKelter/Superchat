@@ -1,13 +1,12 @@
-package selabws19.team2.graphqlskeleton.domain.messaging;
+package selabws19.team2.graphqlskeleton.application.resolver;
 
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
 import org.reactivestreams.Publisher;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
+import selabws19.team2.graphqlskeleton.domain.messaging.MessageService;
 
 import java.util.Collection;
 
@@ -16,8 +15,6 @@ import java.util.Collection;
 public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationResolver, GraphQLSubscriptionResolver {
 
     private final MessageService messageService;
-
-    private final Logger logger = LoggerFactory.getLogger(MessageResolver.class);
 
     public MessageResolver(MessageService messageService) {
         this.messageService = messageService;
