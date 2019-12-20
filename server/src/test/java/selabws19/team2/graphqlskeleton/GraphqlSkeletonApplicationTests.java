@@ -1,9 +1,0 @@
-package selabws19.team2.graphqlskeleton;
-
-import org.springframework.boot.test.context.SpringBootTest;
-
-@SpringBootTest
-class GraphqlSkeletonApplicationTests {
-
-
-}
