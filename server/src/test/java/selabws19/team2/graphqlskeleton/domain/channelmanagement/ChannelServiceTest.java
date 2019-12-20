@@ -1,10 +1,12 @@
 package selabws19.team2.graphqlskeleton.domain.channelmanagement;
 
 import org.junit.jupiter.api.Test;
+import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
-import selabws19.team2.graphqlskeleton.GraphqlSkeletonApplication;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.junit4.SpringRunner;
 import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
@@ -16,8 +18,9 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 
-@SpringBootTest(classes = GraphqlSkeletonApplication.class,
-        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@RunWith(SpringRunner.class)
+@DirtiesContext
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class ChannelServiceTest {
 
     @Autowired
