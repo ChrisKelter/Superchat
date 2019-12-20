@@ -13,7 +13,4 @@ public class TagService implements Serializable {
     private TagRepository tagRepository;
 
     public Collection<Tag> getAllTags() { return tagRepository.findAll(); }
-
-    public Tag getTag(String name) { return tagRepository.findByName(name); }
-
 }

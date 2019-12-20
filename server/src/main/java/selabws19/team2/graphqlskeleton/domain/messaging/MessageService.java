@@ -125,4 +125,6 @@ public class MessageService implements Serializable {
         }
         return null;
     }
+
+    public Tag getTag(String name) { return tagRepository.findByName(name); }
 }
