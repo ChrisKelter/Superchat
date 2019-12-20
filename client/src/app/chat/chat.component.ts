@@ -14,7 +14,7 @@ import {AuthService} from '../authentication/auth.service';
 export class ChatComponent implements OnInit, OnChanges {
 
   messageText: string;
-  sortedData: Message[];
+  chatData: Message[];
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
@@ -29,19 +29,6 @@ export class ChatComponent implements OnInit, OnChanges {
   constructor(private channelService: ChannelService, private authService: AuthService) {
     this.dataSource = new MatTableDataSource();
     this.tableSource = new MatTableDataSource();
-  }
-
-  sortData(sort: Sort) {
-    const data = this.tableSource.data;
-    this.sortedData = data.sort((a, b) => {
-      const isAsc = sort.direction === 'asc';
-      switch (sort.active) {
-        case 'timestamp':
-          return compare(a.timestamp, b.timestamp, isAsc);
-        default:
-          return 0;
-      }
-    });
   }
 
   ngOnInit() {
@@ -74,7 +61,7 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage.text = this.messageText;
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
-      this.tableSource.data.push(message);
+      this.chatData.push(message);
       this.tableSource._updateChangeSubscription();
       this.loadMessagesFromSelectedChannel();
     });
@@ -92,13 +79,13 @@ export class ChatComponent implements OnInit, OnChanges {
 
   private loadMessagesFromSelectedChannel() {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
-      this.tableSource.data = messages;
+      this.chatData = messages;
     });
   }
 
   private subscription() {
     this.channelService.getMessages(this.selectedChannel.id).subscribe(messages => {
-      this.tableSource.data = messages;
+      this.chatData = messages;
     });
   }
 
