@@ -14,7 +14,7 @@ insert into user (username,enabled,first_name,last_name,password) values ('Hiram
 
 
 -- insert users
-insert into user (username, password, first_name, last_name, enabled) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1);
+insert into user (username, password, first_name, last_name, enabled, email) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1, 'test@kelter.at');
 insert into user_user_role values ('admin', 'ADMIN');
 insert into user_user_role values ('admin', 'CHANNEL_EDITOR');
 insert into user_user_role values ('admin', 'USER');

@@ -28,6 +28,9 @@ type Mutation {
     joinChannel(id:ID!):Channel
     createMessage(input:MessageInput, id:ID):Message
     addSubChannel(channelId:ID!,name:String):Channel
+    initResetPassword(username:String, captchaToken:String):Boolean
+    resetPasswordTokenExists(token:String): Boolean
+    resetPassword(password: String, token: String): Boolean
 }
 
 type Subscription{

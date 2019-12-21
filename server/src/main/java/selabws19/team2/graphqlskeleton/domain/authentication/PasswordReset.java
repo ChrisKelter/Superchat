@@ -4,20 +4,18 @@ import javax.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 
+/**
+ * Entity for Representing Password Recovery Tokens
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Entity
 public class PasswordReset implements Serializable {
-
-
-    @GeneratedValue
     @Id
-    Long id;
+    private String token;
 
-
-    @OneToOne(cascade = CascadeType.REMOVE)
-//    @Id
+    @OneToOne
     private AuthUser user;
-
-    private String resetToken;
     @Temporal(TemporalType.TIMESTAMP)
     private Date expireDate;
 
@@ -29,12 +27,12 @@ public class PasswordReset implements Serializable {
         this.user = user;
     }
 
-    public String getResetToken() {
-        return resetToken;
+    public String getToken() {
+        return token;
     }
 
-    public void setResetToken(String resetToken) {
-        this.resetToken = resetToken;
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public Date getExpireDate() {

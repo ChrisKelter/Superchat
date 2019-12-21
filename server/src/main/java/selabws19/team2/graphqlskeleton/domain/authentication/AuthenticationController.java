@@ -5,6 +5,8 @@ import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenExpiredException;
@@ -13,23 +15,24 @@ import selabws19.team2.graphqlskeleton.domain.user.UserRole;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 import selabws19.team2.graphqlskeleton.infrastructure.util.JWTTokenUtil;
 
+import java.util.List;
 import java.util.Set;
 
 
 /**
- * JWTAuthenticationController is responsible for the authentication and creating a JWT token
+ * AuthenticationController is responsible for the authentication and creating a JWT token
  * Using the Spring Authentication Manager to authenticate the username and password.
  * If the credentials are valid, a JWT token is created using the {@link JWTTokenUtil}
  * @author Christopher Kelter
  */
 @Component
-class JWTAuthenticationController {
+class AuthenticationController {
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenUtil refreshTokenUtil;
     private final JWTTokenUtil tokenUtil;
     private final UserService userService;
 
-    public JWTAuthenticationController(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, UserService userService) {
+    public AuthenticationController(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, UserService userService) {
         this.authenticationManager = authenticationManager;
         this.refreshTokenUtil = refreshTokenUtil;
         this.tokenUtil = tokenUtil;
@@ -54,6 +57,16 @@ class JWTAuthenticationController {
 
         Set<UserRole> roles = userService.loadRoles(username);
         return tokenUtil.generateToken(username, roles);
+    }
+
+    /**
+     * Sets the security context for password reset
+     * @param username of user to reset password
+     */
+    public void authenticateForPasswordReset(String username) {
+        List<GrantedAuthority> grantedAuths = AuthorityUtils.commaSeparatedStringToAuthorityList("PW_RESET");
+        Authentication auth = new UsernamePasswordAuthenticationToken(username, "reset", grantedAuths);
+        SecurityContextHolder.getContext().setAuthentication(auth);
     }
 
     /**

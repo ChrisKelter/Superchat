@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * UserService bridges between user domain and application layer
+ * UserService offers the methods of the UserManagement Domain
  * @author Christopher Kelter
  * @version 2.0
  */
@@ -41,21 +41,41 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Loads {@link UserDTO} identified by its username
+     * @param username of {@link UserDTO} to load
+     * @return {@link UserDTO}
+     */
     public UserDTO load(String username) {
         User user = userUtil.load(username);
         return UserFactory.createUserDTO(user);
     }
 
+    /**
+     * Loads Set of {@link UserRole} of a {@link User}
+     * @param username of {@link User}
+     * @return Set of {@link UserRole} of {@link User}
+     */
     public Set<UserRole> loadRoles(String username) {
         User user = userUtil.load(username);
         return user.getRoles();
     }
 
+    /**
+     * Loads all available {@link UserDTO}
+     * @return List of {@link UserDTO}
+     */
     public List<UserDTO> loadAll() {
         List<User> users = userUtil.loadAll();
         return UserFactory.createUserDTO(users);
     }
 
+    /**
+     * Creates a new {@link User}
+     * @param userDTO that contains the data to save
+     * @param avatar of user
+     * @return {@link User}
+     */
     public UserDTO createUser(UserDTO userDTO, Part avatar) {
         if (!userUtil.exists(userDTO.getUsername())) {
             User createUser = new User();
@@ -95,6 +115,12 @@ public class UserService {
         }
     }
 
+    /**
+     * Updates an existing {@link User}
+     * @param userDTO that contains the new data
+     * @param avatar to replace
+     * @return updated {@link UserDTO}
+     */
     public UserDTO updateUser(UserDTO userDTO, Part avatar) {
         if (userUtil.exists(userDTO.getUsername())) {
             User updateUser = userUtil.load(userDTO.getUsername());
@@ -147,11 +173,18 @@ public class UserService {
         }
     }
 
+    /**
+     * Loads all existing departments
+     * @return List of {@link DepartmentDTO}
+     */
     public List<DepartmentDTO> allDepartments() {
         List<Department> departments = this.departmentUtil.loadAll();
         return DepartmentFactory.createDTO(departments);
     }
 
+    /**
+     * Deletes a {@link User} identified by its username
+     */
     public boolean delete(String username) {
         User user = userUtil.load(username);
         try {
@@ -162,6 +195,27 @@ public class UserService {
         }
     }
 
+    /**
+     * Updates the password of a {@link User} identified by the username
+     * @param username of {@link User}
+     * @param password new password
+     * @return true if replacement was successful
+     */
+    public boolean updatePassword(String username, String password) {
+        try {
+            userUtil.updatePassword(username, passwordEncoder.encode(password));
+            return true;
+        } catch (Exception e) {
+            logger.error("Not authorised to reset password");
+            return false;
+        }
+
+    }
+
+    /**
+     * Saves user in other domains
+     * @param user to save
+     */
     private void saveUsersInOtherDomains(User user) {
         UserDTO userDTO = load(user.getUsername());
         authenticationService.saveAuthUser(userDTO);
