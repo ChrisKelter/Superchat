@@ -6,7 +6,11 @@ import lombok.Setter;
 
 import java.util.Set;
 
-
+/**
+ * Representing the DTO of {@link User}
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Getter
 @Setter
 @EqualsAndHashCode(of = "username")

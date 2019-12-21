@@ -22,7 +22,9 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * AuthenticationService
+ * AuthenticationService offers the methods of the Authentication Domain
+ * @version 1.2
+ * @author Christopher Kelter
  */
 @Service
 public class AuthenticationService {
@@ -54,6 +56,10 @@ public class AuthenticationService {
     @Value("${auth.password.rest.link}")
     private String passwordResetLink;
 
+    /**
+     * Saves the given User {@link UserDTO} as an {@link AuthUser}
+     * @param userDTO to save
+     */
     public void saveAuthUser(UserDTO userDTO) {
         AuthUser newUser = new AuthUser();
         newUser.setUsername(userDTO.getUsername());
@@ -92,7 +98,7 @@ public class AuthenticationService {
         if(resetPasswordTokenExists(resetToken)) {
             PasswordReset passwordReset = passwordResetUtil.load(resetToken);
             authenticationController.authenticateForPasswordReset(passwordReset.getUser().getUsername());
-            userService.resetPassword(passwordReset.getUser().getUsername(), password);
+            userService.updatePassword(passwordReset.getUser().getUsername(), password);
             passwordResetUtil.delete(passwordReset);
             return true;
         }

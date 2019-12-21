@@ -14,6 +14,11 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * Util for working with Google Recaptcha
+ * @version 1.0
+ * @author Christopher Kelter
+ */
 @Component
 class CaptchaUtil {
     private final RestTemplate restTemplate;
@@ -31,6 +36,11 @@ class CaptchaUtil {
     @Value("${google.recaptcha.min.score}")
     private double minScore;
 
+    /**
+     * Validates a token from Google Recaptcha
+     * @param token to validate
+     * @return true if token was valid
+     */
     public boolean validateToken(String token) {
         Map<String, String> data = new TreeMap<>();
         data.put("secret", recaptchaSecret);
@@ -46,6 +56,11 @@ class CaptchaUtil {
         }
     }
 
+    /**
+     * Transforms the given Map to an HttPEntity to send the HttPEntity as from/data
+     * @param keyValue to transform
+     * @return HttpEntity as from/data encoded key value pairs
+     */
     private static HttpEntity<MultiValueMap<String, String>> generateFormData(Map<String, String> keyValue) {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);

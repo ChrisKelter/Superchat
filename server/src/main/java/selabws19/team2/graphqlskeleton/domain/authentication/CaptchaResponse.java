@@ -6,6 +6,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * {@link CaptchaResponse} is a POJO for the response data of
+ * the Google Recaptcha Verify
+ */
 @Getter
 @Setter
 @JsonInclude(JsonInclude.Include.NON_NULL)

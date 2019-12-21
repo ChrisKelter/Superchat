@@ -10,6 +10,7 @@ import java.util.Set;
 /**
  * Entity representing users.
  * @author Christopher Kelter
+ * @version 1.3
  */
 @Entity
 @SQLDelete(sql = "UPDATE USER SET deleted = true WHERE username = ?", check = ResultCheckStyle.COUNT)

@@ -1,7 +1,10 @@
 package selabws19.team2.graphqlskeleton.domain.user;
 
-import java.util.Set;
-
+/**
+ * Representing the DTO of {@link Department}
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 public class DepartmentDTO {
     private long id;
     private String name;

@@ -20,7 +20,7 @@ import java.util.Set;
 
 
 /**
- * JWTAuthenticationController is responsible for the authentication and creating a JWT token
+ * AuthenticationController is responsible for the authentication and creating a JWT token
  * Using the Spring Authentication Manager to authenticate the username and password.
  * If the credentials are valid, a JWT token is created using the {@link JWTTokenUtil}
  * @author Christopher Kelter
