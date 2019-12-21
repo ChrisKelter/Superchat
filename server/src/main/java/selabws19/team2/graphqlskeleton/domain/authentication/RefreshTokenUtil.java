@@ -14,7 +14,7 @@ import java.util.GregorianCalendar;
 import java.util.Random;
 
 /**
- * Service for accessing and manipulation {@link RefreshToken}
+ * Util for accessing and manipulation {@link RefreshToken}
  * @author Christopher Kelter
  * @version 1.1
  */

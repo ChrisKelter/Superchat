@@ -17,33 +17,38 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import javax.mail.MessagingException;
-import javax.xml.soap.SAAJResult;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
+/**
+ * AuthenticationService
+ */
 @Service
 public class AuthenticationService {
     private UserService userService;
     private final AuthUserUtil authUserUtil;
-    private final JWTAuthenticationController authenticationController;
+    private final AuthenticationController authenticationController;
     private final RefreshTokenUtil refreshTokenUtil;
     private final PasswordResetUtil passwordResetUtil;
     private final EmailService emailService;
+    private final CaptchaUtil captchaUtil;
     private final Logger logger = LoggerFactory.getLogger(AuthenticationService.class);
 
     public AuthenticationService(@Lazy UserService userService,
                                  AuthUserUtil authUserutil,
-                                 JWTAuthenticationController authenticationController,
+                                 AuthenticationController authenticationController,
                                  RefreshTokenUtil refreshTokenUtil,
                                  PasswordResetUtil passwordResetUtil,
-                                 EmailService emailService) {
+                                 EmailService emailService,
+                                 CaptchaUtil captchaUtil) {
         this.userService = userService;
         this.authUserUtil = authUserutil;
         this.authenticationController = authenticationController;
         this.refreshTokenUtil = refreshTokenUtil;
         this.passwordResetUtil = passwordResetUtil;
         this.emailService = emailService;
+        this.captchaUtil = captchaUtil;
     }
 
     @Value("${auth.password.rest.link}")
@@ -60,10 +65,10 @@ public class AuthenticationService {
         return auth != null ? userService.load(auth.getName()) : null;
     }
 
-    public boolean initResetPassword(String username) {
+    public boolean initResetPassword(String username, String captchaToken) {
         authenticationController.authenticateForPasswordReset(username);
         AuthUser authUser = authUserUtil.load(username);
-        if(authUser == null) {
+        if(authUser == null || !captchaUtil.validateToken(captchaToken)) {
             return false;
         } else {
             PasswordReset passwordReset = passwordResetUtil.generatePasswordReset(authUser);
@@ -83,18 +88,20 @@ public class AuthenticationService {
         }
     }
 
-    public boolean resetPassword(String token, String password) {
-        if(passwordResetUtil.exists(token)) {
-            PasswordReset passwordReset = passwordResetUtil.load(token);
+    public boolean resetPassword(String password, String resetToken) {
+        if(resetPasswordTokenExists(resetToken)) {
+            PasswordReset passwordReset = passwordResetUtil.load(resetToken);
             authenticationController.authenticateForPasswordReset(passwordReset.getUser().getUsername());
             userService.resetPassword(passwordReset.getUser().getUsername(), password);
+            passwordResetUtil.delete(passwordReset);
             return true;
         }
         return false;
     }
 
     public boolean resetPasswordTokenExists(String token) {
-        return passwordResetUtil.exists(token);
+        PasswordReset passwordReset = passwordResetUtil.load(token);
+        return passwordReset != null && !passwordResetUtil.expired(passwordReset);
     }
 
     public AuthData authenticate(String username, String password) {
@@ -129,7 +136,7 @@ public class AuthenticationService {
         } catch (UnsupportedEncodingException e) {
             e.printStackTrace();
         }
-        return "Dear Mrs./Mr. " + userDTO.getFirstName() + " " + userDTO.getFirstName() + "!<br><br>" +
+        return "Dear Mrs./Mr. " + userDTO.getFirstName() + " " + userDTO.getLastName() + "!<br><br>" +
                 "The link to reset your password is:<br>" +
                 "<a href=" + link + ">" + link + "</a><br><br>" +
                 "If you don't want to reset your password, ignore this email!<br><br>" +

@@ -21,15 +21,15 @@ public class AuthenticationResolver implements GraphQLMutationResolver {
         return authenticationService.refreshAccessToken(token);
     }
 
-    public boolean initResetPassword(String username) {
-        return authenticationService.initResetPassword(username);
+    public boolean initResetPassword(String username, String captchaToken) {
+        return authenticationService.initResetPassword(username, captchaToken);
     }
 
     public boolean resetPasswordTokenExists(String token) {
         return authenticationService.resetPasswordTokenExists(token);
     }
 
-    public boolean resetPassword(String password, String token) {
-        return authenticationService.resetPassword(token, password);
+    public boolean resetPassword(String password, String resetToken) {
+        return authenticationService.resetPassword(password, resetToken);
     }
 }

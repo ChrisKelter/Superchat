@@ -24,7 +24,9 @@ type Mutation {
     inviteUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
     addSubChannel(channelId:ID!,name:String):Channel
-    initResetPassword(username:String):Boolean
+    initResetPassword(username:String, captchaToken:String):Boolean
+    resetPasswordTokenExists(token:String): Boolean
+    resetPassword(password: String, token: String): Boolean
 }
 
 type Subscription{

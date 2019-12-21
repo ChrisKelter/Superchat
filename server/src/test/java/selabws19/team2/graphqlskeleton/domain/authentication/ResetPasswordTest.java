@@ -13,6 +13,6 @@ public class ResetPasswordTest {
 
     @Test
     public void initCreate() {
-        authenticationService.initResetPassword("admin");
+        authenticationService.initResetPassword("admin", null);
     }
 }

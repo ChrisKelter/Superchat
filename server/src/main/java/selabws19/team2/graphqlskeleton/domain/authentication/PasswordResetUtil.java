@@ -65,21 +65,21 @@ class PasswordResetUtil {
     }
 
     /**
-     * Checks if an {@link RefreshToken} with given token exists and is not expired
-     * @param token to check
-     * @return true if {@link RefreshToken} exists and is not expired
-     */
-    public boolean exists(String token) {
-        return passwordResetRepository.existsByTokenAndExpireDateBefore(token, new Date());
-    }
-
-    /**
      * checks if the {@link PasswordReset} has been expired
      * @param passwordReset to check
      * @return true if {@link PasswordReset} has been expired
      */
     public boolean expired(PasswordReset passwordReset) {
-        return passwordResetRepository.existsByTokenAndExpireDateBefore(passwordReset.getToken(), new Date());
+        return passwordReset.getExpireDate().before(new Date());
+    }
+
+    /**
+     * Deletes given permanently
+     * {@link PasswordReset}
+     * @param passwordReset to delete
+     */
+    public void delete(PasswordReset passwordReset) {
+        passwordResetRepository.delete(passwordReset);
     }
 
     /**

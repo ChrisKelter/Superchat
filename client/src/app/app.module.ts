@@ -47,6 +47,9 @@ import { SettingsComponent } from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
 import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import {MatStepperModule} from '@angular/material/stepper';
+import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
+import {NgxCaptchaModule} from 'ngx-captcha';
 
 @NgModule({
   declarations: [
@@ -102,7 +105,9 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
     MatTabsModule,
     MatRippleModule,
     MatExpansionModule,
-    FormsModule
+    FormsModule,
+    MatStepperModule,
+    NgxCaptchaModule
   ],
   providers: [
     AuthGuardService,

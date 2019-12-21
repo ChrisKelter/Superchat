@@ -26,13 +26,13 @@ import java.util.Set;
  * @author Christopher Kelter
  */
 @Component
-class JWTAuthenticationController {
+class AuthenticationController {
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenUtil refreshTokenUtil;
     private final JWTTokenUtil tokenUtil;
     private final UserService userService;
 
-    public JWTAuthenticationController(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, UserService userService) {
+    public AuthenticationController(AuthenticationManager authenticationManager, RefreshTokenUtil refreshTokenUtil, JWTTokenUtil tokenUtil, UserService userService) {
         this.authenticationManager = authenticationManager;
         this.refreshTokenUtil = refreshTokenUtil;
         this.tokenUtil = tokenUtil;
