@@ -9,10 +9,14 @@
       <input matInput placeholder="Password" type="password" required="" name="password" formControlName="password" autocomplete="current-password">
     </mat-form-field>
 
-    <button mat-raised-button (click)="doLogin()" [disabled]="!form.valid">Anmelden</button>
-
+    <button mat-raised-button (click)="doLogin()" [disabled]="!form.valid">Login</button>
     <mat-error *ngIf="loginData && !loginData.success">
-      Benutzername und/oder Kennwort falsch!
+      Username and / or password is wrong.
     </mat-error>
   </form>
+  <div class="pw-rest-section">
+    <mat-divider></mat-divider>
+    <a [routerLink]="'/password-reset'">Forgot password?</a>
+  </div>
+
 </mat-card>
