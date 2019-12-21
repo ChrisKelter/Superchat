@@ -57,8 +57,7 @@ public class UserService {
      * @return Set of {@link UserRole} of {@link User}
      */
     public Set<UserRole> loadRoles(String username) {
-        User user = userUtil.load(username);
-        return user.getRoles();
+        return userUtil.loadRoles(username);
     }
 
     /**

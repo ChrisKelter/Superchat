@@ -34,6 +34,15 @@ class UserUtil {
     }
 
     /**
+     * Loads Set of  {@link UserRole} of {@link User} given by username
+     * @param username of {@link User}
+     * @return Set of {@link UserRole}
+     */
+    public Set<UserRole> loadRoles(String username) {
+        return userRepository.findFirstByUsername(username).getRoles();
+    }
+
+    /**
      * Loads a list of all available {@link User}
      * @return List of {@link User}
      */
