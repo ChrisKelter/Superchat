@@ -1,4 +1,4 @@
-import {Channel, SubChannel, Message} from './Channel';
+import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
 
 export interface AllChannels {
@@ -92,6 +92,36 @@ export interface InviteUsers {
 export const inviteUsers = gql`
   mutation inviteUsers($channelId:ID!,$users:[UserInput]){
     inviteUsers(channelId:$channelId, users:$users)
+  }
+`;
+
+export interface UnInviteUsers {
+  unInviteUsers: boolean;
+}
+
+export const unInviteUsers = gql`
+  mutation unInviteUsers($channelId:ID!,$users:[UserInput]){
+    unInviteUsers(channelId:$channelId, users:$users)
+  }
+`;
+
+export interface AddModerators {
+  addModerators: boolean;
+}
+
+export const addModerators = gql`
+  mutation addModerators($channelId:ID!,$users:[UserInput]){
+    addModerators(channelId:$channelId, users:$users)
+  }
+`;
+
+export interface RemoveModerators {
+  removeModerators: boolean;
+}
+
+export const removeModerators = gql`
+  mutation removeModerators($channelId:ID!,$users:[UserInput]){
+    removeModerators(channelId:$channelId, users:$users)
   }
 `;
 

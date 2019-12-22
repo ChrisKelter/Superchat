@@ -44,6 +44,11 @@ class Channel extends AbstractChannel {
         return invited.addAll(toInvite);
     }
 
+    public boolean unInvite(Set<MessagingUser> toUnInvite) {
+        return invited.removeAll(toUnInvite);
+    }
+
+
     public boolean join(MessagingUser toJoin) {
         if (invited.contains(toJoin)) {
             invited.remove(toJoin);
@@ -65,8 +70,20 @@ class Channel extends AbstractChannel {
         return subChannels.add(subChannel);
     }
 
-    public boolean addModerator(MessagingUser moderator) {
-        return moderators.add(moderator);
+    public boolean addModerators(Set<MessagingUser> moderatorUsers) {
+        return moderators.addAll(moderatorUsers);
+    }
+
+    public boolean removeModerators(Set<MessagingUser> moderatorUsers) {
+        Set<MessagingUser> currentModerators = new HashSet<>(moderators);
+        currentModerators.removeAll(moderatorUsers);
+
+        if (currentModerators.isEmpty()) {
+            return false;
+        } else {
+            moderators = currentModerators;
+            return true;
+        }
     }
 
     public boolean addUser(MessagingUser creator) {
@@ -83,4 +100,6 @@ class Channel extends AbstractChannel {
 
         return id == channel.id;
     }
+
+
 }

@@ -53,4 +53,8 @@ public class UserResolver  implements GraphQLQueryResolver, GraphQLMutationResol
     public boolean deleteUser(String username) {
         return userService.delete(username);
     }
+
+    public boolean updatePassword(String oldPassword, String newPassword) {
+        return this.userService.updatePasswordOfCurrentUser(oldPassword, newPassword);
+    }
 }

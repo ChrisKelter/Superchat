@@ -12,17 +12,24 @@ import {FormControl} from '@angular/forms';
 export class UserAddDialogComponent implements OnInit {
   private currentUsers: User[];
   private selectableUsers: User[];
+  private potentialUsers: User[];
   selectedUsers = new FormControl();
 
   constructor(private dialogRef: MatDialogRef<UserAddDialogComponent>, private userService: UserService,
               @Inject(MAT_DIALOG_DATA) public data) {
     this.currentUsers = this.data.currentUsers;
+    this.potentialUsers = this.data.potentialUsers
   }
 
   ngOnInit() {
-    this.userService.getAllUsers().subscribe(allUsers => {
-      this.selectableUsers = allUsers.filter(u=> !this.currentUsers.map(cu=>cu.username).includes(u.username))
-    });
+    if (this.potentialUsers) {
+      this.selectableUsers = this.potentialUsers.filter(u => !this.currentUsers.map(cu => cu.username).includes(u.username))
+    } else {
+      this.userService.getAllUsers().subscribe(allUsers => {
+        this.potentialUsers = allUsers;
+        this.selectableUsers = this.potentialUsers.filter(u => !this.currentUsers.map(cu => cu.username).includes(u.username))
+      })
+    }
   }
 
   public doSave() {

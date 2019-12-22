@@ -4,7 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Date;
 
-interface PasswordResetRepository extends JpaRepository<PasswordReset, Long> {
-    PasswordReset findFirstByUser(AuthUser user);
-    boolean existsByUserAndExpireDateBefore(AuthUser user, Date before);
+interface PasswordResetRepository extends JpaRepository<PasswordReset, String> {
+    PasswordReset findFirstByToken(String token);
 }

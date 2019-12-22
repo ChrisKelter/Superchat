@@ -11,3 +11,5 @@ export const SERVER_URL = 'http://localhost:8080';
 export const GRAPHQL_ENDPOINT = SERVER_URL + '/graphql';
 
 export const DEFAULT_PROFILE_IMG = 'assets/default_profile.png';
+
+export const RECAPTCHA_SITE_KEY = '6LdJmsgUAAAAAF2Kz8h-_XWFpKu9xmivtjl7x_Tn';

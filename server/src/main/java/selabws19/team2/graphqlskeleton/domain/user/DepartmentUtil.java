@@ -6,6 +6,11 @@ import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+/**
+ * Util for accessing and manipulating {@link Department}
+ * @author Christopher Kelter
+ * @version 1.1
+ */
 @Component
 class DepartmentUtil {
     private final Logger logger = LoggerFactory.getLogger(DepartmentUtil.class);
@@ -15,10 +20,9 @@ class DepartmentUtil {
         this.departmentRepository = departmentRepository;
     }
 
-
     /**
      * Retrieves a List of Departments
-     * @return List<Department>
+     * @return List of {@link Department}
      */
     public List<Department> loadAll() {
         return departmentRepository.findAll();
@@ -38,12 +42,13 @@ class DepartmentUtil {
         else {
             Department newDepartment = new Department();
             newDepartment.setName(department.getName());
+            logger.info("new department with name '{}' has been created", newDepartment.getName());
             return save(newDepartment);
         }
     }
 
     /**
-     * Saves department
+     * Save a {@link Department}
      * @param department to save
      * @return Department
      */
@@ -54,14 +59,14 @@ class DepartmentUtil {
     /**
      * Checks if department with name exists
      * @param department to check if exists
-     * @return boolean
+     * @return true if department with name exists
      */
     public boolean exists(Department department) {
         return departmentRepository.existsByName(department.getName());
     }
 
     /**
-     * Deletes the given department if it is not assigned a single user
+     * Deletes the given department if it is not assigned to a single user
      * @param dep to delete
      */
     public void delete(Department dep) {
