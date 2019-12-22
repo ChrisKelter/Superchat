@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { Observable } from 'rxjs';
 import { map, shareReplay } from 'rxjs/operators';
@@ -13,7 +13,7 @@ import {DEFAULT_PROFILE_IMG, SERVER_URL} from '../app.config';
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.css']
 })
-export class MenuComponent implements OnInit {
+export class MenuComponent implements OnInit, OnDestroy {
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -24,6 +24,7 @@ export class MenuComponent implements OnInit {
 
   currentUser: User;
   avatar = DEFAULT_PROFILE_IMG;
+  subscription;
 
   constructor(
     private breakpointObserver: BreakpointObserver,
@@ -31,10 +32,22 @@ export class MenuComponent implements OnInit {
     private userService: UserService,
     private router: Router
   ) {
+    // if own userData has been changed load new userData
+    this.subscription = this.userService.getUpdatedUser().subscribe(() => {
+        this.loadCurrentUser();
+      });
   }
 
   ngOnInit() {
     this.addStyleForMenu();
+    this.loadCurrentUser();
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  private loadCurrentUser() {
     this.userService.getCurrentUser().subscribe(res => {
       this.currentUser = res;
       if (this.currentUser.avatar) {
