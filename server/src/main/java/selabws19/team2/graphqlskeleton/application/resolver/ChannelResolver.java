@@ -49,6 +49,18 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         return channelService.invite(channelId, usernames);
     }
 
+    public boolean unInviteUsers(int channelId, Set<UserDTO> usernames) {
+        return channelService.unInvite(channelId, usernames);
+    }
+
+    public boolean addModerators(int channelId, Set<UserDTO> usernames) {
+        return channelService.addModerators(channelId, usernames);
+    }
+
+    public boolean removeModerators(int channelId, Set<UserDTO> usernames) {
+        return channelService.removeModerators(channelId, usernames);
+    }
+
     public Set<ChannelDTO> invitations(){
         return channelService.invitations();
     }

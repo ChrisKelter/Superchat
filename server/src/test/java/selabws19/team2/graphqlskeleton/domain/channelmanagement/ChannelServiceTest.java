@@ -13,6 +13,7 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -172,6 +173,25 @@ class ChannelServiceTest {
 
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void unInvite() {
+        ChannelDTO newChannel = new ChannelDTO();
+        newChannel.setName("Cool new Channel");
+        newChannel.setIsPublic(false);
+        ChannelDTO savedChannel = channelService.create(newChannel);
+        UserDTO toInvite = userService.loadAll().get(4);
+        int channelId = savedChannel.getId();
+        channelService.invite(channelId, Collections.singleton(toInvite));
+
+        boolean unInvited = channelService.unInvite(channelId, Collections.singleton(toInvite));
+        assertTrue(unInvited);
+
+        ChannelDTO updatedChannel = channelService.load(channelId);
+        assertFalse(updatedChannel.getInvited().contains(toInvite));
+
+    }
+
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
     void addSubChannel() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -185,4 +205,57 @@ class ChannelServiceTest {
         assertEquals(1, channelWithSub.getSubChannels().size());
         assertTrue(channelWithSub.getSubChannels().stream().anyMatch(subChannelDTO -> subChannelDTO.getName().equals(subchannelName)));
     }
+
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void addModerators() {
+        ChannelDTO newChannel = new ChannelDTO();
+        newChannel.setName("Cool new Channel");
+        newChannel.setIsPublic(false);
+        ChannelDTO savedChannel = channelService.create(newChannel);
+        int channelId = savedChannel.getId();
+
+        Set<UserDTO> toAdd = new HashSet<>(userService.loadAll().subList(0,6));
+
+
+        boolean moderatorsAdded = channelService.addModerators(channelId, toAdd);
+
+        assertTrue(moderatorsAdded);
+
+        assertTrue(channelService.load(channelId).getModerators().containsAll(toAdd));
+    }
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void removeAllModerators() {
+        ChannelDTO newChannel = new ChannelDTO();
+        newChannel.setName("Cool new Channel");
+        newChannel.setIsPublic(false);
+        ChannelDTO savedChannel = channelService.create(newChannel);
+        int channelId = savedChannel.getId();
+
+        Set<UserDTO> allModerators = channelService.load(channelId).getModerators();
+
+        boolean allRemoved = channelService.removeModerators(channelId, allModerators);
+
+        assertFalse(allRemoved);
+        assertFalse(channelService.load(channelId).getModerators().isEmpty());
+    }
+
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void removeModerator() {
+        ChannelDTO newChannel = new ChannelDTO();
+        newChannel.setName("Cool new Channel");
+        newChannel.setIsPublic(false);
+        ChannelDTO savedChannel = channelService.create(newChannel);
+        int channelId = savedChannel.getId();
+
+        UserDTO user = userService.loadAll().get(3);
+        channelService.addModerators(channelId, Collections.singleton(user));
+
+        boolean removedModerators = channelService.removeModerators(channelId, Collections.singleton(user));
+        assertTrue(removedModerators);
+        assertFalse(channelService.load(channelId).getModerators().contains(user));
+    }
+
 }

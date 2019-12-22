@@ -9,6 +9,7 @@ import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.io.Serializable;
+import java.util.Collections;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -115,7 +116,7 @@ public class ChannelService implements Serializable {
             return null;
         }
         try {
-            channel.addModerator(creator);
+            channel.addModerators(Collections.singleton(creator));
             channel.setCreator(creator);
             channel.addUser(creator);
             Channel savedChannel = repository.save(channel);
@@ -278,6 +279,120 @@ public class ChannelService implements Serializable {
             return false;
         }
     }
+
+    /**
+     * Removes users with given usernames from invitations to a channel with given id
+     * Fails if current user is not a moderator of this channel
+     *
+     * @param id           channel id where users get invited to
+     * @param unInvitedUsers users to invite
+     * @return true if successfully invited
+     */
+    public boolean unInvite(int id, Set<UserDTO> unInvitedUsers) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to uninvite from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = optional.get();
+
+        if (!channel.isModerator(currentUser)) {
+            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            Set<MessagingUser> unInvited = channelFactory.userFactory.createDomainSet(unInvitedUsers);
+            if (!channel.unInvite(unInvited)) {
+                logger.warn("'{}' tried to uninvite from channel with id '{}' but no new user was removed", currentUser.getUsername(), id);
+                return false;
+            }
+            Channel saved = repository.save(channel);
+            Set<MessagingUser> invited = saved.getInvited();
+            unInvited.removeAll(invited);
+            unInvited.forEach(user ->
+                    logger.info("'{}' uninvited {} from channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+    }
+
+
+
+    public boolean addModerators(int id, Set<UserDTO> moderators) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to add moderators to channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = optional.get();
+
+        if (!channel.isModerator(currentUser)) {
+            logger.warn("'{}' tried to add moderators to channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            Set<MessagingUser> moderatorUsers = channelFactory.userFactory.createDomainSet(moderators);
+            if (!channel.addModerators(moderatorUsers)) {
+                logger.warn("'{}' tried to add moderator to channel with id '{}' but no new user was added", currentUser.getUsername(), id);
+                return false;
+            }
+            Channel saved = repository.save(channel);
+            Set<MessagingUser> savedModerators = saved.getModerators();
+            moderatorUsers.retainAll(savedModerators);
+            moderatorUsers.forEach(user ->
+                    logger.info("'{}' added {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+    }
+
+
+    public boolean removeModerators(int id, Set<UserDTO> moderators) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to remove moderators from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = optional.get();
+
+        if (!channel.isModerator(currentUser)) {
+            logger.warn("'{}' tried to remove moderators from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            Set<MessagingUser> moderatorUsers = channelFactory.userFactory.createDomainSet(moderators);
+            if (!channel.removeModerators(moderatorUsers)) {
+                logger.warn("'{}' tried to remove all moderators from channel with id '{}'", currentUser.getUsername(), id);
+                return false;
+            }
+            Channel saved = repository.save(channel);
+            Set<MessagingUser> savedModerators = saved.getModerators();
+            moderatorUsers.removeAll(savedModerators);
+            moderatorUsers.forEach(user ->
+                    logger.info("'{}' removed {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+    }
+
+
+
+
 
     /**
      * Creates a SubChannel in a given Channel

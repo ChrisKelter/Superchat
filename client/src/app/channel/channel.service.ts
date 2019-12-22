@@ -4,28 +4,38 @@ import {Observable} from 'rxjs';
 import {Channel, Message} from './Channel';
 import {map} from 'rxjs/operators';
 import {
+  addModerators,
+  AddModerators,
   addSubChannel,
   AddSubChannel,
   AllChannels,
+  AllMessagesFromChannel,
   ChannelById,
   CreateChannel,
   createChannel,
+  createMessageForChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getChannelById, Invitation, invitations,
+  getAllMessagesFromChannel,
+  getChannelById,
+  Invitation,
+  invitations,
   InvitationSubscription,
   invitationSubscription,
   InviteUsers,
   inviteUsers,
   JoinChannel,
   joinMutation,
+  MessageForChannel,
+  MessageSubscription,
+  messageSubscription,
+  removeModerators,
+  RemoveModerators,
+  unInviteUsers,
+  UnInviteUsers,
   updateChannel,
   UpdateChannel,
-  AllMessagesFromChannel,
-  getAllMessagesFromChannel,
-  MessageForChannel,
-  createMessageForChannel, MessageSubscription, messageSubscription,
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -97,6 +107,33 @@ export class ChannelService {
       variables: {channelId, users}
     }).pipe(
       map(result => result.data.inviteUsers)
+    );
+  }
+
+  public unInvite(channelId, users: User[]) {
+    return this.apollo.mutate<UnInviteUsers>({
+      mutation: unInviteUsers,
+      variables: {channelId, users}
+    }).pipe(
+      map(result => result.data.unInviteUsers)
+    );
+  }
+
+  public addModerators(channelId, users: User[]) {
+    return this.apollo.mutate<AddModerators>({
+      mutation: addModerators,
+      variables: {channelId, users}
+    }).pipe(
+      map(result => result.data.addModerators)
+    );
+  }
+
+  public removeModerators(channelId, users: User[]) {
+    return this.apollo.mutate<RemoveModerators>({
+      mutation: removeModerators,
+      variables: {channelId, users}
+    }).pipe(
+      map(result => result.data.removeModerators)
     );
   }
 
