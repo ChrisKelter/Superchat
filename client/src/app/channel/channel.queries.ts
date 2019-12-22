@@ -105,6 +105,16 @@ export const unInviteUsers = gql`
   }
 `;
 
+export interface RemoveInvitation {
+  removeInvitation: boolean;
+}
+
+export const removeInvitation = gql`
+  mutation removeInvitation($channelId:ID!){
+    removeInvitation(channelId:$channelId)
+  }
+`;
+
 export interface AddModerators {
   addModerators: boolean;
 }

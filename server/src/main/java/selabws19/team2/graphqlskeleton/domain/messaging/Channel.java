@@ -89,13 +89,19 @@ class Channel extends AbstractChannel {
 
     public boolean removeUsers(Set<MessagingUser> usersToRemove) {
         Set<MessagingUser> currentUsers = new HashSet<>(users);
-        usersToRemove.retainAll(users);
+        Set<MessagingUser> currentModerators = new HashSet<>(moderators);
+        currentModerators.removeAll(usersToRemove);
 
-        if(removeModerators(usersToRemove)){
-            return currentUsers.removeAll(usersToRemove);
-        }else{
+        if (currentModerators.isEmpty()) {
             return false;
         }
+        boolean removed = currentUsers.removeAll(usersToRemove);
+
+        if (removed) {
+            this.users = currentUsers;
+            this.moderators = currentModerators;
+        }
+        return removed;
     }
 
     public boolean addUser(MessagingUser creator) {

@@ -30,6 +30,8 @@ import {
   MessageForChannel,
   MessageSubscription,
   messageSubscription,
+  RemoveInvitation,
+  removeInvitation,
   removeModerators,
   RemoveModerators,
   RemoveUsers,
@@ -123,6 +125,15 @@ export class ChannelService {
     );
   }
 
+  removeInvitation(channelId) {
+    return this.apollo.mutate<RemoveInvitation>({
+      mutation: removeInvitation,
+      variables: {channelId}
+    }).pipe(
+      map(result => result.data.removeInvitation)
+    );
+  }
+
   public addModerators(channelId, users: User[]) {
     users = this.onlyUsername(users);
     return this.apollo.mutate<AddModerators>({
@@ -188,6 +199,7 @@ export class ChannelService {
     }));
   }
 
+
   addSubChannel(channelId: number, name: string) {
     return this.apollo.mutate<AddSubChannel>({
       mutation: addSubChannel,
@@ -205,7 +217,5 @@ export class ChannelService {
       return user;
     });
   }
-
-
 }
 

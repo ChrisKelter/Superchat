@@ -290,15 +290,12 @@ public class ChannelService implements Serializable {
      */
     public boolean unInvite(int id, Set<UserDTO> unInvitedUsers) {
         MessagingUser currentUser = AuthUtil.currentUser();
-
         Optional<Channel> optional = repository.findById(id);
         if (!optional.isPresent()) {
             logger.warn("'{}' tried to uninvite from channel that doesn't exist '{}'", currentUser.getUsername(), id);
             return false;
         }
-
         Channel channel = optional.get();
-
         if (!channel.isModerator(currentUser)) {
             logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
@@ -321,6 +318,23 @@ public class ChannelService implements Serializable {
         }
     }
 
+    public boolean removeInvitation(int id) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to uninvite from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        Channel channel = optional.get();
+        boolean removed= channel.unInvite(Collections.singleton(currentUser));
+        if(removed){
+            repository.save(channel);
+            logger.info("{} removed his invitation to channel {}", currentUser.getUsername(), channel.id);
+        }else {
+            logger.warn("{} tried to remove his invitation to channel {}", currentUser.getUsername(), channel.id);
+        }
+        return removed;
+    }
 
     public boolean addModerators(int id, Set<UserDTO> moderators) {
         MessagingUser currentUser = AuthUtil.currentUser();
@@ -384,7 +398,7 @@ public class ChannelService implements Serializable {
                     logger.info("'{}' removed {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
             return true;
         } catch (AccessDeniedException e) {
-            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            logger.warn("'{}' tried to remove moderator from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
     }
@@ -415,10 +429,10 @@ public class ChannelService implements Serializable {
             Set<MessagingUser> savedModerators = saved.getModerators();
             usersToRemove.removeAll(savedModerators);
             usersToRemove.forEach(user ->
-                    logger.info("'{}' removed {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+                    logger.info("'{}' removed {} as user from channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
             return true;
         } catch (AccessDeniedException e) {
-            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            logger.warn("'{}' tried to remove user from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
 
