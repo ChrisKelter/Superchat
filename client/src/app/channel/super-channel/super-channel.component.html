@@ -21,8 +21,17 @@
               {{channel.moderators.length}} Moderators
             </mat-panel-title>
           </mat-expansion-panel-header>
+          <button mat-raised-button color="primary" (click)="addModerator()">
+            <mat-icon>person_add</mat-icon>
+            Add Moderator
+          </button>
           <mat-list>
-            <mat-list-item *ngFor="let user of channel.moderators">{{user.firstName}} {{user.lastName}}</mat-list-item>
+            <mat-list-item *ngFor="let user of channel.moderators">
+              <button mat-icon-button>
+                <mat-icon (click)="removeModerator(user)">cancel</mat-icon>
+              </button>
+              {{user.firstName}} {{user.lastName}}
+            </mat-list-item>
           </mat-list>
         </mat-expansion-panel>
 
@@ -37,7 +46,12 @@
             Invite User
           </button>
           <mat-list>
-            <mat-list-item *ngFor="let user of channel.invited">{{user.firstName}} {{user.lastName}}</mat-list-item>
+            <mat-list-item *ngFor="let user of channel.invited">
+              <button mat-icon-button>
+                <mat-icon (click)="unInvite(user)">cancel</mat-icon>
+              </button>
+              {{user.firstName}} {{user.lastName}}
+            </mat-list-item>
           </mat-list>
         </mat-expansion-panel>
 

@@ -25,6 +25,9 @@ type Mutation {
     deleteChannel(id:ID):Boolean
     testMultiFilesUpload(files: [Upload!]!): Boolean
     inviteUsers(channelId:ID!, users:[UserInput]):Boolean
+    unInviteUsers(channelId:ID!, users:[UserInput]):Boolean
+    addModerators(channelId:ID!, users:[UserInput]):Boolean
+    removeModerators(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
     createMessage(input:MessageInput, id:ID):Message
     addSubChannel(channelId:ID!,name:String):Channel
