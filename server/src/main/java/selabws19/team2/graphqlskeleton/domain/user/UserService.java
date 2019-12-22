@@ -203,12 +203,31 @@ public class UserService {
     public boolean updatePassword(String username, String password) {
         try {
             userUtil.updatePassword(username, passwordEncoder.encode(password));
+            logger.info("updated password of '{}'", username);
             return true;
         } catch (Exception e) {
             logger.error("Not authorised to reset password");
             return false;
         }
 
+    }
+
+    /**
+     * Updates the password of the currently logged in {@link User}
+     * the password will be overwritten if the oldPassword matches with the currently saved password
+     * @param oldPassword of current {@link User} to check
+     * @param newPassword to set
+     * @return true if password updated successfully
+     */
+    public boolean updatePasswordOfCurrentUser(String oldPassword, String newPassword) {
+        UserDTO current = authenticationService.loadAuthenticatedUser();
+        if (passwordEncoder.matches(oldPassword, current.getPassword())) {
+            return updatePassword(current.getUsername(), passwordEncoder.encode(newPassword));
+        }
+
+        else {
+            return false;
+        }
     }
 
     /**

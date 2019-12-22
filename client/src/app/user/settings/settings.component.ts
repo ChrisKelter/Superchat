@@ -125,7 +125,18 @@ export class SettingsComponent implements OnInit {
   }
 
   updatePassword(): void {
-
+    this.passwordForm.disable();
+    const newPassword = this.passwordForm.get('newPassword').value;
+    const oldPassword = this.passwordForm.get('oldPassword').value;
+    this.userService.updatePassword(oldPassword, newPassword).subscribe(res => {
+      if (res) {
+        this.snackBar.open('Password successfully updated', '', this.snackBackConfig);
+      } else {
+        this.snackBar.open('Failed to update password', '', this.snackBackConfig);
+      }
+      this.passwordForm.reset();
+      this.passwordForm.enable();
+    });
   }
 
   passwordValidator(form: FormGroup) {

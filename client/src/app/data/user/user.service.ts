@@ -13,7 +13,7 @@ import {
   createUser,
   CreateUser,
   deleteUser,
-  DeleteUser,
+  DeleteUser, UpdatePassword,
   updateUser,
   UpdateUser,
   userByName,
@@ -147,6 +147,15 @@ export class UserService {
           return Object.assign([new Department()], result.data.allDepartments);
         })
       );
+  }
+
+  updatePassword(oldPassword: string, newPassword: string): Observable<boolean> {
+    return this.apollo.mutate<UpdatePassword>({
+      mutation: updateUser,
+      variables: {oldPassword, newPassword}
+    }).pipe(map(res => {
+      return res.data.updatePassword;
+    }));
   }
 
   getUpdatedUser(): Observable<string> {

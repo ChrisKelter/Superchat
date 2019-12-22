@@ -31,6 +31,7 @@ type Mutation {
     initResetPassword(username:String, captchaToken:String):Boolean
     resetPasswordTokenExists(token:String): Boolean
     resetPassword(password: String, token: String): Boolean
+    updatePassword(oldPassword: String, newPassword: String): Boolean
 }
 
 type Subscription{

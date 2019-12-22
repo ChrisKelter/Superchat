@@ -138,3 +138,13 @@ export const allDepartments = gql`
         }
       }
     `;
+
+export const updatePassword = gql`
+      mutation updatePassword($oldPassword:String!, $newPassword:String!){
+        updatePassword(oldPassword: $oldPassword, newPassword:$newPassword)
+      }
+    `;
+
+export interface UpdatePassword {
+  updatePassword: boolean;
+}
