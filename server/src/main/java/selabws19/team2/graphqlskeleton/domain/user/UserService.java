@@ -222,7 +222,7 @@ public class UserService {
     public boolean updatePasswordOfCurrentUser(String oldPassword, String newPassword) {
         UserDTO current = authenticationService.loadAuthenticatedUser();
         if (passwordEncoder.matches(oldPassword, current.getPassword())) {
-            return updatePassword(current.getUsername(), passwordEncoder.encode(newPassword));
+            return updatePassword(current.getUsername(), newPassword);
         }
 
         else {
