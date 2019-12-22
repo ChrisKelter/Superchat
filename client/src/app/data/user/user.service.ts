@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Apollo} from 'apollo-angular';
-import {Observable} from 'rxjs';
+import {Observable, Subject} from 'rxjs';
 import {User} from './user';
 import {map} from 'rxjs/operators';
 import {
@@ -13,7 +13,7 @@ import {
   createUser,
   CreateUser,
   deleteUser,
-  DeleteUser,
+  DeleteUser, updatePassword, UpdatePassword,
   updateUser,
   UpdateUser,
   userByName,
@@ -30,6 +30,7 @@ import {Department} from './department';
   providedIn: 'root'
 })
 export class UserService {
+  private updatedUser = new Subject<string>();
 
   constructor(private apollo: Apollo) {
   }
@@ -108,7 +109,6 @@ export class UserService {
    * @return Observable<User>
    */
   public editUser(user: User, avatar: File) {
-    console.log(avatar);
     return this.apollo
       .mutate<UpdateUser>({
         mutation: updateUser,
@@ -147,5 +147,22 @@ export class UserService {
           return Object.assign([new Department()], result.data.allDepartments);
         })
       );
+  }
+
+  updatePassword(oldPassword: string, newPassword: string): Observable<boolean> {
+    return this.apollo.mutate<UpdatePassword>({
+      mutation: updatePassword,
+      variables: {oldPassword, newPassword}
+    }).pipe(map(res => {
+      return res.data.updatePassword;
+    }));
+  }
+
+  getUpdatedUser(): Observable<string> {
+    return this.updatedUser.asObservable();
+  }
+
+  setUpdatedUser(message: string) {
+    this.updatedUser.next(message);
   }
 }

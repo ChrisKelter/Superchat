@@ -29,3 +29,33 @@ export const refreshAccessToken = gql`
       }
     `;
 
+export const initPasswordReset = gql`
+  mutation initResetPassword($username:String!, $captchaToken:String!) {
+    initResetPassword(username: $username, captchaToken: $captchaToken)
+  }
+`;
+
+export interface InitPasswordReset {
+  initResetPassword: boolean;
+}
+
+export const resetPasswordTokenExists = gql`
+  mutation resetPasswordTokenExists($token:String!) {
+    resetPasswordTokenExists(token: $token)
+  }
+`;
+
+export interface ResetPasswordTokenExists {
+  resetPasswordTokenExists: boolean;
+}
+
+export const resetPassword = gql`
+  mutation resetPassword($password:String, $token:String!) {
+    resetPassword(password: $password, token: $token)
+  }
+`;
+
+export interface ResetPassword {
+  resetPassword: boolean;
+}
+

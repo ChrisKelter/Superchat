@@ -31,17 +31,21 @@ public class EmailService {
      * Sends email with content of {@link Email#content} to address {@link Email#addressTo}  with subject
      * {@link Email#subject}
      * @param email to send
-     * @throws MessagingException
      */
     public void send(Email email) throws MessagingException {
-        MimeMessage mimeMessage = emailSender.createMimeMessage();
-        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, false, "utf-8");
-        mimeMessage.setContent(email.getContent(), "text/html; charset=UTF-8");
-        helper.setTo(email.getAddressTo());
-        helper.setSubject(email.getSubject());
-        helper.setFrom(mailFrom);
+        try {
+            MimeMessage mimeMessage = emailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, false, "utf-8");
+            mimeMessage.setContent(email.getContent(), "text/html; charset=UTF-8");
+            helper.setTo(email.getAddressTo());
+            helper.setSubject(email.getSubject());
+            helper.setFrom(mailFrom);
 
-        emailSender.send(mimeMessage);
-        logger.info("send email to '{}'", email.getAddressTo());
+            emailSender.send(mimeMessage);
+            logger.info("send email to '{}'", email.getAddressTo());
+        } catch (MessagingException e) {
+            logger.error("faild to send email to '{}'", email.getAddressTo());
+            throw new MessagingException(e.getMessage());
+        }
     }
 }

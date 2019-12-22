@@ -2,7 +2,7 @@ package selabws19.team2.graphqlskeleton.domain.authentication;
 
 import org.apache.commons.codec.binary.Base64;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
@@ -10,7 +10,12 @@ import java.util.Date;
 import java.util.GregorianCalendar;
 import java.util.Random;
 
-@Service
+/**
+ * Util for accessing and manipulating {@link PasswordReset}
+ * @author Christopher Kelter
+ * @version 1.0
+ */
+@Component
 class PasswordResetUtil {
     private final PasswordResetRepository passwordResetRepository;
 
@@ -24,16 +29,57 @@ class PasswordResetUtil {
     @Value("${auth.resettoken.length}")
     private int resetTokenLength;
 
+    /**
+     * Retrieves a {@link PasswordReset} identified by its token
+     * @param token of {@link PasswordReset}
+     * @return {@link PasswordReset}
+     */
+    public PasswordReset load(String token) {
+        return passwordResetRepository.findFirstByToken(token);
+    }
+
+    /**
+     * Generates a new {@link PasswordReset} of the given user
+     * @param authUser for which the {@link PasswordReset} will be created
+     * @return generated and saved  {@link PasswordReset}
+     */
     public PasswordReset generatePasswordReset(AuthUser authUser) {
         Date expireDate = getExpireDate();
         String token = generateToken(authUser, expireDate);
 
-        PasswordReset passwordResetDomain = new PasswordReset();
-        passwordResetDomain.setUser(authUser);
-        passwordResetDomain.setResetToken(token);
-        passwordResetDomain.setExpireDate(expireDate);
+        PasswordReset passwordReset = new PasswordReset();
+        passwordReset.setUser(authUser);
+        passwordReset.setToken(token);
+        passwordReset.setExpireDate(expireDate);
 
-        return passwordResetRepository.save(passwordResetDomain);
+        return save(passwordReset);
+    }
+
+    /**
+     * Saves {@link PasswordReset} permanently in the database
+     * @param passwordReset to save
+     * @return saved {@link PasswordReset}
+     */
+    public PasswordReset save(PasswordReset passwordReset) {
+        return passwordResetRepository.save(passwordReset);
+    }
+
+    /**
+     * checks if the {@link PasswordReset} has been expired
+     * @param passwordReset to check
+     * @return true if {@link PasswordReset} has been expired
+     */
+    public boolean expired(PasswordReset passwordReset) {
+        return passwordReset.getExpireDate().before(new Date());
+    }
+
+    /**
+     * Deletes given permanently
+     * {@link PasswordReset}
+     * @param passwordReset to delete
+     */
+    public void delete(PasswordReset passwordReset) {
+        passwordResetRepository.delete(passwordReset);
     }
 
     /**

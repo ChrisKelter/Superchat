@@ -4,7 +4,15 @@ import {Apollo} from 'apollo-angular';
 import {AuthData} from './AuthData';
 import {map} from 'rxjs/operators';
 import {Observable} from 'rxjs';
-import {Login, login, RefreshAccessToken, refreshAccessToken} from './auth.queries';
+import {
+  initPasswordReset,
+  InitPasswordReset,
+  Login,
+  login, resetPasswordTokenExists,
+  ResetPasswordTokenExists,
+  RefreshAccessToken,
+  refreshAccessToken, ResetPassword, resetPassword
+} from './auth.queries';
 import {UserRole} from '../data/user/user';
 import {ACCESS_TOKEN, REFRESH_TOKEN} from '../app.config';
 import {AuthStorageService} from './auth-storage.service';
@@ -135,6 +143,33 @@ export class AuthService {
         AuthStorageService.setAccessToken(authData.accessToken);  // save new JWT access token
       }
       return authData;
+    }));
+  }
+
+  public initResetPassword(username: string, captchaToken: string): Observable<boolean> {
+    return this.apollo.mutate<InitPasswordReset>({
+      mutation: initPasswordReset,
+      variables: {username, captchaToken}
+    }).pipe(map(res => {
+      return res.data.initResetPassword;
+    }));
+  }
+
+  public passwordRestTokenExists(token: string): Observable<boolean> {
+    return this.apollo.mutate<ResetPasswordTokenExists>({
+      mutation: resetPasswordTokenExists,
+      variables: {token}
+    }).pipe(map(res => {
+      return res.data.resetPasswordTokenExists;
+    }));
+  }
+
+  public resetPassword(password: string, token: string): Observable<boolean> {
+    return this.apollo.mutate<ResetPassword>({
+      mutation: resetPassword,
+      variables: {password, token}
+    }).pipe(map(res => {
+      return res.data.resetPassword;
     }));
   }
 

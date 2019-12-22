@@ -11,6 +11,7 @@ import java.util.Set;
 /**
  * Entity representing users.
  * @author Christopher Kelter
+ * @version 1.1
  */
 @Entity
 @SQLDelete(sql = "UPDATE DEPARTMENT SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)

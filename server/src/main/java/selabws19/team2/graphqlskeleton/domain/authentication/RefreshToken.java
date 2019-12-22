@@ -6,22 +6,18 @@ import java.util.Date;
 /**
  * Entity representing RefreshTokens
  * @author Christopher Kelter
+ * @version 1.1
  */
 @Entity
 class RefreshToken {
-    @GeneratedValue
     @Id
-    private int id;
-
-    @OneToOne(cascade = CascadeType.REMOVE)
-    private AuthUser user;
     private String token;
+
+    @OneToOne
+    private AuthUser user;
+
     @Temporal(TemporalType.TIMESTAMP)
     private Date expireDate;
-
-    public int getId() {
-        return id;
-    }
 
     public AuthUser getUser() {
         return user;

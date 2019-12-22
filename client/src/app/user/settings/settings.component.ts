@@ -21,6 +21,9 @@ export class SettingsComponent implements OnInit {
   currentUser: User;
   allDepartments: Department[] = [];
   filteredDepartments: Observable<Department[]>;
+  snackBackConfig = {
+    duration: 5000
+  };
 
   constructor(
     private formBuilder: FormBuilder,
@@ -59,12 +62,16 @@ export class SettingsComponent implements OnInit {
 
   private loadUserData() {
     this.userService.getCurrentUser().subscribe(data => {
-      this.currentUser = data;
-      this.userDataForm.patchValue(this.currentUser);
-      this.userDataForm.get('department_str').setValue(this.currentUser.department.name);
-      this.userDataForm.get('avatar').setValue(undefined);
-      this.updatedPWResult = null;
+      this.setCurrentUser(data);
     });
+  }
+
+  private setCurrentUser(user: User) {
+    this.currentUser = user;
+    this.userDataForm.patchValue(this.currentUser);
+    this.userDataForm.get('department_str').setValue(this.currentUser.department.name);
+    this.userDataForm.get('avatar').setValue(undefined);
+    this.updatedPWResult = null;
   }
 
   private loadDepartments() {
@@ -104,11 +111,32 @@ export class SettingsComponent implements OnInit {
       updateUser.office  = this.userDataForm.get('office').value;
       updateUser.phone = this.userDataForm.get('phone').value;
       updateUser.department = this.getDepartmentByName(this.userDataForm.get('department_str').value);
+      updateUser.avatar = undefined;
       const avatar = this.getFile(this.userDataForm.get('avatar').value);
+      this.userService.editUser(updateUser, avatar).subscribe(res => {
+          if (res) {
+            this.snackBar.open('User data successfully updated', '', this.snackBackConfig);
+            this.setCurrentUser(res);
+            this.userService.setUpdatedUser('updated own avatar');  // send msg to menu component to load new avatar
+          } else {
+            this.setCurrentUser(this.currentUser);  // reset form
+          }
+      });
   }
 
   updatePassword(): void {
-
+    this.passwordForm.disable();
+    const newPassword = this.passwordForm.get('newPassword').value;
+    const oldPassword = this.passwordForm.get('oldPassword').value;
+    this.userService.updatePassword(oldPassword, newPassword).subscribe(res => {
+      if (res) {
+        this.snackBar.open('Password successfully updated', '', this.snackBackConfig);
+      } else {
+        this.snackBar.open('Failed to update password', '', this.snackBackConfig);
+      }
+      this.passwordForm.reset();
+      this.passwordForm.enable();
+    });
   }
 
   passwordValidator(form: FormGroup) {
