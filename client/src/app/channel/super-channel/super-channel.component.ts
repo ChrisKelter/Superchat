@@ -100,6 +100,32 @@ export class SuperChannelComponent implements OnInit {
     });
   }
 
+  removeUser(toRemove: User) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '500px';
+    dialogConfig.maxHeight = '600px';
+    dialogConfig.data = {
+      title: 'Remove',
+      message: 'Do you want to remove the User  \'' + toRemove.username + '\'?',
+      confirm: 'YES',
+      cancel: 'NO'
+    };
+
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, dialogConfig);
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (confirmed) {
+        this.channelService.removeUsers(this.channel.id, [toRemove]).subscribe(removed => {
+          if (removed) {
+            console.log('Removed successfully');
+            this.loadChannel();
+          } else {
+            console.log('Could not remove');
+          }
+        });
+      }
+    });
+  }
+
   addSubChannel() {
     this.dialogConfig.data = {name: ""};
     const dialogRef: MatDialogRef<SubChannelDialogComponent, string> = this.dialog.open(SubChannelDialogComponent, this.dialogConfig);
@@ -112,4 +138,6 @@ export class SuperChannelComponent implements OnInit {
       }
     });
   }
+
+
 }

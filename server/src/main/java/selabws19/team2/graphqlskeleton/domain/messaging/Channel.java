@@ -71,6 +71,7 @@ class Channel extends AbstractChannel {
     }
 
     public boolean addModerators(Set<MessagingUser> moderatorUsers) {
+        moderatorUsers.retainAll(this.users);
         return moderators.addAll(moderatorUsers);
     }
 
@@ -83,6 +84,17 @@ class Channel extends AbstractChannel {
         } else {
             moderators = currentModerators;
             return true;
+        }
+    }
+
+    public boolean removeUsers(Set<MessagingUser> usersToRemove) {
+        Set<MessagingUser> currentUsers = new HashSet<>(users);
+        usersToRemove.retainAll(users);
+
+        if(removeModerators(usersToRemove)){
+            return currentUsers.removeAll(usersToRemove);
+        }else{
+            return false;
         }
     }
 

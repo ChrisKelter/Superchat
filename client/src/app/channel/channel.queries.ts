@@ -125,6 +125,16 @@ export const removeModerators = gql`
   }
 `;
 
+export interface RemoveUsers {
+  removeUsers: boolean;
+}
+
+export const removeUsers = gql`
+  mutation removeUsers($channelId:ID!,$users:[UserInput]){
+    removeUsers(channelId:$channelId, users:$users)
+  }
+`;
+
 export interface Invitation {
   invitations: Channel[]
 }

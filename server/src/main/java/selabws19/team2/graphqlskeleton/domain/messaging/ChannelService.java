@@ -37,7 +37,7 @@ public class ChannelService implements Serializable {
      *
      * @return Set of invited channels
      */
-    @PreAuthorize("hasAuthority('USER')")
+    @PreAuthorize("isAuthenticated()")
     public Set<ChannelDTO> invitations() {
         MessagingUser user = AuthUtil.currentUser();
         logger.info("Getting invitations of {}", user.getUsername());
@@ -116,9 +116,9 @@ public class ChannelService implements Serializable {
             return null;
         }
         try {
-            channel.addModerators(Collections.singleton(creator));
             channel.setCreator(creator);
             channel.addUser(creator);
+            channel.addModerators(Collections.singleton(creator));
             Channel savedChannel = repository.save(channel);
             logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
             return channelFactory.createDTO(savedChannel);
@@ -284,7 +284,7 @@ public class ChannelService implements Serializable {
      * Removes users with given usernames from invitations to a channel with given id
      * Fails if current user is not a moderator of this channel
      *
-     * @param id           channel id where users get invited to
+     * @param id             channel id where users get invited to
      * @param unInvitedUsers users to invite
      * @return true if successfully invited
      */
@@ -320,7 +320,6 @@ public class ChannelService implements Serializable {
             return false;
         }
     }
-
 
 
     public boolean addModerators(int id, Set<UserDTO> moderators) {
@@ -391,7 +390,40 @@ public class ChannelService implements Serializable {
     }
 
 
+    public boolean removeUsers(int id, Set<UserDTO> toRemove) {
+        MessagingUser currentUser = AuthUtil.currentUser();
 
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to remove users from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = optional.get();
+
+        if (!(channel.isModerator(currentUser)) && !(toRemove.size() == 1 && toRemove.iterator().next().username.equals(currentUser.getUsername()))) {
+            logger.warn("'{}' tried to remove users from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            Set<MessagingUser> usersToRemove = channelFactory.userFactory.createDomainSet(toRemove);
+            if (!channel.removeUsers(usersToRemove)) {
+                logger.warn("'{}' tried to remove all moderators from channel with id '{}'", currentUser.getUsername(), id);
+                return false;
+            }
+            Channel saved = repository.save(channel);
+            Set<MessagingUser> savedModerators = saved.getModerators();
+            usersToRemove.removeAll(savedModerators);
+            usersToRemove.forEach(user ->
+                    logger.info("'{}' removed {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+
+    }
 
 
     /**
@@ -413,4 +445,5 @@ public class ChannelService implements Serializable {
         channel.add(subChannel);
         return channelFactory.createDTO(repository.save(channel));
     }
+
 }
