@@ -64,6 +64,17 @@
 
   </div>
 
+  <div>
+    <h3>Tags</h3>
+    <mat-list>
+      <mat-list-item *ngFor="let tag of tags">
+        <p matLine>
+          <span> {{tag.name}} </span>
+        </p>
+      </mat-list-item>
+    </mat-list>
+  </div>
+
 </div>
 
 

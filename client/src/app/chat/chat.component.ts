@@ -5,6 +5,7 @@ import {MatSort, Sort} from '@angular/material/sort';
 import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
+import {Tag} from '../tags/Tag';
 
 @Component({
   selector: 'app-chat-component',
@@ -15,6 +16,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   messageText: string;
   chatData: Message[];
+  tags: Tag[];
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
@@ -33,6 +35,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   ngOnInit() {
     this.loadChannels();
+    this.loadAllTags();
   }
 
   ngOnChanges() {
@@ -89,6 +92,11 @@ export class ChatComponent implements OnInit, OnChanges {
     });
   }
 
+  private loadAllTags() {
+    this.channelService.getAllTags().subscribe(tags =>{
+      this.tags = tags;
+    });
+  }
 }
 
 function compare(a: number | string, b: number | string, isAsc: boolean) {

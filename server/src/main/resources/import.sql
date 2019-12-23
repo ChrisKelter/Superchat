@@ -30,3 +30,7 @@ insert into auth_user select username from user;
 insert into log (id, event, create_date, log_message, username) values (-1, 'LOGIN', '2020-01-01 00:00:10', 'logged in', 'admin');
 insert into log (id, event, create_date, log_message, username) values (-2, 'LOGIN', '2020-01-01 00:00:20', 'logged in', 'user1');
 insert into log (id, event, create_date, log_message, username) values (-3, 'LOGIN', '2020-01-01 00:00:30', 'logged in', 'user2');
+
+-- test tags
+insert into tag (id, name) values (-1, '#test')
+insert into tag (id, name) values (-2, '#purchasing')

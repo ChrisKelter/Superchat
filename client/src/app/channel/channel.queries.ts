@@ -1,5 +1,6 @@
 import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
+import {Tag} from "../tags/Tag";
 
 export interface AllChannels {
   allChannels: Channel[];
@@ -260,3 +261,14 @@ export const createMessageForChannel = gql`
   }
 `;
 
+export interface AllTags {
+  allTags: Tag[];
+}
+
+export const getAllTags = gql`
+    query allTags{
+        allTags{
+            name
+        }
+    }
+`;

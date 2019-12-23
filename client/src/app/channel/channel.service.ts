@@ -40,6 +40,10 @@ import {
   UnInviteUsers,
   updateChannel,
   UpdateChannel,
+  AllMessagesFromChannel,
+  getAllMessagesFromChannel,
+  MessageForChannel,
+  createMessageForChannel, MessageSubscription, messageSubscription, AllTags, getAllTags
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -206,7 +210,7 @@ export class ChannelService {
       variables: {channelId, name}
     }).pipe(map(result => {
       return result.data.addSubChannel;
-    }))
+    }));
   }
 
 
@@ -216,6 +220,12 @@ export class ChannelService {
       user.username = u.username;
       return user;
     });
+  }
+
+  public getAllTags() {
+    return this.apollo.query<AllTags>({
+      query: getAllTags,
+    }).pipe(map(result => result.data.allTags));
   }
 }
 
