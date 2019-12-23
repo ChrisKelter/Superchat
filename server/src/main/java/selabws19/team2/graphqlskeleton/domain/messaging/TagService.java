@@ -24,7 +24,9 @@ public class TagService implements Serializable {
         this.tagFactory = tagFactory;
     }
 
-    public Collection<Tag> getAllTags() { return tagRepository.findAll(); }
+    public Collection<TagDTO> getAllTags() {
+        return tagFactory.createDTOSet(tagRepository.findAll());
+    }
 
     @PreAuthorize("hasAuthority('USER')")
     public TagDTO create(TagDTO tagDTO){

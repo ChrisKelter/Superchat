@@ -37,6 +37,7 @@ type Mutation {
     resetPasswordTokenExists(token:String): Boolean
     resetPassword(password: String, token: String): Boolean
     updatePassword(oldPassword: String, newPassword: String): Boolean
+    createTag(input:TagInput):Tag
 }
 
 type Subscription{
@@ -76,6 +77,10 @@ input MessageInput {
 
 type Tag{
     id: ID
+    name: String
+}
+
+input TagInput {
     name: String
 }
 

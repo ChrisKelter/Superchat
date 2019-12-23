@@ -22,12 +22,14 @@ public class MessageService implements Serializable {
 
     private final MessageRepository messageRepository;
     private final ChannelRepository channelRepository;
+    private final TagRepository tagRepository;
     private final MessageFactory messageFactory;
 
-    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory) {
+    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository) {
         this.messageRepository = messageRepository;
         this.channelRepository = channelRepository;
         this.messageFactory = messageFactory;
+        this.tagRepository= tagRepository;
     }
 
     @PreAuthorize("hasAuthority('USER')")

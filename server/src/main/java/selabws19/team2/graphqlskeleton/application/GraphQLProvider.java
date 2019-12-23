@@ -13,7 +13,7 @@ import selabws19.team2.graphqlskeleton.application.resolver.AuthenticationResolv
 import selabws19.team2.graphqlskeleton.application.resolver.ChannelResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.TestResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
-import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
+import selabws19.team2.graphqlskeleton.application.resolver.TagResolver;
 import selabws19.team2.graphqlskeleton.domain.log.LogResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.MessageResolver;
 
