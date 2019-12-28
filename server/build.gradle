@@ -55,7 +55,7 @@ test {
 clover {
 	testIncludes = ['/test/**/*.java']
 
-	targetPercentage = '75%'
+	targetPercentage = '65%'
 
 	compiler {
 		encoding = 'UTF-8'
