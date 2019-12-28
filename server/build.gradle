@@ -86,7 +86,7 @@ clover {
 		filter = 'main,getters,setters'
 
 		columns {
-			coveredMethods format: 'longbar', min: '75'
+			coveredMethods format: 'longbar', min: '65'
 			coveredStatements format: '%'
 			coveredBranches format: 'raw'
 			totalPercentageCovered format: '%', scope: 'package'

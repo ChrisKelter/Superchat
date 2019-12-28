@@ -27,6 +27,11 @@ Alternatively, you can also start an *Angular* development server with `gradle c
 - The `Java Spring Boot GraphQL` application is a available at [http://localhost:8080/](http://localhost:8080/) and the entry point for the `GraphQL` requests is [http://localhost:8080/graphql](http://localhost:8080/graphql)
 - The `Angular` application is available at [http://localhost:8080/index.html](http://localhost:8080/index.html) and connects with Apollo for Angular to the `Spring Boot GraphQL` application. 
 
+## Test Coverage
+
+Use `gradle cloverGenerateReport` to generate a coverage report, which can be found at `./server/build/reports/clover/html/index.html`.
+
+Target coverage is set to 65%, therefore the gradle task might fail, while a report will still be created.
 
 # Technologien und Frameworks
 - **Buildprozess**: Gradle
