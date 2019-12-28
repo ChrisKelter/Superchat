@@ -26,6 +26,7 @@ public class UserService {
     private final StorageService storageService;
     private final DepartmentUtil departmentUtil;
     private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
     private AuthenticationService authenticationService;
 
     public UserService(
@@ -33,21 +34,24 @@ public class UserService {
             UserUtil userUtil,
             StorageService storageService,
             DepartmentUtil departmentUtil,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            UserRepository userRepository) {
         this.authenticationService = authenticationService;
         this.userUtil = userUtil;
         this.storageService = storageService;
         this.departmentUtil = departmentUtil;
         this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
     }
 
     /**
      * Loads {@link UserDTO} identified by its username
      * @param username of {@link UserDTO} to load
      * @return {@link UserDTO}
+     * TODO: Load users through UserUtil. Currently not working because of ChannelDTO bug. See issue #25.
      */
     public UserDTO load(String username) {
-        User user = userUtil.load(username);
+        User user = userRepository.findFirstByUsername(username);
         return UserFactory.createUserDTO(user);
     }
 
