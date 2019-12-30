@@ -6,6 +6,8 @@ import lombok.Setter;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.util.Date;
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -15,4 +17,5 @@ public class MessageDTO {
     private UserDTO creator;
     private String text;
     private Date timestamp;
+    private Set<TagDTO> tags=new HashSet<>();;
 }

@@ -1,10 +1,7 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-
+import javax.persistence.*;
+import java.util.Set;
 
 
 @Entity
@@ -15,6 +12,9 @@ public class Tag {
 
     private String name;
 
+
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    Set<Message> messages;
 
     public Long getId() {
         return id;

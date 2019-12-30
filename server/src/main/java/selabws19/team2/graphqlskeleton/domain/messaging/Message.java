@@ -8,6 +8,7 @@ import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.Set;
 
 /**
  * Represents a Message in the MessagingDomain
@@ -33,6 +34,10 @@ class Message {
     private Date timestamp;
 
     private MessagingUser creator;
+
+    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+    Set<Tag> tags;
+
 
     public boolean isCreator(MessagingUser user){return creator.equals(user);}
 
