@@ -66,8 +66,8 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage = new Message();
     newMessage.text = this.messageText;
     newTag.name = this.tagname;
-    //newMessage.tags = [];
-    //newMessage.tags[0] = newTag;
+    newMessage.tags = [];
+    newMessage.tags[0] = newTag;
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
       this.chatData.push(message);

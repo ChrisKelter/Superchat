@@ -83,6 +83,7 @@ public class MessageService implements Serializable {
         newMessage.setText(message.getText());
         newMessage.setTimestamp(new Date());
         newMessage.setCreator(creator);
+        //TODO: add tags to message
 
         Channel channel = channelRepository.findById(channel_id).orElse(null);
 
