@@ -69,6 +69,7 @@ type Message {
     text: String
     timestamp: String
     creator: User
+    tags: [Tag]
 }
 
 input MessageInput {

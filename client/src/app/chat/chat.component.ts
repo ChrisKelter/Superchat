@@ -15,12 +15,13 @@ import {Tag} from '../tags/Tag';
 export class ChatComponent implements OnInit, OnChanges {
 
   messageText: string;
+  tagname: string;
   chatData: Message[];
-  tags: Tag[];
+  tags: Tag[] = [];
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
-  displayedMessageColumns = ['name','timestamp', 'creator']
+  displayedMessageColumns = ['name', 'timestamp', 'creator'];
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
@@ -60,8 +61,13 @@ export class ChatComponent implements OnInit, OnChanges {
 
   sendMessage() {
     let newMessage;
-    newMessage = new Message()
+    let newTag;
+    newTag = new Tag();
+    newMessage = new Message();
     newMessage.text = this.messageText;
+    newTag.name = this.tagname;
+    //newMessage.tags = [];
+    //newMessage.tags[0] = newTag;
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
       this.chatData.push(message);
@@ -93,7 +99,7 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   private loadAllTags() {
-    this.channelService.getAllTags().subscribe(tags =>{
+    this.channelService.getAllTags().subscribe(tags => {
       this.tags = tags;
     });
   }
