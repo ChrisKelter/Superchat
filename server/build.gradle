@@ -87,9 +87,10 @@ clover {
 
 		columns {
 			coveredMethods format: 'longbar', min: '65'
-			coveredStatements format: '%'
-			coveredBranches format: 'raw'
-			totalPercentageCovered format: '%', scope: 'package'
+			filteredElements format: '%'
+			avgMethodComplexity format: 'raw', scope: 'class'
+			lineCount format: 'raw'
+			totalPercentageCovered format: '%'
 		}
 	}
 }
