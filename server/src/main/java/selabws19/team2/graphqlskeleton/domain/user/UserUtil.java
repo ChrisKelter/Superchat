@@ -28,7 +28,6 @@ class UserUtil {
      * @param username of user to load
      * @return {@link User}
      */
-    @PreAuthorize("hasAuthority('ADMIN') or #username eq authentication.name")
     public User load(String username) {
         return userRepository.findFirstByUsername(username);
     }

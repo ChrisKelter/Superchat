@@ -16,7 +16,10 @@ export class InvitationsComponent implements OnInit {
   }
 
   ngOnInit() {
-    console.warn("Subscribing to invitations");
+    this.loadInvitations();
+  }
+
+  private loadInvitations() {
     this.channelService.getInvitations().subscribe(invitedChannels => this.channels = (invitedChannels));
   }
 
@@ -28,4 +31,17 @@ export class InvitationsComponent implements OnInit {
       }
     );
   }
+
+  doRemove(channel: Channel) {
+    this.channelService.removeInvitation(channel.id).subscribe(success => {
+      if (success) {
+        console.log("sucessfully removed invitation");
+      } else {
+        console.log("failed to remove invitation");
+      }
+
+      this.loadInvitations();
+    })
+  }
+
 }

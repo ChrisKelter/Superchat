@@ -11,7 +11,11 @@
             </mat-panel-title>
           </mat-expansion-panel-header>
           <mat-list>
-            <mat-list-item *ngFor="let user of channel.users">{{user.firstName}} {{user.lastName}}</mat-list-item>
+            <mat-list-item *ngFor="let user of channel.users">
+              <button mat-icon-button>
+                <mat-icon (click)="removeUser(user)">cancel</mat-icon>
+              </button>
+              {{user.firstName}} {{user.lastName}}</mat-list-item>
           </mat-list>
         </mat-expansion-panel>
 

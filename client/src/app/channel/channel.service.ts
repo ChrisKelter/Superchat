@@ -30,8 +30,12 @@ import {
   MessageForChannel,
   MessageSubscription,
   messageSubscription,
+  RemoveInvitation,
+  removeInvitation,
   removeModerators,
   RemoveModerators,
+  RemoveUsers,
+  removeUsers,
   unInviteUsers,
   UnInviteUsers,
   updateChannel,
@@ -102,6 +106,7 @@ export class ChannelService {
   }
 
   public invite(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<InviteUsers>({
       mutation: inviteUsers,
       variables: {channelId, users}
@@ -111,6 +116,7 @@ export class ChannelService {
   }
 
   public unInvite(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<UnInviteUsers>({
       mutation: unInviteUsers,
       variables: {channelId, users}
@@ -119,7 +125,17 @@ export class ChannelService {
     );
   }
 
+  removeInvitation(channelId) {
+    return this.apollo.mutate<RemoveInvitation>({
+      mutation: removeInvitation,
+      variables: {channelId}
+    }).pipe(
+      map(result => result.data.removeInvitation)
+    );
+  }
+
   public addModerators(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<AddModerators>({
       mutation: addModerators,
       variables: {channelId, users}
@@ -129,6 +145,7 @@ export class ChannelService {
   }
 
   public removeModerators(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<RemoveModerators>({
       mutation: removeModerators,
       variables: {channelId, users}
@@ -137,10 +154,20 @@ export class ChannelService {
     );
   }
 
-  public getInvitations(){
+  removeUsers(channelId, users: User[]) {
+    users = this.onlyUsername(users);
+    return this.apollo.mutate<RemoveUsers>({
+      mutation: removeUsers,
+      variables: {channelId, users}
+    }).pipe(
+      map(result => result.data.removeUsers)
+    );
+  }
+
+  public getInvitations() {
     return this.apollo.query<Invitation>({
       query: invitations
-    }).pipe(map(res =>{
+    }).pipe(map(res => {
       return res.data.invitations;
     }));
   }
@@ -176,10 +203,19 @@ export class ChannelService {
   addSubChannel(channelId: number, name: string) {
     return this.apollo.mutate<AddSubChannel>({
       mutation: addSubChannel,
-      variables:{channelId, name}
-    }).pipe(map(result=>{
+      variables: {channelId, name}
+    }).pipe(map(result => {
       return result.data.addSubChannel;
     }))
+  }
+
+
+  private onlyUsername(users: User[]) {
+    return users.map(u => {
+      let user = new User;
+      user.username = u.username;
+      return user;
+    });
   }
 }
 
