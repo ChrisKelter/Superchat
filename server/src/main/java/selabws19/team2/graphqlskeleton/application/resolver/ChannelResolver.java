@@ -5,6 +5,7 @@ import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
 import org.reactivestreams.Publisher;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
@@ -75,7 +76,11 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
     }
 
     public Publisher<Set<ChannelDTO>> invitationSubscription() {
-        return channelService.invitationSubscription();
+        try {
+            return channelService.invitationSubscription();
+        }catch (AuthenticationException e){
+            return null;
+        }
     }
 
     public ChannelDTO joinChannel(int channelId) {

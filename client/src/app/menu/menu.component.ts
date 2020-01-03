@@ -83,4 +83,7 @@ export class MenuComponent implements OnInit, OnDestroy {
     head.appendChild(style);
   }
 
+  openNotifications() {
+    this.router.navigate(['invitations'])
+  }
 }

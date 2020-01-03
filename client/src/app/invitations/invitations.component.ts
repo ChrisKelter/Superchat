@@ -16,7 +16,7 @@ export class InvitationsComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.loadInvitations();
+     this.loadInvitations();
     this.loadInvitationSubscription()
   }
 
