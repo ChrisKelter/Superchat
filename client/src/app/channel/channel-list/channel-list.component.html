@@ -8,7 +8,7 @@
 </mat-toolbar>
 
 
-<div class="main-container">
+<mat-card>
   <ng-container *ngIf="authService.isChannelEditor()">
     <mat-form-field>
       <mat-icon matSuffix>search</mat-icon>
@@ -72,7 +72,7 @@
       <mat-list-item *ngFor="let channel of dataSource.data" (click)="navigateToChannel(channel)">{{channel.name}}</mat-list-item>
     </mat-action-list>
   </ng-container>
-</div>
+</mat-card>
 
 
 

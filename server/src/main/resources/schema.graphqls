@@ -40,7 +40,7 @@ type Mutation {
 }
 
 type Subscription{
-    invitations: [Channel]
+    invitationSubscription: [Channel]
     messages(id:ID): [Message]
 }
 

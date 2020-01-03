@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 @Component
 class ChannelFactory extends ModelFactory {
 
-    final UserFactory userFactory;
+    private final UserFactory userFactory;
 
     private final SubChannelFactory subChannelFactory;
 

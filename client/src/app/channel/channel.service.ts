@@ -172,11 +172,11 @@ export class ChannelService {
     }));
   }
 
-  public getInvitationsSubscription() {
+  public getInvitationSubscription() {
     return this.apollo.subscribe<InvitationSubscription>({
       query: invitationSubscription,
     }).pipe(map(result => {
-      return result.data.invitations;
+      return result.data.invitationSubscription;
     }));
   }
 

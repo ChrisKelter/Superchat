@@ -16,7 +16,8 @@ export class InvitationsComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.loadInvitations();
+     this.loadInvitations();
+    this.loadInvitationSubscription()
   }
 
   private loadInvitations() {
@@ -44,4 +45,10 @@ export class InvitationsComponent implements OnInit {
     })
   }
 
+  private loadInvitationSubscription() {
+    this.channelService.getInvitationSubscription().subscribe(invitedChannels => {
+      console.info("Invitation Subscription updated: " + invitedChannels.length);
+      return this.channels = (invitedChannels);
+    });
+  }
 }
