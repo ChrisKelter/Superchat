@@ -159,12 +159,12 @@ export const invitations = gql`
 `;
 
 export interface InvitationSubscription {
-  invitations: [Channel];
+  invitationSubscription: [Channel];
 }
 
 export const invitationSubscription = gql`
-  subscription invitations{
-    invitations{
+  subscription invitationSubscription{
+    invitationSubscription{
       id
       name
     }
@@ -187,7 +187,6 @@ export const messageSubscription = gql`
   }`;
 
 
-
 export interface JoinChannel {
   joinChannel: Channel;
 }
@@ -206,33 +205,33 @@ export interface AddSubChannel {
 
 export const addSubChannel = gql`
   mutation addSubChannel($channelId:ID!,$name:String!){
-  addSubChannel(channelId:$channelId,name:$name){
-    id,
-    subChannels{
-      id
-      creator{
-        username
+    addSubChannel(channelId:$channelId,name:$name){
+      id,
+      subChannels{
+        id
+        creator{
+          username
+        }
+        name
       }
-      name
     }
-   }
-}`;
+  }`;
 
 export interface AllMessagesFromChannel {
   allMessagesFromChannel: Message[];
 }
 
 export const getAllMessagesFromChannel = gql`
-    query allMessagesFromChannel($id:ID){
-        allMessagesFromChannel(id:$id){
-            id
-            text
-            timestamp
-            creator{
-                username
-            }
-        }
+  query allMessagesFromChannel($id:ID){
+    allMessagesFromChannel(id:$id){
+      id
+      text
+      timestamp
+      creator{
+        username
+      }
     }
+  }
 `;
 
 
@@ -241,15 +240,15 @@ export interface MessageForChannel {
 }
 
 export const createMessageForChannel = gql`
-    mutation createMessage($message:MessageInput, $id:ID){
-        createMessage(input:$message, id:$id){
-          id
-          text
-          timestamp
-          creator{
-            username
-          }
-        }
+  mutation createMessage($message:MessageInput, $id:ID){
+    createMessage(input:$message, id:$id){
+      id
+      text
+      timestamp
+      creator{
+        username
+      }
     }
+  }
 `;
 

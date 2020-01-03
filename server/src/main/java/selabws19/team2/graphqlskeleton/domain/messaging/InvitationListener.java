@@ -19,7 +19,7 @@ public class InvitationListener {
     private final Observable<MessagingUser> publish = subject.publish().autoConnect();
 
     public Flowable<MessagingUser> getInvitationUpdatesByUser(MessagingUser user) {
-        return publish.toFlowable(BackpressureStrategy.BUFFER).filter(u->u.equals(user));
+        return publish.toFlowable(BackpressureStrategy.BUFFER).filter(invitedUser->invitedUser.equals(user));
     }
 
     public void onInvitationUpdate(MessagingUser user){

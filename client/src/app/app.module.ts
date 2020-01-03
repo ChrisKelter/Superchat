@@ -39,20 +39,20 @@ import {SuperChannelComponent} from './channel/super-channel/super-channel.compo
 import {MatExpansionModule, MatListModule, MatProgressSpinnerModule, MatRippleModule} from '@angular/material';
 import {MaterialFileInputModule, NGX_MAT_FILE_INPUT_CONFIG} from 'ngx-material-file-input';
 import {materialFileInputConfig} from './app.config';
-import { UserAddDialogComponent } from './channel/super-channel/user-add-dialog/user-add-dialog.component';
-import { InvitationsComponent } from './invitations/invitations.component';
-import { MenuComponent } from './menu/menu.component';
-import { LayoutModule } from '@angular/cdk/layout';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import {UserAddDialogComponent} from './channel/super-channel/user-add-dialog/user-add-dialog.component';
+import {InvitationsComponent} from './invitations/invitations.component';
+import {MenuComponent} from './menu/menu.component';
+import {LayoutModule} from '@angular/cdk/layout';
+import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatAutocompleteModule} from '@angular/material/autocomplete';
-import { SettingsComponent } from './user/settings/settings.component';
+import {SettingsComponent} from './user/settings/settings.component';
 import {MatTabsModule} from '@angular/material/tabs';
-import { LogComponent } from './log/log.component';
-import { SubChannelDialogComponent } from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
-import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import {LogComponent} from './log/log.component';
+import {SubChannelDialogComponent} from './channel/super-channel/sub-channel-dialog/sub-channel-dialog.component';
+import {ResetPasswordComponent} from './reset-password/reset-password.component';
 import {MatStepperModule} from '@angular/material/stepper';
-import {STEPPER_GLOBAL_OPTIONS} from '@angular/cdk/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
+import {MatBadgeModule} from "@angular/material/badge";
 
 @NgModule({
   declarations: [
@@ -113,7 +113,8 @@ import {NgxCaptchaModule} from 'ngx-captcha';
     MatExpansionModule,
     FormsModule,
     MatStepperModule,
-    NgxCaptchaModule
+    NgxCaptchaModule,
+    MatBadgeModule
   ],
   providers: [
     AuthGuardService,
@@ -137,4 +138,5 @@ import {NgxCaptchaModule} from 'ngx-captcha';
     SubChannelDialogComponent
   ]
 })
-export class AppModule { }
+export class AppModule {
+}
