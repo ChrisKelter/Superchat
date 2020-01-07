@@ -1,6 +1,7 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import io.reactivex.Flowable;
+import org.jetbrains.annotations.NotNull;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -8,12 +9,10 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
+import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
 
 import java.io.Serializable;
-import java.util.Collection;
-import java.util.Date;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 @Service
 public class MessageService implements Serializable {
@@ -83,14 +82,25 @@ public class MessageService implements Serializable {
         newMessage.setText(message.getText());
         newMessage.setTimestamp(new Date());
         newMessage.setCreator(creator);
-        //TODO: add tags to message
 
         Channel channel = channelRepository.findById(channel_id).orElse(null);
+        //Tags part
+        Set<Tag> setOfTags = new HashSet<>();
 
         if(channel== null || channel.getIsBlocked()){
             logger.info("tried to write into a blocked channel!");
             return null;
         }
+        for(TagDTO tag: message.getTags()){
+            Tag newTag = new Tag();
+            newTag.setName(tag.getName());
+            //TODO check if tag already exist
+            tagRepository.save(newTag);
+            setOfTags.add(newTag);
+        }
+
+        newMessage.setTags(setOfTags);
+
         Set<Message> messagesOfChannel = channel.getMessages();
         messagesOfChannel.add(newMessage);
         channel.setMessages(messagesOfChannel);
