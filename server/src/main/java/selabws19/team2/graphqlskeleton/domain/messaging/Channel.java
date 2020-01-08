@@ -24,6 +24,7 @@ import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor
 @Where(clause = "deleted = false")
 class Channel extends AbstractChannel {
     private Boolean isPublic;
+    private Boolean isBlocked;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private Set<MessagingUser> moderators = new HashSet<>();
@@ -37,7 +38,6 @@ class Channel extends AbstractChannel {
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     private Set<SubChannel> subChannels = new HashSet<>();
 
-
     public boolean invite(Set<MessagingUser> toInvite) {
         // Don't invite users that are alredy in channel
         toInvite.removeAll(users);
@@ -47,7 +47,6 @@ class Channel extends AbstractChannel {
     public boolean unInvite(Set<MessagingUser> toUnInvite) {
         return invited.removeAll(toUnInvite);
     }
-
 
     public boolean join(MessagingUser toJoin) {
         if (invited.contains(toJoin)) {

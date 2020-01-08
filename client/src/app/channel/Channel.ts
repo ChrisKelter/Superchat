@@ -8,6 +8,7 @@ export class Channel {
   invited: User[];
   creator: User;
   isPublic: boolean;
+  isBlocked: boolean;
   messages: string[];
   subChannels: SubChannel[];
 }

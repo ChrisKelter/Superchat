@@ -35,6 +35,7 @@ class ChannelFactory extends ModelFactory {
         dto.setId(channel.getId());
         dto.setName(channel.getName());
         dto.setIsPublic(channel.getIsPublic());
+        dto.setIsBlocked(channel.getIsBlocked());
 
         dto.setMessages(messageFactory.createDTOSet(channel.getMessages()));
 

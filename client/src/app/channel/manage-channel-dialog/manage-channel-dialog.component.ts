@@ -26,11 +26,13 @@ export class ManageChannelDialogComponent implements OnInit {
     this.formGroup = this.formBuilder.group({
         name: [this.channel.name, Validators.compose([this.isNew ? Validators.required : null])],
         isPublic: [this.channel.isPublic, Validators.compose([Validators.required])],
+        isBlocked: [this.channel.isBlocked, Validators.compose([Validators.required])],
       }
     );
 
     if (this.isNew) {
       this.formGroup.get('isPublic').setValue(true);
+      this.formGroup.get('isBlocked').setValue(false);
     }
   }
 
@@ -42,6 +44,7 @@ export class ManageChannelDialogComponent implements OnInit {
     this.channel.id = this.data.channel.id;
     this.channel.name = this.formGroup.get('name').value;
     this.channel.isPublic = this.formGroup.get('isPublic').value;
+    this.channel.isBlocked = this.formGroup.get('isBlocked').value;
 
     if (this.isNew) {
       this.channelService.addChannel(this.channel).subscribe(resChannel => {
