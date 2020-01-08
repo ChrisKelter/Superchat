@@ -56,7 +56,6 @@ import {MatBadgeModule} from "@angular/material/badge";
 import { ChatModule } from '@progress/kendo-angular-conversational-ui';
 import {DropDownButtonModule} from "@progress/kendo-angular-buttons";
 
-
 @NgModule({
   declarations: [
     AppComponent,

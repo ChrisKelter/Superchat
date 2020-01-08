@@ -10,7 +10,7 @@ import {Tag} from '../tags/Tag';
 @Component({
   selector: 'app-chat-component',
   templateUrl: './chat.component.html',
-  styleUrls: ['./chat.component.css'],
+  styleUrls: ['./chat.component.css']
 })
 export class ChatComponent implements OnInit, OnChanges {
 
