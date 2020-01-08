@@ -53,6 +53,9 @@ import {ResetPasswordComponent} from './reset-password/reset-password.component'
 import {MatStepperModule} from '@angular/material/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
 import {MatBadgeModule} from "@angular/material/badge";
+import { ChatModule } from '@progress/kendo-angular-conversational-ui';
+import {DropDownButtonModule} from "@progress/kendo-angular-buttons";
+
 
 @NgModule({
   declarations: [
@@ -115,6 +118,8 @@ import {MatBadgeModule} from "@angular/material/badge";
     MatStepperModule,
     NgxCaptchaModule,
     MatBadgeModule
+    ChatModule,
+    DropDownButtonModule
   ],
   providers: [
     AuthGuardService,
