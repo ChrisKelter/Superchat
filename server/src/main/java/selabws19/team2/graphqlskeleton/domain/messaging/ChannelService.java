@@ -116,6 +116,10 @@ public class ChannelService implements Serializable {
         if (channel.getIsPublic() == null) {
             channel.setIsPublic(false);
         }
+        // default of channel is non blocked
+        if (channel.getIsPublic() == null) {
+            channel.setIsBlocked(false);
+        }
 
         if (channel.getName() == null || channel.getName().isEmpty()) {
             logger.warn("'{}' tried to create channel without name", creator.getUsername());

@@ -10,7 +10,7 @@
   <mat-slide-toggle name="isPublic" id="isPublic" formControlName="isPublic" color="primary">Public
   </mat-slide-toggle>
   <br><br>
-  <mat-slide-toggle name="isBlocked" id="isBlocked" formControlName="isBlocked" color="primary">Blocked
+  <mat-slide-toggle *ngIf="!isNew" name="isBlocked" id="isBlocked" formControlName="isBlocked" color="primary">Blocked
   </mat-slide-toggle>
 
   <mat-dialog-actions>

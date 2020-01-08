@@ -18,6 +18,10 @@ export const getAllChannels = gql`
         firstName
         lastName
       }
+      subChannels{
+        id
+        name
+      }
     }
   }
 `;

@@ -34,7 +34,7 @@ public class MessageService implements Serializable {
         return messageRepository.findAll();
     }
 
-    @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
+    @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     Message save(Message message) {
         Message save = messageRepository.save(message);
         MessageListener.onMessageSend(message);
@@ -42,7 +42,7 @@ public class MessageService implements Serializable {
         return save;
     }
 
-    @PreAuthorize("hasAuthority('ADMIN') or #user.username eq authentication.name")
+    @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     void delete(Message message) {
         logger.info("message" + message.getText() + "deleted");
         messageRepository.delete(message);
@@ -57,6 +57,11 @@ public class MessageService implements Serializable {
         newMessage.setCreator(creator);
 
         Channel channel = channelRepository.findById(channel_id).orElse(null);
+
+        if(channel== null || channel.getIsBlocked()){
+            logger.info("tried to write into a blocked channel!");
+            return null;
+        }
         Set<Message> messagesOfChannel = channel.getMessages();
         messagesOfChannel.add(newMessage);
         channel.setMessages(messagesOfChannel);
