@@ -8,6 +8,7 @@ import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.Set;
 
 /**
@@ -35,9 +36,8 @@ class Message {
 
     private MessagingUser creator;
 
-    @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    Set<Tag> tags;
-
+    @ManyToMany(fetch = FetchType.EAGER)
+    Set<Tag> tags = new HashSet<>();
 
     public boolean isCreator(MessagingUser user){return creator.equals(user);}
 

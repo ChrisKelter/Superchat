@@ -85,7 +85,7 @@ public class MessageService implements Serializable {
 
         Channel channel = channelRepository.findById(channel_id).orElse(null);
         //Tags part
-        Set<Tag> setOfTags = new HashSet<>();
+        Set<Tag> setOfTags = newMessage.getTags();
 
         if(channel== null || channel.getIsBlocked()){
             logger.info("tried to write into a blocked channel!");
@@ -95,8 +95,8 @@ public class MessageService implements Serializable {
             Tag newTag = new Tag();
             newTag.setName(tag.getName());
             //TODO check if tag already exist
-            tagRepository.save(newTag);
-            setOfTags.add(newTag);
+            Tag savedTag = tagRepository.save(newTag);
+            setOfTags.add(savedTag);
         }
 
         newMessage.setTags(setOfTags);
