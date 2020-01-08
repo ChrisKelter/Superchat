@@ -17,5 +17,5 @@ public class MessageDTO {
     private UserDTO creator;
     private String text;
     private Date timestamp;
-    private Set<TagDTO> tags=new HashSet<>();;
+    private Set<TagDTO> tags=new HashSet<>();
 }

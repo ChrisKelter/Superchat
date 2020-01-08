@@ -94,9 +94,15 @@ public class MessageService implements Serializable {
         for(TagDTO tag: message.getTags()){
             Tag newTag = new Tag();
             newTag.setName(tag.getName());
+
             //TODO check if tag already exist
-            Tag savedTag = tagRepository.save(newTag);
-            setOfTags.add(savedTag);
+            Tag tagExists = tagRepository.findByName(tag.getName());
+            if(tagExists == null){
+                Tag savedTag = tagRepository.save(newTag);
+                setOfTags.add(savedTag);
+            }else{
+                setOfTags.add(tagExists);
+            }
         }
 
         newMessage.setTags(setOfTags);
