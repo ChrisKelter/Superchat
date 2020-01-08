@@ -136,7 +136,9 @@ public class ChannelService implements Serializable {
 
 
     /**
-     * Change the name of channel and/or its public state
+     * Change the name of channel
+     * and/or its public state
+     * and/or its blocked state
      * Only a moderator of  that channel may perform this action
      *
      * @param updated The Channel with modified name/public
@@ -160,6 +162,7 @@ public class ChannelService implements Serializable {
                 original.setName(updated.getName());
             }
             original.setIsPublic(updated.getIsPublic());
+            original.setIsBlocked(updated.getIsBlocked());
             Channel saved = repository.save(original);
             logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
             return channelFactory.createDTO(saved);

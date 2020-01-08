@@ -12,6 +12,7 @@ export const getAllChannels = gql`
       id
       name
       isPublic
+      isBlocked
       creator{
         username
         firstName
@@ -31,6 +32,7 @@ export const getChannelById = gql`
       id
       name
       isPublic
+      isBlocked
       users {username, firstName, lastName, avatar}
       invited{username, firstName, lastName}
       moderators{username, firstName, lastName}
@@ -52,6 +54,7 @@ export const createChannel = gql`
     createChannel(input:$channel){
       name
       isPublic
+      isBlocked
       creator{
         username
         firstName
@@ -81,6 +84,7 @@ export const updateChannel = gql`
       id
       name
       isPublic
+      isBlocked
     }
   }
 `;

@@ -47,6 +47,7 @@ type Subscription{
 type Channel {
     id:ID!
     name:String
+    isBlocked:Boolean
     isPublic:Boolean
     creator:User
     users:[User]
@@ -82,6 +83,7 @@ input ChannelInput {
     id:ID
     name:String
     isPublic:Boolean
+    isBlocked:Boolean
 }
 
 type User {

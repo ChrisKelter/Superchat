@@ -14,6 +14,7 @@ import java.util.Set;
 public class ChannelDTO {
     private int id;
     private String name;
+    private Boolean isBlocked;
     private UserDTO creator;
     private Boolean isPublic;
     private Set<UserDTO> moderators = new HashSet<>();

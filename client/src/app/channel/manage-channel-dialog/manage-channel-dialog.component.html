@@ -3,15 +3,18 @@
   <ng-container *ngIf="!isNew">Edit Channel</ng-container>
 </h1>
 <form [formGroup]="formGroup" (ngSubmit)="doSave()">
-  <div mat-dialog-content>
-    <mat-form-field class="form-full-width">
-      <input matInput placeholder="Channel Name" type="text" name="name" id="name" formControlName="name">
-    </mat-form-field>
-    <mat-slide-toggle name="isPublic" id="isPublic" formControlName="isPublic" color="primary">Public</mat-slide-toggle>
-  </div>
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="Channel Name" type="text" name="name" id="name" formControlName="name">
+  </mat-form-field>
+
+  <mat-slide-toggle name="isPublic" id="isPublic" formControlName="isPublic" color="primary">Public
+  </mat-slide-toggle>
+  <br><br>
+  <mat-slide-toggle name="isBlocked" id="isBlocked" formControlName="isBlocked" color="primary">Blocked
+  </mat-slide-toggle>
 
   <mat-dialog-actions>
     <button type="button" mat-raised-button (click)="doAbort()">Cancel</button>
-    <button type="submit"  mat-raised-button color="primary">Save</button>
+    <button type="submit" mat-raised-button color="primary">Save</button>
   </mat-dialog-actions>
 </form>
