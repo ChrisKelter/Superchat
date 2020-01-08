@@ -20,7 +20,7 @@ import {Router} from '@angular/router';
 export class ChannelListComponent implements OnInit {
 
   dataSource: MatTableDataSource<Channel>;
-  displayedColumns = ['name', 'creator'];
+  displayedColumns = ['public', 'blocked', 'name', 'creator'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
   private dialogConfig = new MatDialogConfig();

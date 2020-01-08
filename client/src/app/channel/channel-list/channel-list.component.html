@@ -23,6 +23,27 @@
           <td mat-cell *matCellDef="let channel"> {{channel.name}} </td>
         </ng-container>
 
+        <!-- Public State -->
+        <ng-container matColumnDef="public">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let channel" class="icon-column">
+            <button mat-icon-button disabled>
+              <mat-icon *ngIf="channel.isPublic">public</mat-icon>
+              <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Blocked State -->
+        <ng-container matColumnDef="blocked">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let channel" class="icon-column">
+            <button mat-icon-button disabled>
+              <mat-icon  color="warn" *ngIf="channel.isBlocked">block</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
         <!-- Channel Creator Column -->
         <ng-container matColumnDef="creator">
           <th mat-header-cell *matHeaderCellDef mat-sort-header>Creator</th>
