@@ -23,7 +23,7 @@ export class SubChannel {
 export class Message {
   id: number;
   text: string;
-  timestamp: string;
+  timestamp: Date;
   creator: User;
   tags: Tag[];
 }

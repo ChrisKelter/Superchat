@@ -27,6 +27,15 @@
         <span>{{selectedChannel.name}}</span>
       </mat-toolbar>
 
+    <mat-list>
+      <mat-list-item *ngFor="let message of chatData" class="chatlist" class="container">
+            <img src="" alt="Avatar">
+            <span> {{message.creator.username}}</span>
+            <p class="messageText">{{message.text}}</p>
+            <span class="time-right">{{message.timestamp}}</span>
+      </mat-list-item>
+    </mat-list>
+
 
       <mat-list>
         <mat-list-item *ngFor="let message of chatData">
