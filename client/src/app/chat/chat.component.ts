@@ -1,6 +1,5 @@
 import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {MatPaginator} from '@angular/material/paginator';
 import {MatSort, Sort} from '@angular/material/sort';
 import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
@@ -21,12 +20,10 @@ export class ChatComponent implements OnInit, OnChanges {
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
-  displayedMessageColumns = ['name', 'timestamp', 'creator'];
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
 
-  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(private channelService: ChannelService, private authService: AuthService) {
@@ -46,7 +43,6 @@ export class ChatComponent implements OnInit, OnChanges {
   private loadChannels() {
     this.channelService.getAll().subscribe(channels => {
       this.dataSource.data = channels;
-      this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
       console.log(this.dataSource);
     });
@@ -54,9 +50,6 @@ export class ChatComponent implements OnInit, OnChanges {
 
   filterChannels(value: string) {
     this.dataSource.filter = value.trim().toLowerCase();
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
   }
 
   sendMessage() {
