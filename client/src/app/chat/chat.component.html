@@ -1,9 +1,5 @@
-<mat-toolbar>
-  <span>Chat</span>
-</mat-toolbar>
-
-<div class="main-container">
-  <mat-form-field>
+<div class="contact-bar">
+  <mat-form-field class="search">
     <mat-icon matSuffix>search</mat-icon>
     <mat-label>Search for channels</mat-label>
     <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
@@ -22,60 +18,37 @@
                    showFirstLastButtons></mat-paginator>
   </div>
 
-  <div *ngIf="selectedChannel">
-    <h1>{{selectedChannel.name}}</h1>
+</div>
 
-    <mat-list>
-      <mat-list-item *ngFor="let message of chatData">
-        <h3 matLine> {{message.text}} </h3>
-        <p matLine>
-          <span> {{message.timestamp}} </span>
-        </p>
-      </mat-list-item>
-    </mat-list>
+<div class="main-container">
+  <div class="content">
+    <div *ngIf="selectedChannel">
+      <mat-toolbar>
+        <span>{{selectedChannel.name}}</span>
+      </mat-toolbar>
 
 
+      <mat-list>
+        <mat-list-item *ngFor="let message of chatData">
+          <h3 matLine> {{message.text}} </h3>
+          <p matLine>
+            <span> {{message.timestamp}} </span>
+          </p>
+        </mat-list-item>
+      </mat-list>
 
-    <div *ngIf="selectedMessage">
-      <h1>{{selectedMessage.text}} {{selectedMessage.timestamp}}</h1>
-   </div>
-    <!--
-    <table matSort (matSortChange)="sortData($event)">
-      <tr>
-        <th mat-sort-header="name">Message</th>
-        <th mat-sort-header="timestamp">Time</th>
-      </tr>
+      <div class="input-bar">
+        <div class="input-field-wrapper">
+          <input matInput id="message" [(ngModel)]="messageText" class="input-field">
+        </div>
+        <div class="button-wrapper">
+          <button mat-button class="send-button" (click)="sendMessage()">
+            <mat-icon>send</mat-icon>
+          </button>
+        </div>
+      </div>
 
-      <tr *ngFor="let message of sortedData">
-        <td>{{message.text}}</td>
-        <td>{{message.timestamp}}</td>
-      </tr>
-    </table>
-    -->
-
-
-    <mat-form-field>
-      <button matSuffix (click)="sendMessage()">
-        <mat-icon>send</mat-icon>
-      </button>
-      <input matInput id="message" [(ngModel)]="messageText">
-    </mat-form-field>
-    <mat-form-field>
-      <input matInput id="tag" [(ngModel)]="tagname">
-    </mat-form-field>
-
-
-  </div>
-
-  <div>
-    <h3>Tags</h3>
-    <mat-list>
-      <mat-list-item *ngFor="let tag of tags">
-        <p matLine>
-          <span> {{tag.name}} </span>
-        </p>
-      </mat-list-item>
-    </mat-list>
+    </div>
   </div>
 
 </div>
