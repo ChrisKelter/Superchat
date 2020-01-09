@@ -4,6 +4,14 @@
   border-radius: 5px;
   padding: 10px;
   margin: 10px 0;
+  margin-left: 10px;
+  max-width: 400px;
+  display: block;
+  height: auto;
+  line-break: anywhere;
+}
+.chatdata{
+  width: 100%;
 }
 .contact-bar {
   width: 25%;
@@ -32,15 +40,28 @@
   float: right;
   color: #aaa;
 }
+
+.text-right{
+  float: right;
+  color: #aaa;
+}
+
 .messageText{
-  color: #000000;
-  padding: 18px 20px;
+  color: #434343;
+  padding: 10px;
   line-height: 26px;
   font-size: 16px;
   border-radius: 7px;
   margin-bottom: 30px;
   width: 90%;
-  position: relative;
+}
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 15px;
+  margin-left: 10px;
+  margin-right: 10px;
+
 }
 
 .search {

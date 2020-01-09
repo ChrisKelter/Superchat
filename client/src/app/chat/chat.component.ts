@@ -5,6 +5,8 @@ import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
 import {Tag} from '../tags/Tag';
+import {DEFAULT_PROFILE_IMG} from "../app.config";
+import {User} from "../data/user/user";
 
 @Component({
   selector: 'app-chat-component',
@@ -20,6 +22,8 @@ export class ChatComponent implements OnInit, OnChanges {
   selectedChannel: Channel;
   selectedMessage: Message;
   tableSource: MatTableDataSource<Message>;
+  avatar = DEFAULT_PROFILE_IMG;
+  currentUser: User;
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
