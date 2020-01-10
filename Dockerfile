@@ -7,4 +7,5 @@ COPY . /usr/superchat
 # Set root of app as workdir
 WORKDIR /usr/superchat
 
+# Run the application as entrypoint
 ENTRYPOINT ["gradle", "bootRun"]
