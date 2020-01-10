@@ -37,6 +37,7 @@ export class ChannelListComponent implements OnInit {
     if (this.authService.hasAuthority([UserRole.CHANNEL_EDITOR])) {
       this.displayedColumns.push('open', 'edit', 'delete');
     }
+    this.dataSource.paginator = this.paginator
   }
 
 
@@ -70,7 +71,6 @@ export class ChannelListComponent implements OnInit {
   }
 
   doDelete(channel: Channel) {
-
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '500px';
     dialogConfig.maxHeight = '600px';

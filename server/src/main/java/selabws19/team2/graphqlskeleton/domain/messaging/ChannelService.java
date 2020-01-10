@@ -69,9 +69,10 @@ public class ChannelService implements Serializable {
             return channelFactory.createDTO(channel);
         }
 
-        boolean isMember = channel.getUsers().contains(currentUser)
-                || channel.getInvited().contains(currentUser);
-        if (!isMember) {
+        boolean allowedToAccess = channel.getUsers().contains(currentUser)
+                || channel.getInvited().contains(currentUser)
+                || channel.getIsPublic();
+        if (!allowedToAccess) {
             logger.warn("{} tried to access channel {} with insufficent rights", currentUser.getUsername(), id);
             return null;
         }
