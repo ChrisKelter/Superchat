@@ -16,6 +16,7 @@ import {ConfirmDialogComponent} from "../../confirm-dialog/confirm-dialog.compon
 })
 export class SuperChannelComponent implements OnInit {
   private channel: Channel;
+  private currentUser: User;
   private loading = true;
   private dialogConfig = new MatDialogConfig();
 
@@ -27,6 +28,7 @@ export class SuperChannelComponent implements OnInit {
 
   ngOnInit() {
     this.loadChannel();
+    this.loadCurrentUser();
   }
 
   private loadChannel() {
@@ -140,4 +142,24 @@ export class SuperChannelComponent implements OnInit {
   }
 
 
+  doJoinChannel() {
+    this.channelService.joinChannel(this.channel).subscribe(c => {
+        if (c) {
+          this.loadChannel();
+        }
+      }
+    );
+  }
+
+  canJoinChannel():boolean{
+    return (this.channel == null || this.currentUser == null)
+      ? false
+      : this.channel.users.some(user => user.username === this.currentUser.username);
+  }
+
+  private loadCurrentUser() {
+    this.userService.getCurrentUser().subscribe(res => {
+      this.currentUser = res;
+    });
+  }
 }

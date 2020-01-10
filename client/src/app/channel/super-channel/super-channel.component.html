@@ -1,9 +1,11 @@
 <ng-container *ngIf="channel">
   <mat-card>
-    <mat-card-title>{{channel.name}}</mat-card-title>
+    <mat-card-title>{{channel.name}}
+      <button id="joinButton" mat-raised-button (click)="doJoinChannel()" color="primary" *ngIf="!canJoinChannel()">Join Channel</button>
+    </mat-card-title>
     <mat-card-content>
-      <mat-accordion>
 
+      <mat-accordion>
         <mat-expansion-panel>
           <mat-expansion-panel-header>
             <mat-panel-title>
