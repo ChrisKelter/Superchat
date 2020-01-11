@@ -147,4 +147,24 @@ public class MessageService implements Serializable {
     }
 
     public Tag getTag(String name) { return tagRepository.findByName(name); }
+
+
+    //TODO: add preauthorized
+    public MessageDTO update(MessageDTO updated) {
+
+        MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<Message> originalOptional = messageRepository.findById(updated.getId());
+        try {
+            Message original = originalOptional.get();
+            if(updated.getText() != null && !updated.getText().isEmpty()){
+                original.setText(updated.getText());
+            }
+            Message saved = messageRepository.save(original);
+            logger.info("Message '{}' updated by '{}'", saved.getId(), currentUser.getUsername());
+            return messageFactory.createDTO(saved);
+        } catch (AccessDeniedException e) {
+            logger.info("'{}' tried to update message '{}' with insufficient rights", currentUser.getUsername(), updated.getId());
+            return null;
+        }
+    }
 }

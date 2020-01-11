@@ -27,7 +27,7 @@
     <mat-list>
       <div *ngFor="let message of chatData">
         <div *ngIf="isCurrentUser(message.creator)" class="message">
-          <mat-list-item class="creator-message">
+          <mat-list-item class="creator-message"  (click)="openMessageDialog(message)">
             <div class="chat-avatar" *ngIf="avatar" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
             <div class="chatdata">
               <span class="text-right"> {{message.creator.username}}</span>

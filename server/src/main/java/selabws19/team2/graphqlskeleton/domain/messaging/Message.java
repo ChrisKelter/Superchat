@@ -1,7 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
-import lombok.Getter;
-import lombok.Setter;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
@@ -16,8 +14,7 @@ import java.util.Set;
  *
  * @author Oskar Neuhuber
  */
-@Getter
-@Setter
+
 @Entity
 @SQLDelete(sql = "UPDATE MESSAGE SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
@@ -41,5 +38,51 @@ class Message {
 
     public boolean isCreator(MessagingUser user){return creator.equals(user);}
 
+    public boolean isDeleted() {
+        return deleted;
+    }
 
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getText() {
+        return text;
+    }
+
+    public void setText(String text) {
+        this.text = text;
+    }
+
+    public Date getTimestamp() {
+        return timestamp;
+    }
+
+    public void setTimestamp(Date timestamp) {
+        this.timestamp = timestamp;
+    }
+
+    public MessagingUser getCreator() {
+        return creator;
+    }
+
+    public void setCreator(MessagingUser creator) {
+        this.creator = creator;
+    }
+
+    public Set<Tag> getTags() {
+        return tags;
+    }
+
+    public void setTags(Set<Tag> tags) {
+        this.tags = tags;
+    }
 }

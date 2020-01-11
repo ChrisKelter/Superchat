@@ -8,6 +8,10 @@ import {Tag} from '../tags/Tag';
 import {DEFAULT_PROFILE_IMG} from '../app.config';
 import {User} from '../data/user/user';
 import {UserService} from '../data/user/user.service';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
+import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
+
+
 
 @Component({
   selector: 'app-chat-component',
@@ -25,15 +29,23 @@ export class ChatComponent implements OnInit, OnChanges {
   tableSource: MatTableDataSource<Message>;
   avatar = DEFAULT_PROFILE_IMG;
   currentUser: User;
+  private dialogConfig = new MatDialogConfig();
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor(private channelService: ChannelService, private authService: AuthService, private userService: UserService) {
+  constructor(private channelService: ChannelService,
+              private authService: AuthService,
+              private userService: UserService,
+              private dialog: MatDialog) {
     this.dataSource = new MatTableDataSource();
     this.tableSource = new MatTableDataSource();
+    this.dialogConfig.width = '500px';
+    this.dialogConfig.maxHeight = '80vh';
+    this.dialogConfig.minHeight = '200px';
+    this.dialogConfig.minWidth = '500px';
   }
 
   ngOnInit() {
@@ -102,21 +114,31 @@ export class ChatComponent implements OnInit, OnChanges {
       this.tags = tags;
     });
   }
+
   private loadUserData() {
     this.userService.getCurrentUser().subscribe(data => {
       this.currentUser = data;
     });
   }
+
   private isCurrentUser(user: User) {
     if (user.username === this.currentUser.username) {
       return true;
     } else {
       return false;
     }
+  }
+
+  public openMessageDialog(message: Message) {
+    this.dialogConfig.data = {
+      message
+    };
+    const dialogRef = this.dialog.open(ManageMessageDialogComponent, this.dialogConfig);
+    dialogRef.afterClosed().subscribe(saveResult => {
+      if (saveResult && saveResult.success) {
+        this.loadMessagesFromSelectedChannel();
+      }
+    });
+  }
 }
 
-}
-
-function compare(a: number | string, b: number | string, isAsc: boolean) {
-  return (a < b ? -1 : 1) * (isAsc ? 1 : -1);
-}

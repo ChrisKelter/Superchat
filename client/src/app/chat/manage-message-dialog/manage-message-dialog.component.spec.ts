@@ -8,7 +8,7 @@ describe('ManageMessageDialogComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ManageMessageDialogComponent ]
+      declarations: [ManageMessageDialogComponent]
     })
     .compileComponents();
   }));

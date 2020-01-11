@@ -1,5 +1,6 @@
 import {Message} from './message';
 import gql from 'graphql-tag';
+import {Channel} from "../../channel/Channel";
 
 export interface AllMessages {
   allMessages: Message[];
@@ -26,6 +27,23 @@ export const createMessage = gql`
     mutation createChannel($message:MessageInput){
         createMessage(input:$message){
             text
+            creator{
+                username
+            }
+        }
+    }
+`;
+
+export interface UpdateMessage {
+  updateMessage: Message;
+}
+
+export const updateMessage = gql`
+    mutation updateMessage($message:MessageInput){
+        updateMessage(input:$message){
+            id
+            text
+            timestamp
             creator{
                 username
             }

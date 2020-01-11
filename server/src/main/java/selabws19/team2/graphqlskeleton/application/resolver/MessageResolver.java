@@ -42,4 +42,8 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public Collection<MessageDTO> allMessagesFromChannel(int channel_id){
         return messageService.getAllMessagesFromChannel(channel_id);
     }
+
+    public MessageDTO updateMessage(MessageDTO message) {
+        return messageService.update(message);
+    }
 }

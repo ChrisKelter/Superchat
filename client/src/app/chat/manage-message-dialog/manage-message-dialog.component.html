@@ -1,1 +1,11 @@
-<p>manage-message-dialog works!</p>
+<h1 mat-dialog-title>Edit</h1>
+<form [formGroup]="formGroup" (ngSubmit)="doSave()">
+  <mat-form-field class="form-full-width">
+    <input matInput placeholder="messagetext" type="text" name="text" id="text" formControlName="text">
+  </mat-form-field>
+
+  <mat-dialog-actions>
+    <button type="button" mat-raised-button (click)="doAbort()">Cancel</button>
+    <button type="submit" mat-raised-button color="primary">Save</button>
+  </mat-dialog-actions>
+</form>
