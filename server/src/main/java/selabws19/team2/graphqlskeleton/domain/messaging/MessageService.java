@@ -53,6 +53,8 @@ public class MessageService implements Serializable {
             logger.info("'{}' tried to delete message with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
+    }
+
     @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     Message save(Message message) {
         Message save = messageRepository.save(message);
@@ -83,7 +85,6 @@ public class MessageService implements Serializable {
         newMessage.setTimestamp(new Date());
         newMessage.setCreator(creator);
 
-        Channel channel = channelRepository.findById(channel_id).orElse(null);
         //Tags part
         Set<Tag> setOfTags = newMessage.getTags();
 

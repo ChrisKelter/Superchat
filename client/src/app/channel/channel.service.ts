@@ -9,15 +9,12 @@ import {
   addSubChannel,
   AddSubChannel,
   AllChannels,
-  AllMessagesFromChannel,
   ChannelById,
   CreateChannel,
   createChannel,
-  createMessageForChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getAllMessagesFromChannel,
   getChannelById,
   Invitation,
   invitations,
@@ -27,9 +24,6 @@ import {
   inviteUsers,
   JoinChannel,
   joinMutation,
-  MessageForChannel,
-  MessageSubscription,
-  messageSubscription,
   RemoveInvitation,
   removeInvitation,
   removeModerators,
@@ -43,7 +37,11 @@ import {
   AllMessagesFromChannel,
   getAllMessagesFromChannel,
   MessageForChannel,
-  createMessageForChannel, MessageSubscription, messageSubscription, AllTags, getAllTags
+  createMessageForChannel,
+  MessageSubscription,
+  messageSubscription,
+  AllTags,
+  getAllTags
 } from './channel.queries';
 import {User} from '../data/user/user';
 
