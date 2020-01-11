@@ -53,6 +53,7 @@ import {ResetPasswordComponent} from './reset-password/reset-password.component'
 import {MatStepperModule} from '@angular/material/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
 import {MatBadgeModule} from "@angular/material/badge";
+import { ManageMessageDialogComponent } from './manage-message-dialog/manage-message-dialog.component';
 
 @NgModule({
   declarations: [
@@ -76,7 +77,8 @@ import {MatBadgeModule} from "@angular/material/badge";
     LogComponent,
     InvitationsComponent,
     SubChannelDialogComponent,
-    ResetPasswordComponent
+    ResetPasswordComponent,
+    ManageMessageDialogComponent
   ],
   imports: [
     BrowserModule,
