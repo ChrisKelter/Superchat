@@ -263,7 +263,6 @@ export const createMessageForChannel = gql`
             }
         }
     }
-  }
 `;
 
 export interface AllTags {
