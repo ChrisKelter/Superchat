@@ -39,9 +39,19 @@
         <div class="input-field-wrapper">
           <input matInput id="message" [(ngModel)]="messageText" class="input-field">
         </div>
-        <div class="button-wrapper">
+        <div class="send-button-wrapper">
           <button mat-button class="send-button" (click)="sendMessage()">
             <mat-icon>send</mat-icon>
+          </button>
+        </div>
+        <div class="tag-button-wrapper">
+          <button mat-button class="tag-button" (click)="sendMessage()">
+            <mat-icon>local_offer</mat-icon>
+          </button>
+        </div>
+        <div class="attachment-button-wrapper">
+          <button mat-button class="attachment-button" (click)="sendMessage()">
+            <mat-icon>attach_file</mat-icon>
           </button>
         </div>
       </div>
