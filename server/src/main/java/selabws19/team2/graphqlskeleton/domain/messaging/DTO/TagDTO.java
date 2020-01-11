@@ -10,6 +10,7 @@ import java.util.Set;
 public class TagDTO {
     private long id;
     private String name;
+    private boolean isAlias;
     private Set<MessageDTO> messages=new HashSet<>();;
 
     public long getId() {
@@ -26,5 +27,13 @@ public class TagDTO {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public boolean isAlias() {
+        return isAlias;
+    }
+
+    public void setAlias(boolean alias) {
+        isAlias = alias;
     }
 }
