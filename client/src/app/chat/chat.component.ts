@@ -5,8 +5,9 @@ import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
 import {Tag} from '../tags/Tag';
-import {DEFAULT_PROFILE_IMG} from "../app.config";
-import {User} from "../data/user/user";
+import {DEFAULT_PROFILE_IMG} from '../app.config';
+import {User} from '../data/user/user';
+import {UserService} from '../data/user/user.service';
 
 @Component({
   selector: 'app-chat-component',
@@ -30,7 +31,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor(private channelService: ChannelService, private authService: AuthService) {
+  constructor(private channelService: ChannelService, private authService: AuthService, private userService: UserService) {
     this.dataSource = new MatTableDataSource();
     this.tableSource = new MatTableDataSource();
   }
@@ -38,6 +39,7 @@ export class ChatComponent implements OnInit, OnChanges {
   ngOnInit() {
     this.loadChannels();
     this.loadAllTags();
+    this.loadUserData();
   }
 
   ngOnChanges() {
@@ -100,6 +102,19 @@ export class ChatComponent implements OnInit, OnChanges {
       this.tags = tags;
     });
   }
+  private loadUserData() {
+    this.userService.getCurrentUser().subscribe(data => {
+      this.currentUser = data;
+    });
+  }
+  private isCurrentUser(user: User) {
+    if (user.username === this.currentUser.username) {
+      return true;
+    } else {
+      return false;
+    }
+}
+
 }
 
 function compare(a: number | string, b: number | string, isAsc: boolean) {
