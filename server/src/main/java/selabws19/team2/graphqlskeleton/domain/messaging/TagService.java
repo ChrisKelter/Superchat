@@ -62,7 +62,7 @@ public class TagService implements Serializable {
      * @param aliasDTO tag to be marked as an alias, will be created if not existing
      */
     @PreAuthorize("hasAuthority('ADMIN')")
-    public void combineTags(TagDTO originDTO, TagDTO aliasDTO) {
+    public boolean combineTags(TagDTO originDTO, TagDTO aliasDTO) {
         try {
             if (originDTO.isAlias()) {
                 throw new Exception("Origin tag is already an alias!");
@@ -74,8 +74,10 @@ public class TagService implements Serializable {
             alias.setAliasOf(originDTO.getId());
             tagRepository.save(alias);
 
+            return true;
         } catch(Exception e) {
             //TODO: Log exception
+            return false;
         }
     }
 }

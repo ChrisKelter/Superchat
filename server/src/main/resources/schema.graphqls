@@ -40,6 +40,7 @@ type Mutation {
     resetPassword(password: String, token: String): Boolean
     updatePassword(oldPassword: String, newPassword: String): Boolean
     createTag(input:TagInput):Tag
+    combineTags(input:TagInput, input:TagInput):Boolean
     updateMessage(input:MessageInput):Message
     deleteMessage(id:ID):Boolean
     updateSystemSettings(input:SystemSettingsInput):SystemSettings
@@ -82,11 +83,13 @@ input MessageInput {
 type Tag{
     id: ID
     name: String
+    isAlias: Boolean
 }
 
 input TagInput {
     id: ID
     name: String
+    isAlias: Boolean
 }
 
 input ChannelInput {
