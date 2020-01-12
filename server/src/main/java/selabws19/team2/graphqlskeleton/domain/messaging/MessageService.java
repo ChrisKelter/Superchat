@@ -10,7 +10,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
-
+import javax.servlet.http.Part;
+import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
+import java.io.IOException;
 import java.io.Serializable;
 import java.util.*;
 
@@ -23,12 +25,14 @@ public class MessageService implements Serializable {
     private final ChannelRepository channelRepository;
     private final TagRepository tagRepository;
     private final MessageFactory messageFactory;
+    private final StorageService storageService;
 
-    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository) {
+    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService) {
         this.messageRepository = messageRepository;
         this.channelRepository = channelRepository;
         this.messageFactory = messageFactory;
         this.tagRepository= tagRepository;
+        this.storageService = storageService;
     }
 
     @PreAuthorize("hasAuthority('USER')")
@@ -70,7 +74,7 @@ public class MessageService implements Serializable {
     }
 
     @PreAuthorize("hasAuthority('USER')")
-    public MessageDTO createMessage(MessageDTO message, int channel_id) {
+    public MessageDTO createMessage(MessageDTO message, int channel_id, Part attachment) {
 
         MessagingUser creator = AuthUtil.currentUser();
         Channel channel = channelRepository.findById(channel_id).orElse(null);
@@ -84,6 +88,16 @@ public class MessageService implements Serializable {
         newMessage.setText(message.getText());
         newMessage.setTimestamp(new Date());
         newMessage.setCreator(creator);
+
+        // save avatar if uploaded
+        if(attachment != null) {
+            try {
+                String fileName = storageService.store(attachment);
+                newMessage.setAttachment(fileName);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
 
         //Tags part
         Set<Tag> setOfTags = newMessage.getTags();

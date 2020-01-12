@@ -11,6 +11,8 @@ import {UserService} from '../data/user/user.service';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
 import {MessageTagDialogComponent} from "./message-tag-dialog/message-tag-dialog.component";
+import {MessageAttachmentDialogComponent} from "./message-attachment-dialog/message-attachment-dialog.component";
+import {Validators} from "@angular/forms";
 
 
 
@@ -33,6 +35,7 @@ export class ChatComponent implements OnInit, OnChanges {
   private dialogConfig = new MatDialogConfig();
 
   selectedTags: Tag[] = [];
+  attachment: File = null;
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
@@ -79,12 +82,7 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage.text = this.messageText;
     newMessage.tags = this.selectedTags;
 
-    console.log(this.selectedTags.forEach((element)=>{
-      console.log(element.name)
-      console.log(element.id)
-    }))
-
-    this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
+    this.channelService.sendMessage(newMessage, this.selectedChannel.id, this.attachment).subscribe(message => {
       this.chatData.push(message);
       this.tableSource._updateChangeSubscription();
       this.loadMessagesFromSelectedChannel();
@@ -167,11 +165,30 @@ export class ChatComponent implements OnInit, OnChanges {
       if (saveResult != null) {
         this.selectedTags = saveResult;
       }
-    })
+    });
 
   }
 
+  openAttachmentDialog() {
+    const dialogConfig = new MatDialogConfig();
 
+    dialogConfig.disableClose = false;
+    dialogConfig.autoFocus = true;
+    dialogConfig.width = '500px';
+    dialogConfig.maxHeight = '80vh';
+
+    dialogConfig.data = {
+      attachment: this.attachment,
+    };
+
+    const dialog = this.dialog.open(MessageAttachmentDialogComponent, dialogConfig);
+    dialog.afterClosed().subscribe(saveResult => {
+      if (saveResult != null) {
+        this.attachment = saveResult;
+      }
+    })
+
+  }
 
 
 }
