@@ -14,6 +14,7 @@ export const getAllMessages = gql`
             timestamp
             creator{
                 username
+                avatar
             }
         }
     }

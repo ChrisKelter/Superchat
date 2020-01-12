@@ -76,7 +76,7 @@ type Message {
 
 input MessageInput {
     id:ID
-    text:String
+    text: String
     tags: [TagInput]
     attachment: Upload
 }

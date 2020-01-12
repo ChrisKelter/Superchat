@@ -191,6 +191,7 @@ export const messageSubscription = gql`
       timestamp
       creator{
         username
+          avatar
       }
     }
   }`;
@@ -238,6 +239,7 @@ export const getAllMessagesFromChannel = gql`
       timestamp
       creator{
         username
+          avatar
       }
     }
   }

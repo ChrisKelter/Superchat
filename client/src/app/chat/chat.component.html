@@ -28,7 +28,7 @@
       <div *ngFor="let message of chatData">
         <div *ngIf="isCurrentUser(message.creator)" class="message">
           <mat-list-item class="creator-message"  (click)="openMessageDialog(message)">
-            <div class="chat-avatar" *ngIf="avatar" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chat-avatar" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
             <div class="chatdata">
               <span class="text-right"> {{message.creator.username}}</span>
               <p class="messageText">{{message.text}}</p>
@@ -38,7 +38,7 @@
         </div>
         <div *ngIf="!isCurrentUser(message.creator)"  class="message">
           <mat-list-item class="member-message">
-              <div class="chat-avatar" *ngIf="avatar" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chat-avatar" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
               <div class="chatdata">
                 <span class="text-right"> {{message.creator.username}}</span>
                 <p class="messageText">{{message.text}}</p>
