@@ -45,8 +45,19 @@ export class ManageMessageDialogComponent implements OnInit {
       }
       this.dialogRef.close(this.dialogResult);
     });
-
   }
+  deleteMessage() {
+    this.messageService.deleteMessageWithId(this.data.message.id).subscribe(deleted => {
+      if (deleted) {
+        console.log('Deleted message successfully');
+        this.messageService.getAllMessages();
+      } else {
+        console.log('Could not delete message');
+      }
+    });
+    this.dialogRef.close();
+  }
+
 }
 
 

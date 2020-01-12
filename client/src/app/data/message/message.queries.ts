@@ -50,3 +50,13 @@ export const updateMessage = gql`
         }
     }
 `;
+
+export interface DeleteMessage {
+  deleteMessage: boolean;
+}
+
+export const deleteMessage = gql`
+    mutation deleteMessage($id:ID){
+        deleteMessage(id:$id)
+    }
+`;
