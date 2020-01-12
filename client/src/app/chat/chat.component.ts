@@ -90,6 +90,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
     this.selectedTags = [];
     this.messageText = '';
+    this.attachment = null;
 
   }
 
