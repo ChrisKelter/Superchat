@@ -96,8 +96,15 @@
 }
 
 .main-container{
-  overflow: hidden;
   height: calc(100% - 64px);
+  background: darkgrey;
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+.if-container{
+  overflow: hidden;
+  height: 100%;
   background: darkgrey;
   margin-left: 0px;
   margin-right: 0px;
