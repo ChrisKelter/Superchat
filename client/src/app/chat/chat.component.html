@@ -18,12 +18,12 @@
 </div>
 
 <div class="main-container">
+  <div *ngIf="selectedChannel">
+    <mat-toolbar class="channel-bar">
+      <span>{{selectedChannel.name}}</span>
+    </mat-toolbar>
   <div class="content">
-    <div *ngIf="selectedChannel">
-      <mat-toolbar>
-        <span>{{selectedChannel.name}}</span>
-      </mat-toolbar>
-
+    
     <mat-list>
       <div *ngFor="let message of chatData">
         <div *ngIf="isCurrentUser(message.creator)" class="message">
