@@ -54,6 +54,7 @@ import {MatStepperModule} from '@angular/material/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
 import {MatBadgeModule} from '@angular/material/badge';
 import {ManageMessageDialogComponent} from './chat/manage-message-dialog/manage-message-dialog.component';
+import {MessageTagDialogComponent} from "./chat/message-tag-dialog/message-tag-dialog.component";
 
 @NgModule({
   declarations: [
@@ -78,7 +79,8 @@ import {ManageMessageDialogComponent} from './chat/manage-message-dialog/manage-
     InvitationsComponent,
     SubChannelDialogComponent,
     ResetPasswordComponent,
-    ManageMessageDialogComponent
+    ManageMessageDialogComponent,
+    MessageTagDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -138,7 +140,8 @@ import {ManageMessageDialogComponent} from './chat/manage-message-dialog/manage-
     ManageChannelDialogComponent,
     UserAddDialogComponent,
     SubChannelDialogComponent,
-    ManageMessageDialogComponent
+    ManageMessageDialogComponent,
+    MessageTagDialogComponent
   ]
 })
 export class AppModule {

@@ -10,6 +10,7 @@ import {User} from '../data/user/user';
 import {UserService} from '../data/user/user.service';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
+import {MessageTagDialogComponent} from "./message-tag-dialog/message-tag-dialog.component";
 
 
 
@@ -30,6 +31,8 @@ export class ChatComponent implements OnInit, OnChanges {
   avatar = DEFAULT_PROFILE_IMG;
   currentUser: User;
   private dialogConfig = new MatDialogConfig();
+
+  selectedTags: Tag[] = [];
 
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
@@ -72,19 +75,23 @@ export class ChatComponent implements OnInit, OnChanges {
 
   sendMessage() {
     let newMessage;
-    let newTag;
-    newTag = new Tag();
     newMessage = new Message();
     newMessage.text = this.messageText;
-    newTag.name = this.tagname;
-    newMessage.tags = [];
-    newMessage.tags[0] = newTag;
+    newMessage.tags = this.selectedTags;
+
+    console.log(this.selectedTags.forEach((element)=>{
+      console.log(element.name)
+      console.log(element.id)
+    }))
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
       this.chatData.push(message);
       this.tableSource._updateChangeSubscription();
       this.loadMessagesFromSelectedChannel();
     });
+
+    this.selectedTags = [];
+
   }
 
   onSelect(channel: Channel): void {
@@ -140,5 +147,31 @@ export class ChatComponent implements OnInit, OnChanges {
       }
     });
   }
+
+  openTagDialog() {
+    const dialogConfig = new MatDialogConfig();
+
+    dialogConfig.disableClose = false;
+    dialogConfig.autoFocus = true;
+    dialogConfig.width = '500px';
+    dialogConfig.maxHeight = '80vh';
+
+    const newMessage = new Message();
+    dialogConfig.data = {
+      message: newMessage,
+    };
+
+    const dialog = this.dialog.open(MessageTagDialogComponent, dialogConfig);
+    dialog.afterClosed().subscribe(saveResult => {
+      if (saveResult != null) {
+        this.selectedTags = saveResult;
+      }
+    })
+
+  }
+
+
+
+
 }
 

@@ -85,6 +85,7 @@ type Tag{
 }
 
 input TagInput {
+    id: ID
     name: String
 }
 

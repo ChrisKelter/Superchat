@@ -1,0 +1,18 @@
+<h1 mat-dialog-title>
+  <ng-container>Add Channel</ng-container>
+</h1>
+
+<mat-form-field appearance="outline">
+  <mat-label>Select Term</mat-label>
+  <mat-select name="term"
+              [(ngModel)]="selectedTags" multiple>
+    <mat-option *ngFor="let tag of tagList"
+                [value]="tag">{{tag.name}}</mat-option>
+  </mat-select>
+</mat-form-field>
+
+
+<mat-dialog-actions>
+  <button type="button" mat-raised-button (click)="doAbort()">Cancel</button>
+  <button type="submit" mat-raised-button (click)="doSave()" color="primary">Save</button>
+</mat-dialog-actions>
