@@ -10,7 +10,7 @@ import {User} from '../data/user/user';
 import {UserService} from '../data/user/user.service';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
-import {MessageTagDialogComponent} from "./message-tag-dialog/message-tag-dialog.component";
+import {MessageTagDialogComponent} from './message-tag-dialog/message-tag-dialog.component';
 
 
 
@@ -79,10 +79,10 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage.text = this.messageText;
     newMessage.tags = this.selectedTags;
 
-    console.log(this.selectedTags.forEach((element)=>{
-      console.log(element.name)
-      console.log(element.id)
-    }))
+    console.log(this.selectedTags.forEach((element) => {
+      console.log(element.name);
+      console.log(element.id);
+    }));
 
     this.channelService.sendMessage(newMessage, this.selectedChannel.id).subscribe(message => {
       this.chatData.push(message);
@@ -91,7 +91,7 @@ export class ChatComponent implements OnInit, OnChanges {
     });
 
     this.selectedTags = [];
-    this.messageText ='';
+    this.messageText = '';
 
   }
 
@@ -139,14 +139,18 @@ export class ChatComponent implements OnInit, OnChanges {
 
   public openMessageDialog(message: Message) {
     this.dialogConfig.data = {
-      message
+      message,
+      channel: this.selectedChannel,
     };
     const dialogRef = this.dialog.open(ManageMessageDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
+        console.log('Message editing success');
         this.loadMessagesFromSelectedChannel();
       }
+      this.loadMessagesFromSelectedChannel();
     });
+
   }
 
   openTagDialog() {
@@ -167,7 +171,7 @@ export class ChatComponent implements OnInit, OnChanges {
       if (saveResult != null) {
         this.selectedTags = saveResult;
       }
-    })
+    });
 
   }
 

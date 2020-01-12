@@ -31,30 +31,6 @@ public class MessageService implements Serializable {
         this.tagRepository= tagRepository;
     }
 
-    @PreAuthorize("hasAuthority('USER')")
-    boolean delete(int id) {
-        Optional<Message> optional = messageRepository.findById(id);
-        MessagingUser currentUser = AuthUtil.currentUser();
-
-        if (!optional.isPresent()) {
-            logger.info("'{}' tried to delete message with id '{}' that doesn't exist", currentUser.getUsername(), id);
-            return false;
-        }
-        Message toDelete = optional.get();
-        if (!toDelete.isCreator(currentUser)) {
-            logger.info("'{}' tried to delete message with id '{}' but is not creator of message", currentUser.getUsername(), id);
-            return false;
-        }
-        try {
-            messageRepository.delete(toDelete);
-            logger.info("Message '{}' was deleted by '{}'", id, currentUser.getUsername());
-            return true;
-        } catch (AccessDeniedException e) {
-            logger.info("'{}' tried to delete message with insufficient rights '{}'", currentUser.getUsername(), id);
-            return false;
-        }
-    }
-
     @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     Message save(Message message) {
         Message save = messageRepository.save(message);
@@ -63,11 +39,23 @@ public class MessageService implements Serializable {
         return save;
     }
 
-    @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
-    void delete(Message message) {
-        logger.info("message" + message.getText() + "deleted");
-        messageRepository.delete(message);
+    public boolean delete(int id) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<Message> originalOptional = messageRepository.findById(id);
+
+        Message toDelete= originalOptional.get();
+
+        try{
+            messageRepository.delete(toDelete);
+            logger.info("Message '{}'deleted by '{}'", id, currentUser.getUsername());
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.info("'{}' tried to delete Message '{}' with insufficient rights", currentUser.getUsername(), id);
+            return false;
+        }
+
     }
+ 
 
     @PreAuthorize("hasAuthority('USER')")
     public MessageDTO createMessage(MessageDTO message, int channel_id) {

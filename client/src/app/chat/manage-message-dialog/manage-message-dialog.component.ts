@@ -3,6 +3,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Message} from '../../data/message/message';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 import {MessageService} from '../../data/message/message.service';
+import {ChannelService} from '../../channel/channel.service';
 
 @Component({
   selector: 'app-message-dialog-component',
@@ -19,6 +20,7 @@ export class ManageMessageDialogComponent implements OnInit {
   constructor(private dialogRef: MatDialogRef<ManageMessageDialogComponent>,
               private formBuilder: FormBuilder,
               private messageService: MessageService,
+              private channelService: ChannelService,
               @Inject(MAT_DIALOG_DATA) public data) {
     this.message = Object.assign(new Message(), this.data.message);
 
@@ -49,10 +51,10 @@ export class ManageMessageDialogComponent implements OnInit {
   deleteMessage() {
     this.messageService.deleteMessageWithId(this.data.message.id).subscribe(deleted => {
       if (deleted) {
-        console.log('Deleted message successfully');
-        this.messageService.getAllMessages();
+        console.log('Deleted message')
+        this.channelService.getAllMessagesFromChannel(this.data.channel.id);
       } else {
-        console.log('Could not delete message');
+        console.log('Could not delete Message');
       }
     });
     this.dialogRef.close();
