@@ -1,0 +1,69 @@
+Vagrant.require_version ">= 1.3.5"
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/xenial64"
+
+  config.vm.network "forwarded_port", guest: 8080, host: 8080
+  config.vm.provider "virtualbox" do |vm|
+    vm.memory = 2048
+  end
+
+  TIMEZONE = begin
+    offset = Time.now.getlocal.gmt_offset / 3600
+    sign = '+-+'[offset <=> 0]
+    "Etc/GMT#{sign}#{offset}"
+  end
+
+  DEPENDENCIES = <<-SHELL
+    # Set correct time zone.
+    timedatectl set-timezone '#{TIMEZONE}'
+
+    apt-get update -q
+    apt-get install -y -q openjdk-8-jdk
+    apt-get install -y -q unzip
+
+    # Install Gradle.
+    wget https://services.gradle.org/distributions/gradle-6.0.1-bin.zip -P /tmp
+    unzip -d /opt/gradle /tmp/gradle-*.zip
+    
+    # Set path variables for Gradle.
+    export GRADLE_HOME=/opt/gradle/gradle-6.0.1
+    export PATH=$GRADLE_HOME/bin:$PATH
+
+    # Make directory for superchat and copy files.
+    cp -R /vagrant/. ~/superchat/
+
+    # Automatically change to `~/superchat/` when connecting via SSH.
+    if ! grep -q 'cd ~/superchat/' /home/ubuntu/.bashrc; then
+      echo 'cd ~/superchat/' >> /home/ubuntu/.bashrc
+    fi
+  SHELL
+
+  config.vm.provision "build",
+    type: "shell", run: "never", inline: <<-SHELL
+      #{DEPENDENCIES}
+      cd ~/superchat/
+      gradle clean build
+    SHELL
+
+  config.vm.provision "run",
+    type: "shell", inline: <<-SHELL
+      #{DEPENDENCIES}
+      cd ~/superchat/
+      gradle clean
+
+      # Start `gradle` in the background and send its output to file descriptor 3.
+      exec 3< <(gradle bootRun)
+
+      # Read the output until server is started.
+      while read -rs line; do
+        case "$line" in
+          *"Started Graphql"*) break;;
+          *) echo "$line";;
+        esac
+      done <&3
+
+      # Close the file descriptor.
+      exec 3<&-
+    SHELL
+end
