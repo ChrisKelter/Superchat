@@ -43,11 +43,16 @@ public class MessageService implements Serializable {
         return save;
     }
 
+    @PreAuthorize("hasAuthority('USER')")
     public boolean delete(int id) {
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Message> originalOptional = messageRepository.findById(id);
 
         Message toDelete= originalOptional.get();
+        if (!(toDelete.isCreator(currentUser))) {
+            logger.info("'{}' tried to delete message with id '{}' but is not creator of message", currentUser.getUsername(), id);
+            return false;
+        }
 
         try{
             messageRepository.delete(toDelete);
@@ -151,13 +156,18 @@ public class MessageService implements Serializable {
     public Tag getTag(String name) { return tagRepository.findByName(name); }
 
 
-    //TODO: add preauthorized
+    @PreAuthorize("hasAuthority('USER')")
     public MessageDTO update(MessageDTO updated) {
 
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Message> originalOptional = messageRepository.findById(updated.getId());
         try {
             Message original = originalOptional.get();
+
+            if (!(original.isCreator(currentUser))) {
+                logger.info("'{}' tried to update message with id '{}' but is not creator of message", currentUser.getUsername(), original.getId());
+                return null;
+            }
             if(updated.getText() != null && !updated.getText().isEmpty()){
                 original.setText(updated.getText());
             }
