@@ -26,7 +26,6 @@ export class Message {
   timestamp: Date;
   creator: User;
   tags: Tag[];
-  attachment: string;
 }
 
 

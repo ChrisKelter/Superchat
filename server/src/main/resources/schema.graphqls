@@ -72,7 +72,6 @@ type Message {
     timestamp: String
     creator: User
     tags: [Tag]
-    attachment: String
 }
 
 input MessageInput {

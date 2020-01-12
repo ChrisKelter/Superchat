@@ -241,7 +241,6 @@ export const getAllMessagesFromChannel = gql`
         username
           avatar
       }
-        attachment
     }
   }
 `;
