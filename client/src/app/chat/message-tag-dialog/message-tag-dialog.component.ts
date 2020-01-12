@@ -26,12 +26,7 @@ export class MessageTagDialogComponent implements OnInit{
               private tagService: TagService,
               @Inject(MAT_DIALOG_DATA) public data) {
 
-    this.message = Object.assign(new Message(), this.data.message);
-
-    this.formGroup = this.formBuilder.group({
-        name: [this.message.text]
-      }
-    );
+    this.selectedTags = this.data.tags;
   }
 
   ngOnInit(): void {

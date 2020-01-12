@@ -91,6 +91,7 @@ export class ChatComponent implements OnInit, OnChanges {
     });
 
     this.selectedTags = [];
+    this.messageText ='';
 
   }
 
@@ -156,9 +157,9 @@ export class ChatComponent implements OnInit, OnChanges {
     dialogConfig.width = '500px';
     dialogConfig.maxHeight = '80vh';
 
-    const newMessage = new Message();
+
     dialogConfig.data = {
-      message: newMessage,
+      tags: this.selectedTags,
     };
 
     const dialog = this.dialog.open(MessageTagDialogComponent, dialogConfig);
