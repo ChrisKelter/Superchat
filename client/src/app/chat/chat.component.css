@@ -7,14 +7,14 @@
   background-color: #f1f1f1;
   border-radius: 5px;
   padding: 10px;
-  margin: 10px 0;
+  margin: 10px;
   margin-left: 10px;
+  margin-right: 10px;
   display: block;
   height: auto;
-  margin-right: 10px;
   line-break: anywhere;
   float: right;
-  max-width: 500px;
+  max-width: 50%;
 }
 
 .member-message {
@@ -22,14 +22,14 @@
   background-color: #f1f1f1;
   border-radius: 5px;
   padding: 10px;
-  margin: 10px 0;
+  margin: 10px;
   margin-left: 10px;
+  margin-right: 10px;
   display: block;
   height: auto;
-  margin-right: 10px;
   line-break: anywhere;
   float:left;
-  max-width: 500px;
+  max-width: 50%;
 }
 
 

@@ -89,7 +89,7 @@ export class ChatComponent implements OnInit, OnChanges {
     });
 
     this.selectedTags = [];
-    this.messageText ='';
+    this.messageText = '';
 
   }
 
@@ -106,6 +106,7 @@ export class ChatComponent implements OnInit, OnChanges {
   private loadMessagesFromSelectedChannel() {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
       this.chatData = messages;
+      this.chatData = this.chatData.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     });
   }
 
@@ -137,14 +138,18 @@ export class ChatComponent implements OnInit, OnChanges {
 
   public openMessageDialog(message: Message) {
     this.dialogConfig.data = {
-      message
+      message,
+      channel: this.selectedChannel,
     };
     const dialogRef = this.dialog.open(ManageMessageDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
+        console.log('Message editing success');
         this.loadMessagesFromSelectedChannel();
       }
+      this.loadMessagesFromSelectedChannel();
     });
+
   }
 
   openTagDialog() {

@@ -50,4 +50,8 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
     public MessageDTO updateMessage(MessageDTO message) {
         return messageService.update(message);
     }
+
+    public boolean deleteMessage(int id){
+        return messageService.delete(id);
+    }
 }

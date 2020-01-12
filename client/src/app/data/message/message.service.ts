@@ -9,8 +9,11 @@ import {
   getAllMessages,
   createMessage,
   UpdateMessage,
-  updateMessage
+  updateMessage,
+  DeleteMessage,
+  deleteMessage
 } from './message.queries';
+
 
 @Injectable({
   providedIn: 'root'
@@ -38,6 +41,13 @@ export class MessageService {
       mutation: updateMessage,
       variables: {message}
     }).pipe(map(res => res.data.updateMessage));
+  }
+
+  public deleteMessageWithId(id: number) {
+    return this.apollo.mutate<DeleteMessage>({
+      mutation: deleteMessage,
+      variables: {id}
+    }).pipe(map(res => res.data.deleteMessage));
   }
 }
 
