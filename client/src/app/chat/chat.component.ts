@@ -108,6 +108,7 @@ export class ChatComponent implements OnInit, OnChanges {
   private loadMessagesFromSelectedChannel() {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
       this.chatData = messages;
+      this.chatData = this.chatData.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     });
   }
 
