@@ -10,9 +10,9 @@ import {User} from '../data/user/user';
 import {UserService} from '../data/user/user.service';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
-import {MessageTagDialogComponent} from "./message-tag-dialog/message-tag-dialog.component";
-import {MessageAttachmentDialogComponent} from "./message-attachment-dialog/message-attachment-dialog.component";
-import {Validators} from "@angular/forms";
+import {MessageTagDialogComponent} from './message-tag-dialog/message-tag-dialog.component';
+import {MessageAttachmentDialogComponent} from './message-attachment-dialog/message-attachment-dialog.component';
+import {Validators} from '@angular/forms';
 
 
 
@@ -192,10 +192,25 @@ export class ChatComponent implements OnInit, OnChanges {
       if (saveResult != null) {
         this.attachment = saveResult;
       }
-    })
+    });
 
   }
 
+  private hasAvatar(message: Message) {
+    if (message.creator.avatar) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+
+  private hasTags(message: Message) {
+    if (message.tags) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 
 }
 
