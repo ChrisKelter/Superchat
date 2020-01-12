@@ -91,10 +91,10 @@ export class ChannelService {
     }).pipe(map(result => result.data.allMessagesFromChannel));
   }
 
-  public sendMessage(message: Message, id: number) {
+  public sendMessage(message: Message, id: number, attachment: File) {
     return this.apollo.mutate<MessageForChannel>({
       mutation: createMessageForChannel,
-      variables: {message, id}
+      variables: {message, id, attachment}
     }).pipe(map(result => result.data.messageForChannel));
   }
 

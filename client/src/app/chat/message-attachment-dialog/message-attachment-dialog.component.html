@@ -1,0 +1,16 @@
+<h1 mat-dialog-title>
+  <ng-container>Add Attachment to Message</ng-container>
+</h1>
+
+<form [formGroup]="attachmentForm">
+  <mat-form-field>
+    <ngx-mat-file-input formControlName="attachment" placeholder="File" ></ngx-mat-file-input>
+    <mat-icon matSuffix>attach_file</mat-icon>
+  </mat-form-field>
+</form>
+
+<mat-dialog-actions>
+  <button type="button" mat-raised-button (click)="doAbort()">Cancel</button>
+  <button type="submit" mat-raised-button (click)="doSave()" color="primary">Save</button>
+</mat-dialog-actions>
+

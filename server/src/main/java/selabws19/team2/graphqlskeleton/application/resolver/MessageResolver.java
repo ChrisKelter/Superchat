@@ -3,11 +3,14 @@ package selabws19.team2.graphqlskeleton.application.resolver;
 import com.coxautodev.graphql.tools.GraphQLMutationResolver;
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import com.coxautodev.graphql.tools.GraphQLSubscriptionResolver;
+import graphql.schema.DataFetchingEnvironment;
 import org.reactivestreams.Publisher;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.MessageService;
+import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
+import javax.servlet.http.Part;
 import java.util.Collection;
 
 
@@ -26,8 +29,9 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
      * @param channel_id
      * @return
      */
-    public MessageDTO createMessage(MessageDTO message, int channel_id) {
-        return messageService.createMessage(message,channel_id);
+    public MessageDTO createMessage(MessageDTO message, int channel_id, Part tmp, DataFetchingEnvironment env) {
+        Part attachment = env.getArgument("attachment");
+        return messageService.createMessage(message,channel_id, attachment);
     }
 
     /**

@@ -36,6 +36,8 @@ class Message {
     @ManyToMany(fetch = FetchType.EAGER)
     Set<Tag> tags = new HashSet<>();
 
+    private String attachment;
+
     public boolean isCreator(MessagingUser user){return creator.equals(user);}
 
     public boolean isDeleted() {
@@ -84,5 +86,13 @@ class Message {
 
     public void setTags(Set<Tag> tags) {
         this.tags = tags;
+    }
+
+    public String getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(String attachment) {
+        this.attachment = attachment;
     }
 }

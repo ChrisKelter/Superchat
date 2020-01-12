@@ -1,11 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
-
-import {Message} from "../../channel/Channel";
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {TagService} from "../../tags/tag.service";
 import {Tag} from "../../tags/Tag";
-import {FormControl} from "@angular/forms";
-
 
 @Component({
   selector: 'app-message-tag-dialog',
@@ -29,8 +25,7 @@ export class MessageTagDialogComponent implements OnInit{
         this.tagList = tags;
       })
   }
-
-
+  
   doSave() {
       this.selectedTags.forEach((element)=>{
         console.log(element.name)

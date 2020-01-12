@@ -31,7 +31,7 @@ type Mutation {
     removeModerators(channelId:ID!, users:[UserInput]):Boolean
     removeUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
-    createMessage(input:MessageInput, id:ID):Message
+    createMessage(input:MessageInput, id:ID, attachment: Upload):Message
     addSubChannel(channelId:ID!,name:String):Channel
     initResetPassword(username:String, captchaToken:String):Boolean
     resetPasswordTokenExists(token:String): Boolean
@@ -77,6 +77,7 @@ input MessageInput {
     id:ID
     text:String
     tags: [TagInput]
+    attachment: Upload
 }
 
 type Tag{
