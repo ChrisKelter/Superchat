@@ -22,6 +22,10 @@
 .project
 .settings/
 
+# Vagrant
+.vagrant/
+./*log
+
 # misc
 **/.sass-cache/
 **/connect.lock/
