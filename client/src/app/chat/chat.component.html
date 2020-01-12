@@ -33,6 +33,7 @@
               <span class="text-right"> {{message.creator.username}}</span>
               <p class="messageText">{{message.text}}</p>
               <span class="time-right">{{message.timestamp}}</span>
+              <div class="chat-avatar" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.attachment+')'}"></div>
             </div>
           </mat-list-item>
         </div>

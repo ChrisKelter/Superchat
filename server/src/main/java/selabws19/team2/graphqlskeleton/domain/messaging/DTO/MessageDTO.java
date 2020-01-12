@@ -17,6 +17,7 @@ public class MessageDTO {
     private String text;
     private Date timestamp;
     private Set<TagDTO> tags=new HashSet<>();
+    private String attachment;
 
     public int getId() {
         return id;
@@ -56,5 +57,13 @@ public class MessageDTO {
 
     public void setTags(Set<TagDTO> tags) {
         this.tags = tags;
+    }
+
+    public String getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(String attachment) {
+        this.attachment = attachment;
     }
 }
