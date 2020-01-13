@@ -1,0 +1,27 @@
+<h1 mat-dialog-title>
+  <ng-container *ngIf="newTag">Add Tag</ng-container>
+  <ng-container *ngIf="!newTag">Edit Tag</ng-container>
+</h1>
+
+<form [formGroup]="tagFormGroup">
+  <mat-form-field class="form-full-width">
+    <input matInput
+           placeholder="name"
+           type="text"
+           name="name"
+           id="name"
+           formControlName="name"
+           [errorStateMatcher]="errorMatcher"
+           required>
+    <mat-error *ngIf="tagFormGroup.get('name').hasError('nameExists')">
+      Tag already exists
+    </mat-error>
+  </mat-form-field>
+
+  <mat-slide-toggle name="enabled" id="enabled" formControlName="enabled" color="primary">Enabled</mat-slide-toggle>
+
+  <mat-dialog-actions>
+    <button mat-raised-button color="primary" (click)="doSave()" [disabled]="!tagFormGroup.valid">Speichern</button>
+    <button mat-raised-button (click)="doAbort()">Abbrechen</button>
+  </mat-dialog-actions>
+</form>
