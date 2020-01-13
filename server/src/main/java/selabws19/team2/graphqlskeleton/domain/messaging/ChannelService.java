@@ -6,6 +6,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
@@ -29,13 +31,16 @@ public class ChannelService implements Serializable {
     private final ChannelFactory channelFactory;
     private final UserFactory userFactory;
     private final InvitationListener invitationListener;
+    private final LogService logService;
 
 
-    public ChannelService(ChannelFactory channelFactory, ChannelRepository repository, UserFactory userFactory, InvitationListener invitationListener) {
+    public ChannelService(ChannelFactory channelFactory, ChannelRepository repository, UserFactory userFactory, InvitationListener invitationListener,
+                          LogService logService) {
         this.channelFactory = channelFactory;
         this.repository = repository;
         this.userFactory = userFactory;
         this.invitationListener = invitationListener;
+        this.logService = logService;
     }
 
     /**
@@ -199,6 +204,7 @@ public class ChannelService implements Serializable {
         try {
             repository.delete(toDelete);
             logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
+            logService.log(currentUser.getUsername(), LogEvent.CHANNEL_DELETE, "deleted channel "+id);
             invitationListener.onInvitationUpdate(currentUser);
             return true;
         } catch (AccessDeniedException e) {
