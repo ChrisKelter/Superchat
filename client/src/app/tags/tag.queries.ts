@@ -12,6 +12,21 @@ export const getAllTags = gql`
     allTags{
       id
       name
+      isAlias
+    }
+  }
+`;
+
+export interface AllOriginTags {
+  allOriginTags: Tag[];
+}
+
+export const getOriginTags = gql`
+  query allOriginTags{
+    allOriginTags{
+      id
+      name
+      isAlias
     }
   }
 `;

@@ -2,7 +2,7 @@ import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {Tag} from './Tag';
-import {AllTags, createTag, CreateTag, getAllTags} from './tag.queries';
+import {AllOriginTags, AllTags, createTag, CreateTag, getAllTags, getOriginTags} from './tag.queries';
 import {Injectable} from '@angular/core';
 import {Message} from "../channel/Channel";
 
@@ -19,6 +19,13 @@ export class TagService {
       query: getAllTags
     }).pipe(
       map(result => result.data.allTags)
+    );
+  }
+  public getAllOrigin(): Observable<Tag[]> {
+    return this.apollo.query<AllOriginTags>({
+      query: getOriginTags
+    }).pipe(
+      map(result => result.data.allOriginTags)
     );
   }
   public addTag(tag: Tag) {

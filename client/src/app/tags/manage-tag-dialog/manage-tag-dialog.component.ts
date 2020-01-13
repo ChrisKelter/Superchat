@@ -22,16 +22,19 @@ export class ManageTagDialogComponent implements OnInit {
     this.tag = Object.assign(new Tag(), this.data.tag);
     this.newTag = this.data.newTag;
     const allTags = this.data.allTags;
+    this.originTags = this.data.originTags;
 
     this.tagFormGroup = this.formBuilder.group({
       name: [this.tag.name, Validators.compose(
         [this.newTag ? Validators.required : null, this.newTag ? this.nameValidator(allTags) : null]
       )],
+      isAlias: [this.tag.isAlias, Validators.required]
     });
   }
   tagFormGroup: FormGroup;
   tag: Tag;
   newTag: boolean;
+  originTags: Tag[];
 
   dialogResult = {
     success: false,
@@ -71,6 +74,4 @@ export class ManageTagDialogComponent implements OnInit {
       return (condition) ? { nameExists: true} : null;
     };
   }
-
-
 }

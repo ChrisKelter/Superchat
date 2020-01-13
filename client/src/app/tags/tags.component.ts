@@ -6,6 +6,7 @@ import {Message} from "../channel/Channel";
 import {ManageUserDialogComponent} from '../manage-user/manage-user-dialog/manage-user-dialog.component';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageTagDialogComponent} from './manage-tag-dialog/manage-tag-dialog.component';
+import {User} from '../data/user/user';
 
 
 @Component({
@@ -19,12 +20,13 @@ export class TagsComponent implements OnInit {
     duration: 5000
   };
   dataSource: MatTableDataSource<Tag>;
-  tagName: string;
+  name: string;
   dialogConfig = new MatDialogConfig();
-  displayedColumns = ['name'];
+  displayedColumns = ['name', 'action'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
   allTags: Tag[];
+  originTags: Tag[];
 
   constructor(
     private tagService: TagService,
@@ -47,6 +49,9 @@ export class TagsComponent implements OnInit {
       this.dataSource.paginator = this.paginator;
       this.dataSource.sort = this.sort;
     });
+    this.tagService.getAllOrigin().subscribe(tags => {
+      this.originTags = tags;
+    });
   }
 
   public filterTags(value: string) {
@@ -55,17 +60,6 @@ export class TagsComponent implements OnInit {
     if (this.dataSource.paginator) {
       this.dataSource.paginator.firstPage();
     }
-  }
-
-  addTag() {
-    let newTag;
-    newTag = new Tag()
-    newTag.name = this.tagName;
-
-    this.tagService.addTag(newTag).subscribe(tag => {
-      this.dataSource._updateChangeSubscription();
-      this.loadTags();
-    });
   }
 
   public openAddTag() {
@@ -81,10 +75,35 @@ export class TagsComponent implements OnInit {
       if (saveResult && saveResult.success) {
         this.dataSource.data.push(saveResult.tag);
         this.dataSource._updateChangeSubscription();
-        this.snackBar.open('Added new user successfully', '', this.snackBackConfig);
-      } else if(saveResult) {
-        this.snackBar.open('Failed to add user', '', this.snackBackConfig);
+        this.snackBar.open('Added new tag successfully', '', this.snackBackConfig);
+      } else if (saveResult) {
+        this.snackBar.open('Failed to add tag', '', this.snackBackConfig);
       }
     });
+  }
+
+  public openEditTag(editTag: Tag) {
+    this.dialogConfig.data = {
+      tag: editTag,
+      newTag: false,
+      allTags: this.allTags,
+      originTags: this.originTags
+    };
+
+    const dialogRef = this.dialog.open(ManageTagDialogComponent, this.dialogConfig);
+    dialogRef.afterClosed().subscribe(saveResult => {
+      if (saveResult && saveResult.success) {
+        this.replaceTag(saveResult.tag);
+        this.snackBar.open('Edited tag successfully', '', this.snackBackConfig);
+      } else if (saveResult) {
+        this.snackBar.open('Failed to edit tag', '', this.snackBackConfig);
+      }
+    });
+  }
+
+  private replaceTag(tag: Tag) {
+    const index = this.dataSource.data.findIndex(p => p.name === tag.name);
+    this.dataSource.data[index] = tag;
+    this.dataSource._updateChangeSubscription();
   }
 }

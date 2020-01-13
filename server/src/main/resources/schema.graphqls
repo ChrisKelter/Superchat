@@ -9,6 +9,7 @@ type Query {
     allDepartments: [Department]
     sendTestMail: Boolean
     allTags: [Tag]
+    allOriginTags: [Tag]
     allMessagesFromChannel(id:ID):[Message]
     allLogs: [Log]
     invitations: [Channel]
