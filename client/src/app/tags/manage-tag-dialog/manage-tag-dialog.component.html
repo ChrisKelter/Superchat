@@ -14,11 +14,11 @@
            [errorStateMatcher]="errorMatcher"
            required>
     <mat-error *ngIf="tagFormGroup.get('name').hasError('nameExists')">
-      Tag already exists
+      Tag already exists or doesn't start with a '#'.
     </mat-error>
   </mat-form-field>
 
-  <mat-slide-toggle name="enabled" id="enabled" formControlName="enabled" color="primary">Enabled</mat-slide-toggle>
+  <mat-slide-toggle *ngIf="!newTag" name="alias" id="alias" formControlName="alias" color="primary">alias of another tag</mat-slide-toggle>
 
   <mat-dialog-actions>
     <button mat-raised-button color="primary" (click)="doSave()" [disabled]="!tagFormGroup.valid">Speichern</button>

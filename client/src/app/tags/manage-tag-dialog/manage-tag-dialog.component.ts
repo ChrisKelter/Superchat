@@ -66,8 +66,9 @@ export class ManageTagDialogComponent implements OnInit {
   nameValidator(allTags: Tag[]): ValidatorFn  {
     return (control: AbstractControl) => {
       const name = control.value;
-      const condition = allTags.findIndex(t => t.name === name) > 0;
-      return condition ? { nameExists: true} : null;
+      const regex = new RegExp('#[^ ]+');
+      const condition = allTags.findIndex(t => t.name === name) > 0 || !regex.test(name);
+      return (condition) ? { nameExists: true} : null;
     };
   }
 
