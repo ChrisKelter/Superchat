@@ -73,7 +73,7 @@ export class TagsComponent implements OnInit {
     this.dialogConfig.data = {
       tag: newTag,
       newTag: true,
-      allUTags: this.allTags
+      allTags: this.allTags
     };
 
     const dialogRef = this.dialog.open(ManageTagDialogComponent, this.dialogConfig);

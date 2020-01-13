@@ -146,7 +146,8 @@ import {ManageTagDialogComponent} from './tags/manage-tag-dialog/manage-tag-dial
     SubChannelDialogComponent,
     ManageMessageDialogComponent,
     MessageTagDialogComponent,
-    MessageAttachmentDialogComponent
+    MessageAttachmentDialogComponent,
+    ManageTagDialogComponent,
   ]
 })
 export class AppModule {

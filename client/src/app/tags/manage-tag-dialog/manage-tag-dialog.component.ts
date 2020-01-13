@@ -2,12 +2,6 @@ import {Component, Inject, OnInit} from '@angular/core';
 import {CrossFieldErrorMatcher} from '../../error/CrossFieldErrorMatcher';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators} from '@angular/forms';
-import {UserService} from '../../data/user/user.service';
-import {AuthService} from '../../authentication/auth.service';
-import {User, UserRole} from '../../data/user/user';
-import {Department} from '../../data/user/department';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
 import {Tag} from '../Tag';
 import {TagService} from '../tag.service';
 
