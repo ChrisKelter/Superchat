@@ -13,6 +13,8 @@ import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTo
 import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.domain.email.Email;
 import selabws19.team2.graphqlskeleton.domain.email.EmailService;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
@@ -35,7 +37,7 @@ public class AuthenticationService {
     private final PasswordResetUtil passwordResetUtil;
     private final EmailService emailService;
     private final CaptchaUtil captchaUtil;
-    private final Logger logger = LoggerFactory.getLogger(AuthenticationService.class);
+    private final LogService logService;
 
     public AuthenticationService(@Lazy UserService userService,
                                  AuthUserUtil authUserutil,
@@ -43,7 +45,8 @@ public class AuthenticationService {
                                  RefreshTokenUtil refreshTokenUtil,
                                  PasswordResetUtil passwordResetUtil,
                                  EmailService emailService,
-                                 CaptchaUtil captchaUtil) {
+                                 CaptchaUtil captchaUtil,
+                                 LogService logService) {
         this.userService = userService;
         this.authUserUtil = authUserutil;
         this.authenticationController = authenticationController;
@@ -51,6 +54,7 @@ public class AuthenticationService {
         this.passwordResetUtil = passwordResetUtil;
         this.emailService = emailService;
         this.captchaUtil = captchaUtil;
+        this.logService = logService;
     }
 
     @Value("${auth.password.rest.link}")
@@ -87,6 +91,7 @@ public class AuthenticationService {
 
             try {
                 emailService.send(email);
+                logService.log(username, LogEvent.PASSWORD_RESET, "requested password reset email");
                 return true;
             } catch (MessagingException e) {
                 return false;
@@ -99,6 +104,7 @@ public class AuthenticationService {
             PasswordReset passwordReset = passwordResetUtil.load(resetToken);
             authenticationController.authenticateForPasswordReset(passwordReset.getUser().getUsername());
             userService.updatePassword(passwordReset.getUser().getUsername(), password);
+            logService.log(passwordReset.getUser().getUsername(), LogEvent.PASSWORD_RESET, "reset his password");
             passwordResetUtil.delete(passwordReset);
             return true;
         }
@@ -116,6 +122,7 @@ public class AuthenticationService {
 
             AuthUser user = authUserUtil.load(username);
             RefreshToken refreshToken = refreshTokenUtil.generateRefreshToken(user);
+            logService.log(username, LogEvent.LOGIN, "logged in");
             return new AuthData(accessToken, refreshToken.getToken(), true);
         }
 

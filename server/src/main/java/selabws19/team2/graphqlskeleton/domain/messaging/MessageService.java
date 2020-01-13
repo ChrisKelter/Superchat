@@ -6,7 +6,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 
 import java.io.Serializable;
@@ -23,11 +26,14 @@ public class MessageService implements Serializable {
     private final MessageRepository messageRepository;
     private final ChannelRepository channelRepository;
     private final MessageFactory messageFactory;
+    private final LogService logService;
 
-    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory) {
+    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory,
+                          LogService logService) {
         this.messageRepository = messageRepository;
         this.channelRepository = channelRepository;
         this.messageFactory = messageFactory;
+        this.logService = logService;
     }
 
     Collection<Message> getAllMessages() {
@@ -45,6 +51,7 @@ public class MessageService implements Serializable {
     @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
     void delete(Message message) {
         logger.info("message" + message.getText() + "deleted");
+        logService.log(AuthUtil.currentUser().getUsername(), LogEvent.MESSAGE_DELETE, "deleted message "+message.getId());
         messageRepository.delete(message);
     }
 
