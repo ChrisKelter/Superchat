@@ -77,6 +77,7 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   sendMessage() {
+    console.log(this.selectedChannel)
     let newMessage;
     newMessage = new Message();
     newMessage.text = this.messageText;

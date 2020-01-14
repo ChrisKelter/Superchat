@@ -473,9 +473,13 @@ public class ChannelService implements Serializable {
         Optional<Channel> optional = repository.findById(channelId);
         Channel channel = optional.get();
 
-        SubChannel subChannel = new SubChannel();
+        Channel subChannel = new Channel();
         subChannel.setCreator(currentUser);
         subChannel.setName(name);
+        subChannel.setIsBlocked(channel.getIsBlocked());
+        subChannel.setUsers(channel.getUsers());
+        subChannel.setModerators(channel.getModerators());
+        repository.save(subChannel);
         channel.add(subChannel);
         return channelFactory.createDTO(repository.save(channel));
     }
