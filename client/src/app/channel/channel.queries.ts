@@ -241,6 +241,10 @@ export const getAllMessagesFromChannel = gql`
         username
           avatar
       }
+        tags{
+            id
+            name
+        }
     }
   }
 `;
