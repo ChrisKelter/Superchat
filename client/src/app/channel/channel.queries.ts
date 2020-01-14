@@ -263,6 +263,7 @@ export const createMessageForChannel = gql`
             creator{
                 username
             }
+            attachment
         }
     }
 `;
