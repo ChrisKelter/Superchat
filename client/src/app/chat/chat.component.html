@@ -26,26 +26,31 @@
 
     <mat-list>
       <div *ngFor="let message of chatData">
-        <div *ngIf="isCurrentUser(message.creator)" class="message">
-          <mat-list-item class="creator-message"  (click)="openMessageDialog(message)">
+        <div *ngIf="isCreator(message)" class="m">
+          <mat-list-item class="creator-message">
             <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
             <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
             <div class="chatdata">
-              <span class="text-right"> {{message.creator.username}}</span>
+              <span class="username"> {{message.creator.username}}</span>
+              <button class="text-right" mat-button (click)="openMessageDialog(message)">
+                <mat-icon>edit</mat-icon>
+              </button>
               <p class="messageText">{{message.text}}</p>
               <span class="time-right">{{message.timestamp}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
             </div>
           </mat-list-item>
         </div>
-        <div *ngIf="!isCurrentUser(message.creator)"  class="message">
+        <div *ngIf="!isCreator(message)"  class="m">
           <mat-list-item class="member-message">
             <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
             <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
-              <div class="chatdata">
-                <span class="text-right"> {{message.creator.username}}</span>
-                <p class="messageText">{{message.text}}</p>
-                <span class="time-right">{{message.timestamp}}</span>
-              </div>
+            <div class="chatdata">
+              <span class="username"> {{message.creator.username}}</span>
+              <p class="messageText">{{message.text}}</p>
+              <span class="time-right">{{message.timestamp}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+            </div>
           </mat-list-item>
         </div>
       </div>

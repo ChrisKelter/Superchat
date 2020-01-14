@@ -70,8 +70,13 @@
  }
 
 .text-left{
-  float: float;
+  float: left;
   color: #aa6e6d;
+  line-break: strict;
+}
+.username{
+  float: left;
+  color: #3f51b5;
 }
 
 .messageText{
@@ -80,6 +85,7 @@
   line-height: 26px;
   font-size: 16px;
   border-radius: 7px;
+  margin-top: 40px;
   margin-bottom: 30px;
   margin-left: 10px;
   width: 90%;

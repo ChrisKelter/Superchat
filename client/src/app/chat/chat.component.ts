@@ -23,7 +23,7 @@ import {Validators} from '@angular/forms';
 })
 export class ChatComponent implements OnInit, OnChanges {
 
-  messageText: string = '';
+  messageText: string;
   tagname: string;
   chatData: Message[];
   tags: Tag[] = [];
@@ -58,6 +58,7 @@ export class ChatComponent implements OnInit, OnChanges {
     this.loadChannels();
     this.loadAllTags();
     this.loadUserData();
+    this.messageText = '';
   }
 
   ngOnChanges() {
@@ -81,7 +82,7 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage = new Message();
     newMessage.text = this.messageText;
     newMessage.tags = this.selectedTags;
-    if((this.messageText != '') || (this.attachment != null)){
+    if ((this.messageText != '') || (this.attachment != null)) {
 
       this.channelService.sendMessage(newMessage, this.selectedChannel.id, this.attachment).subscribe(message => {
         this.chatData.push(message);
@@ -110,14 +111,14 @@ export class ChatComponent implements OnInit, OnChanges {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
       this.chatData = messages;
 
-      this.chatData = this.chatData.sort((n1,n2)=> {
-        if ((n1.id - n2.id) > 0){
-          console.log(n1.id + ">" + n2.id);
+      this.chatData = this.chatData.sort((n1, n2) => {
+        if ((n1.id - n2.id) > 0) {
+          console.log(n1.id + '>' + n2.id);
           return 1;
         }
 
         if ((n1.id - n2.id) < 0) {
-          console.log(n1.id + "<" + n2.id);
+          console.log(n1.id + '<' + n2.id);
           return -1;
         }
 
@@ -144,8 +145,8 @@ export class ChatComponent implements OnInit, OnChanges {
     });
   }
 
-  private isCurrentUser(user: User) {
-    if (user.username === this.currentUser.username) {
+  private isCreator(message: Message) {
+    if (message.creator.username === this.currentUser.username) {
       return true;
     } else {
       return false;
