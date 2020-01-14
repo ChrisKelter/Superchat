@@ -35,20 +35,12 @@ public class MessageService implements Serializable {
         this.storageService = storageService;
     }
 
-    @PreAuthorize("hasAuthority('ADMIN') or #message.creator.username eq authentication.name")
-    Message save(Message message) {
-        Message save = messageRepository.save(message);
-        MessageListener.onMessageSend(message);
-        logger.info("message " + message.getText() + " saved");
-        return save;
-    }
-
     @PreAuthorize("hasAuthority('USER')")
     public boolean delete(int id) {
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Message> originalOptional = messageRepository.findById(id);
 
-        Message toDelete= originalOptional.get();
+        Message toDelete = originalOptional.get();
         if (!(toDelete.isCreator(currentUser))) {
             logger.info("'{}' tried to delete message with id '{}' but is not creator of message", currentUser.getUsername(), id);
             return false;
@@ -56,6 +48,7 @@ public class MessageService implements Serializable {
 
         try{
             messageRepository.delete(toDelete);
+            MessageListener.onMessageSend(toDelete);
             logger.info("Message '{}'deleted by '{}'", id, currentUser.getUsername());
             return true;
         } catch (AccessDeniedException e) {
@@ -172,6 +165,7 @@ public class MessageService implements Serializable {
                 original.setText(updated.getText());
             }
             Message saved = messageRepository.save(original);
+            MessageListener.onMessageSend(saved);
             logger.info("Message '{}' updated by '{}'", saved.getId(), currentUser.getUsername());
             return messageFactory.createDTO(saved);
         } catch (AccessDeniedException e) {
