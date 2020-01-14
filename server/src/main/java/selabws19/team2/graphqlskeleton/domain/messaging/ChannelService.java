@@ -11,6 +11,7 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.io.Serializable;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -477,8 +478,17 @@ public class ChannelService implements Serializable {
         subChannel.setCreator(currentUser);
         subChannel.setName(name);
         subChannel.setIsBlocked(channel.getIsBlocked());
-        subChannel.setUsers(channel.getUsers());
-        subChannel.setModerators(channel.getModerators());
+
+        Set<MessagingUser>subChannelUsers = new HashSet<>();
+        for(MessagingUser u : channel.getUsers()){
+            subChannel.addUser(u);
+        }
+
+        Set<MessagingUser>subChannelModerators = new HashSet<>();
+        for(MessagingUser m : channel.getModerators()){
+            subChannel.addModerator(m);
+        }
+        subChannel.setIsPublic(channel.getIsPublic());
         repository.save(subChannel);
         channel.add(subChannel);
         return channelFactory.createDTO(repository.save(channel));
