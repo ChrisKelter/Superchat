@@ -220,7 +220,7 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   private hasTags(message: Message) {
-    if (message.tags) {
+    if (message.tags.length > 0) {
       return true;
     } else {
       return false;
