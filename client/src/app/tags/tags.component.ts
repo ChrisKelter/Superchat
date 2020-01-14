@@ -2,11 +2,8 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {Tag} from '../tags/Tag';
 import {TagService} from './tag.service';
 import {MatPaginator, MatSnackBar, MatSort, MatTableDataSource} from '@angular/material';
-import {Message} from "../channel/Channel";
-import {ManageUserDialogComponent} from '../manage-user/manage-user-dialog/manage-user-dialog.component';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageTagDialogComponent} from './manage-tag-dialog/manage-tag-dialog.component';
-import {User} from '../data/user/user';
 
 
 @Component({

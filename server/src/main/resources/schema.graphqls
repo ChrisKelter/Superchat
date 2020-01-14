@@ -91,6 +91,7 @@ input TagInput {
     id: ID
     name: String
     isAlias: Boolean
+    aliasOf: Int
 }
 
 input ChannelInput {

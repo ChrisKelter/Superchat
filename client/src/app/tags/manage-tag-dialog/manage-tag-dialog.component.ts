@@ -28,14 +28,18 @@ export class ManageTagDialogComponent implements OnInit {
       name: [this.tag.name, Validators.compose(
         [this.newTag ? Validators.required : null, this.newTag ? this.nameValidator(allTags) : null]
       )],
-      isAlias: [this.tag.isAlias, Validators.required]
+      alias: [this.tag.isAlias],
+      aliasOf: [this.tag.aliasOf],
     });
+
+    if (!this.newTag) {
+      this.tagFormGroup.get('name').disable();
+    }
   }
   tagFormGroup: FormGroup;
   tag: Tag;
   newTag: boolean;
   originTags: Tag[];
-
   dialogResult = {
     success: false,
     tag: null
@@ -48,6 +52,7 @@ export class ManageTagDialogComponent implements OnInit {
   public doSave() {
     this.tag = new Tag();
     this.tag.name = this.tagFormGroup.get('name').value;
+    this.tag.isAlias = this.tagFormGroup.get('alias').value;
 
     if (this.newTag) {
       this.tagService.addTag(this.tag).subscribe(resTag => {
@@ -57,7 +62,16 @@ export class ManageTagDialogComponent implements OnInit {
         }
         this.dialogRef.close(this.dialogResult);
       });
-    } else {}
+    } else if (this.tag.isAlias) {
+      const originTag = this.tagFormGroup.get('aliasOf').value;
+      this.tagService.combineTags(originTag, this.data.tag).subscribe(res => {
+        if (res) {
+          this.dialogResult.success = true;
+          this.dialogResult.tag = null;
+        }
+        this.dialogRef.close(this.dialogResult);
+      });
+    }
   }
 
   public doAbort() {

@@ -11,6 +11,7 @@ public class TagDTO {
     private long id;
     private String name;
     private boolean isAlias;
+    private long aliasOf;
     private Set<MessageDTO> messages=new HashSet<>();;
 
     public long getId() {
@@ -36,4 +37,16 @@ public class TagDTO {
     public void setAlias(boolean alias) {
         isAlias = alias;
     }
+
+    public boolean getIsAlias() {
+        return isAlias;
+    }
+
+    public void setIsAlias(boolean alias) {
+        isAlias = alias;
+    }
+
+    public long getAliasOf() { return aliasOf; }
+
+    public void setAliasOf(long aliasOf) { this.aliasOf = aliasOf; }
 }

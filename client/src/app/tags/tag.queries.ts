@@ -1,6 +1,5 @@
 import gql from 'graphql-tag';
 import {Tag} from './Tag';
-import {Channel} from "../channel/Channel";
 
 
 export interface AllTags {
@@ -40,6 +39,16 @@ export const createTag = gql`
         createTag(input:$tag){
             name
         }
+    }
+`;
+
+export interface CombineTags {
+  combineTags: boolean;
+}
+
+export const combineTags = gql`
+    mutation combineTags($origin:TagInput, $alias:TagInput){
+      combineTags(input:$origin, input:$alias)
     }
 `;
 

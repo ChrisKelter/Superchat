@@ -22,8 +22,8 @@
 
   <mat-form-field class="form-full-width" *ngIf="!newTag">
     <mat-label>Alias of Tag</mat-label>
-    <mat-select multiple="false" formControlName="roles" required="false">
-      <mat-option  *ngFor="let t of originTags" [value]="t.id">{{t.name}}</mat-option>
+    <mat-select multiple="false" formControlName="aliasOf" required="false">
+      <mat-option  *ngFor="let t of originTags" [value]="t">{{t.name}}</mat-option>
     </mat-select>
   </mat-form-field>
 
