@@ -107,9 +107,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   private loadMessagesFromSelectedChannel() {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
-      this.chatData = messages;
-
-      this.chatData = this.chatData.sort((n1, n2) => {
+      this.chatData = messages.sort((n1, n2) => {
         if ((n1.id - n2.id) > 0) {
           console.log(n1.id + '>' + n2.id);
           return 1;
@@ -122,6 +120,8 @@ export class ChatComponent implements OnInit, OnChanges {
 
         return 0;
       });
+
+
     });
   }
 
@@ -162,7 +162,6 @@ export class ChatComponent implements OnInit, OnChanges {
         console.log('Message editing success');
         this.loadMessagesFromSelectedChannel();
       }
-      this.loadMessagesFromSelectedChannel();
     });
 
   }
