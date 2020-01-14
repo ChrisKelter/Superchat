@@ -23,7 +23,7 @@ import {Validators} from '@angular/forms';
 })
 export class ChatComponent implements OnInit, OnChanges {
 
-  messageText: string;
+  messageText: string = '';
   tagname: string;
   chatData: Message[];
   tags: Tag[] = [];
@@ -81,16 +81,18 @@ export class ChatComponent implements OnInit, OnChanges {
     newMessage = new Message();
     newMessage.text = this.messageText;
     newMessage.tags = this.selectedTags;
+    if((this.messageText != '') || (this.attachment != null)){
 
-    this.channelService.sendMessage(newMessage, this.selectedChannel.id, this.attachment).subscribe(message => {
-      this.chatData.push(message);
-      this.tableSource._updateChangeSubscription();
-      this.loadMessagesFromSelectedChannel();
-    });
+      this.channelService.sendMessage(newMessage, this.selectedChannel.id, this.attachment).subscribe(message => {
+        this.chatData.push(message);
+        this.tableSource._updateChangeSubscription();
+        this.loadMessagesFromSelectedChannel();
+      });
 
-    this.selectedTags = [];
-    this.messageText = '';
-    this.attachment = null;
+      this.selectedTags = [];
+      this.messageText = '';
+      this.attachment = null;
+    }
 
   }
 
