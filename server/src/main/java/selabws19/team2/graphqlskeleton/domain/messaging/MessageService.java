@@ -35,7 +35,7 @@ public class MessageService implements Serializable {
         this.storageService = storageService;
     }
 
-    @PreAuthorize("hasAuthority('USER')")
+    @PreAuthorize("isAuthenticated()")
     public boolean delete(int id) {
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Message> originalOptional = messageRepository.findById(id);
@@ -57,9 +57,9 @@ public class MessageService implements Serializable {
         }
 
     }
- 
 
-    @PreAuthorize("hasAuthority('USER')")
+
+    @PreAuthorize("isAuthenticated()")
     public MessageDTO createMessage(MessageDTO message, int channel_id, Part attachment) {
 
         MessagingUser creator = AuthUtil.currentUser();
@@ -87,22 +87,23 @@ public class MessageService implements Serializable {
 
         //Tags part
         Set<Tag> setOfTags = newMessage.getTags();
-
         if(channel== null || channel.getIsBlocked()){
             logger.info("tried to write into a blocked channel!");
             return null;
         }
-        for(TagDTO tag: message.getTags()){
-            Tag newTag = new Tag();
-            newTag.setName(tag.getName());
+        if (message.getTags()!= null) {
+            for (TagDTO tag : message.getTags()) {
+                Tag newTag = new Tag();
+                newTag.setName(tag.getName());
 
-            //TODO check if tag already exist
-            Tag tagExists = tagRepository.findByName(tag.getName());
-            if(tagExists == null){
-                Tag savedTag = tagRepository.save(newTag);
-                setOfTags.add(savedTag);
-            }else{
-                setOfTags.add(tagExists);
+                //TODO check if tag already exist
+                Tag tagExists = tagRepository.findByName(tag.getName());
+                if (tagExists == null) {
+                    Tag savedTag = tagRepository.save(newTag);
+                    setOfTags.add(savedTag);
+                } else {
+                    setOfTags.add(tagExists);
+                }
             }
         }
 
@@ -149,7 +150,7 @@ public class MessageService implements Serializable {
     public Tag getTag(String name) { return tagRepository.findByName(name); }
 
 
-    @PreAuthorize("hasAuthority('USER')")
+    @PreAuthorize("isAuthenticated()")
     public MessageDTO update(MessageDTO updated) {
 
         MessagingUser currentUser = AuthUtil.currentUser();
