@@ -249,5 +249,13 @@ export class ChatComponent implements OnInit, OnChanges {
     }
   }
 
+  private hasAttachment(){
+    if (this.attachment != null){
+      return true
+    }else{
+      return false
+    }
+  }
+
 }
 

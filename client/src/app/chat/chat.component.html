@@ -71,7 +71,10 @@
           </button>
         </div>
         <div class="attachment-button-wrapper">
-          <button mat-button class="tag-button" (click)="openAttachmentDialog()">
+          <button mat-button class="tag-button" (click)="openAttachmentDialog()" *ngIf="!hasAttachment()">
+            <mat-icon>attach_file</mat-icon>
+          </button>
+          <button mat-button class="attachment-button" (click)="openAttachmentDialog()" *ngIf="hasAttachment()">
             <mat-icon>attach_file</mat-icon>
           </button>
         </div>
