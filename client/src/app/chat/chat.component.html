@@ -36,7 +36,7 @@
                 <mat-icon>edit</mat-icon>
               </button>
               <p class="messageText">{{message.text}}</p>
-              <span class="time-right">{{message.timestamp}}</span>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "UTC"}}</span>
               <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
             </div>
           </mat-list-item>
@@ -48,7 +48,7 @@
             <div class="chatdata">
               <span class="username"> {{message.creator.username}}</span>
               <p class="messageText">{{message.text}}</p>
-              <span class="time-right">{{message.timestamp}}</span>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "ETC"}}</span>
               <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
             </div>
           </mat-list-item>
