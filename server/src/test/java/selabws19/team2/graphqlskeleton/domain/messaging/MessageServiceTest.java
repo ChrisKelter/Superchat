@@ -6,10 +6,12 @@ import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
+import org.reactivestreams.Publisher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.event.annotation.BeforeTestMethod;
 import org.springframework.test.context.junit4.SpringRunner;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
@@ -29,8 +31,6 @@ class MessageServiceTest {
     @Autowired
     private ChannelService channelService;
 
-    @Autowired
-    private UserService userService;
 
     @Autowired
     private MessageService messageService;
@@ -39,6 +39,7 @@ class MessageServiceTest {
     private TagService tagService;
 
     public ChannelDTO testChannel;
+    public MessageDTO messageDTO;
 
     @BeforeEach
     public void init(){
@@ -53,7 +54,6 @@ class MessageServiceTest {
     void createSimpleMessage() {
         MessageDTO newMessage = new MessageDTO();
         newMessage.setText("Test");
-        System.out.println(this.testChannel.getId());
 
         MessageDTO saved= messageService.createMessage(newMessage,this.testChannel.getId(),null);
         assertNotNull(saved);
@@ -63,22 +63,62 @@ class MessageServiceTest {
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
     void createMessage(){
-        TagDTO tagDTO= new TagDTO();
-        tagDTO.setName("#testTag");
-        Set<TagDTO> tags= new HashSet<>();
-        tags.add(tagDTO);
+        TagDTO tag1= new TagDTO();
+        TagDTO tag2= new TagDTO();
+        tag1.setName("#testTag");
+        tag2.setName("#testTag2");
+
+        Set<TagDTO> tagSet1= new HashSet<>();
+        Set<TagDTO> tagSet2= new HashSet<>();
+        tagSet1.add(tag1);
+        tagSet2.add(tag1);
+        tagSet2.add(tag2);
 
         MessageDTO newMessage= new MessageDTO();
+        MessageDTO newMessage1= new MessageDTO();
+        MessageDTO newMessage2= new MessageDTO();
+
         newMessage.setText("Tags");
-        newMessage.setTags(tags);
+        newMessage.setTags(tagSet1);
+
+        newMessage1.setText("Tags1");
+        newMessage1.setTags(tagSet1);
+
+        newMessage2.setText("Tags2");
+        newMessage2.setTags(tagSet2);
 
         MessageDTO saved= messageService.createMessage(newMessage,this.testChannel.getId(),null);
+        //Save message with same Tag
+        MessageDTO saved1= messageService.createMessage(newMessage1,this.testChannel.getId(),null);
+        //Save message with same and different Tag
+        MessageDTO saved2= messageService.createMessage(newMessage2,this.testChannel.getId(),null);
+
         assertNotNull(saved);
-        assertNotNull(messageService.getTag(tagDTO.getName()));
+        assertNotNull(saved1);
+        assertNotNull(saved2);
+
+        assertNotNull(messageService.getTag(tag1.getName()));
+        assertNull(messageService.getTag(tag2.getName()));
+
         assertFalse(saved.getTags().isEmpty());
+        assertFalse(saved.getTags().isEmpty());
+
         assertEquals(newMessage.getText(),saved.getText());
         assertEquals(newMessage.getTags().size(),saved.getTags().size());
+        assertEquals(newMessage.getTags().size(),newMessage1.getTags().size());
     }
+
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void writeIntoBlockedChannel(){
+        MessageDTO newMessage = new MessageDTO();
+        newMessage.setText("testmessage");
+        testChannel.setIsBlocked(true);
+        testChannel= channelService.update(testChannel);
+        assertNull(messageService.createMessage(newMessage,testChannel.getId(),null));
+
+    }
+
 
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
@@ -139,5 +179,12 @@ class MessageServiceTest {
 
     }
 
+    @Test
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    void getLiveMessages(){
+        Publisher<Collection<MessageDTO>> messageCollection= messageService.getLiveMessages(testChannel.getId());
+        assertNotNull(messageCollection);
+        assertNull(messageService.getLiveMessages(2));
+    }
 
 }
