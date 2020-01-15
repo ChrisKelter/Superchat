@@ -24,12 +24,10 @@ import {Validators} from '@angular/forms';
 export class ChatComponent implements OnInit, OnChanges {
 
   messageText: string;
-  tagname: string;
+
   chatData: Message[];
   tags: Tag[] = [];
   selectedChannel: Channel;
-  selectedMessage: Message;
-  tableSource: MatTableDataSource<Message>;
   avatar = DEFAULT_PROFILE_IMG;
   currentUser: User;
   private dialogConfig = new MatDialogConfig();
@@ -47,7 +45,6 @@ export class ChatComponent implements OnInit, OnChanges {
               private userService: UserService,
               private dialog: MatDialog) {
     this.dataSource = new MatTableDataSource();
-    this.tableSource = new MatTableDataSource();
     this.dialogConfig.width = '500px';
     this.dialogConfig.maxHeight = '80vh';
     this.dialogConfig.minHeight = '200px';
@@ -101,10 +98,6 @@ export class ChatComponent implements OnInit, OnChanges {
     this.subscription();
   }
 
-  onMessageSelect(message: Message) {
-    this.selectedMessage = message;
-  }
-
   private loadMessagesFromSelectedChannel() {
     this.channelService.getAllMessagesFromChannel(this.selectedChannel.id).subscribe(messages => {
       this.chatData = messages.sort((n1, n2) => {
@@ -120,14 +113,24 @@ export class ChatComponent implements OnInit, OnChanges {
 
         return 0;
       });
-
-
     });
   }
 
   private subscription() {
     this.channelService.getMessages(this.selectedChannel.id).subscribe(messages => {
-      this.chatData = messages;
+      this.chatData = messages.sort((n1, n2) => {
+        if ((n1.id - n2.id) > 0) {
+          console.log(n1.id + '>' + n2.id);
+          return 1;
+        }
+
+        if ((n1.id - n2.id) < 0) {
+          console.log(n1.id + '<' + n2.id);
+          return -1;
+        }
+
+        return 0;
+      });
     });
   }
 

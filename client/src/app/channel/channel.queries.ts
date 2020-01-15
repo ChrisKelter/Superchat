@@ -193,6 +193,11 @@ export const messageSubscription = gql`
         username
           avatar
       }
+      tags{
+        id
+        name
+      }
+      attachment
     }
   }`;
 
