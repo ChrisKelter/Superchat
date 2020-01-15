@@ -12,6 +12,7 @@ type Query {
     allMessagesFromChannel(id:ID):[Message]
     allLogs: [Log]
     invitations: [Channel]
+    getSystemSettings: SystemSettings
 }
 
 type Mutation {
@@ -40,6 +41,7 @@ type Mutation {
     createTag(input:TagInput):Tag
     updateMessage(input:MessageInput):Message
     deleteMessage(id:ID):Boolean
+    updateSystemSettings(input:SystemSettingsInput):SystemSettings
 }
 
 type Subscription{
@@ -159,4 +161,16 @@ enum LogEvent{
     LOGOUT,
     MESSAGE_DELETE,
     CHANNEL_DELETE
+}
+
+type SystemSettings{
+    id: ID,
+    supportedFileTypes: [String],
+    maxUploadSize: Int,
+}
+
+input SystemSettingsInput{
+    id: ID,
+    supportedFileTypes: [String],
+    maxUploadSize: Int,
 }
