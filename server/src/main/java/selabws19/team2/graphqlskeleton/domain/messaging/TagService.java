@@ -52,6 +52,7 @@ public class TagService implements Serializable {
     @PreAuthorize("hasAuthority('USER')")
     public TagDTO create(TagDTO tagDTO){
         Tag tag = tagFactory.crateDomain(tagDTO);
+        tag.setName(tag.getName().toLowerCase());
         logger.info("New Tag {} created", tag.getName());
         Tag savedTag = tagRepository.save(tag);
         return tagFactory.createDTO(savedTag);
