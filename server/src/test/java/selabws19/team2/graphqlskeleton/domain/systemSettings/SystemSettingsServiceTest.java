@@ -25,25 +25,13 @@ class SystemSettingsServiceTest {
     @Autowired
     private SystemSettingsRepository systemSettingsRepository;
 
-    private SystemSettings systemSettings;
+    private SystemSettingsDTO systemSettings;
 
-    @BeforeEach
-    public void init(){
-        String type1 =".png";
-        String type2 =".jpeg";
-        Set<String> filetypes= new HashSet<>();
-        filetypes.add(type1);
-        filetypes.add(type2);
-        SystemSettings system= new SystemSettings();
-        system.setMaxUploadSize(10);
-        system.setSupportedFileTypes(filetypes);
-        system.setChosenFileTypes(filetypes);
-        this.systemSettings = systemSettingsRepository.save(system);
-    }
 
     @Test
     @WithMockUser(username = "admin", authorities = {"ADMIN"})
     void updateSettings(){
+        this.systemSettings= systemSettingsService.get();
         String type1=".xml";
         String type2=".html";
 
@@ -54,21 +42,22 @@ class SystemSettingsServiceTest {
         this.systemSettings.setChosenFileTypes(filetypes);
         this.systemSettings.setMaxUploadSize(100);
 
-        SystemSettingsDTO systemSettingsDTO= SystemSettingsFactory.createSystemSettingsDTO(this.systemSettings);
-        SystemSettings sysSettings= SystemSettingsFactory.createSystemSettingsEntity(systemSettingsDTO);
-        SystemSettingsDTO updated = systemSettingsService.update(systemSettingsDTO);
+        SystemSettings sysSettings= SystemSettingsFactory.createSystemSettingsEntity(this.systemSettings);
+        SystemSettingsDTO testDTO= SystemSettingsFactory.createSystemSettingsDTO(sysSettings);
+        SystemSettingsDTO updated = systemSettingsService.update(this.systemSettings);
 
         assertNotNull(updated);
         assertNotNull(sysSettings);
-        assertNotEquals(updated.getMaxUploadSize(),10);
+        assertEquals(updated.getMaxUploadSize(),100);
     }
 
     @Test
     @WithMockUser(username = "admin", authorities = {"ADMIN"})
     void updateNotExistingSettings(){
+        SystemSettingsDTO systemSettingsDTO= systemSettingsService.get();
         long id=-5;
-        this.systemSettings.setId(id);
-        SystemSettingsDTO updated= systemSettingsService.update(SystemSettingsFactory.createSystemSettingsDTO(this.systemSettings));
+        systemSettingsDTO.setId(id);
+        SystemSettingsDTO updated= systemSettingsService.update(systemSettingsDTO);
         assertNull(updated);
     }
 
