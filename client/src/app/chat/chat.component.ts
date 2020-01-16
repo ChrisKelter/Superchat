@@ -212,24 +212,24 @@ export class ChatComponent implements OnInit, OnChanges {
 
   }
 
-  public parseDate(date: string){
-    var dict = {
-      "Jan": "01",
-      "Feb": "02",
-      "Mar": "03",
-      "Apr": "04",
-      "May": "05",
-      "Jun": "06",
-      "Jul": "07",
-      "Aug": "08",
-      "Sep": "09",
-      "Oct": "10",
-      "Nov": "11",
-      "Dec": "12",
+  public parseDate(date: string) {
+    const dict = {
+      Jan: '01',
+      Feb: '02',
+      Mar: '03',
+      Apr: '04',
+      May: '05',
+      Jun: '06',
+      Jul: '07',
+      Aug: '08',
+      Sep: '09',
+      Oct: '10',
+      Nov: '11',
+      Dec: '12',
     };
-    console.log(date)
-    const splitted = date.split(" ", 6)
-    const rebuilt = splitted[5]+"-"+dict[splitted[1]]+"-"+splitted[2]+"T"+splitted[3];
+    console.log(date);
+    const splitted = date.split(' ', 6);
+    const rebuilt = splitted[5] + '-' + dict[splitted[1]] + '-' + splitted[2] + 'T' + splitted[3];
     return new Date(rebuilt);
   }
 
@@ -249,13 +249,20 @@ export class ChatComponent implements OnInit, OnChanges {
     }
   }
 
-  private hasAttachment(){
-    if (this.attachment != null){
-      return true
-    }else{
-      return false
+  private hasAttachment() {
+    if (this.attachment != null) {
+      return true;
+    } else {
+      return false;
     }
   }
 
+  private messageWithAttachment(message: Message) {
+    if (message.attachment != null) {
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 

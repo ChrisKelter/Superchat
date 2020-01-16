@@ -35,6 +35,9 @@
               <button class="text-right" mat-button (click)="openMessageDialog(message)">
                 <mat-icon>edit</mat-icon>
               </button>
+              <a class="attachment-right" *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">
+                <mat-icon>attach_file</mat-icon>
+              </a>
               <p class="messageText">{{message.text}}</p>
               <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "UTC"}}</span>
               <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
@@ -50,6 +53,7 @@
               <p class="messageText">{{message.text}}</p>
               <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "ETC"}}</span>
               <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+              <a *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">{{message.attachment}}</a>
             </div>
           </mat-list-item>
         </div>
