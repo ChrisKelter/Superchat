@@ -163,7 +163,9 @@ enum LogEvent{
     LOGIN,
     LOGOUT,
     MESSAGE_DELETE,
-    CHANNEL_DELETE
+    CHANNEL_DELETE,
+    PASSWORD_RESET,
+    USER_DELETE
 }
 
 type SystemSettings{

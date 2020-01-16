@@ -33,6 +33,28 @@ Use `gradle cloverGenerateReport` to generate a coverage report, which can be fo
 
 Target coverage is set to 65%, therefore the gradle task might fail, while a report will still be created.
 
+# Docker
+
+To run the application with Docker, use the following commands. Note that the image has to be built first.
+
+| command                                                                    | description                                        |
+|----------------------------------------------------------------------------|----------------------------------------------------|
+| `docker build -t superchat-image .`                                        | Builds a docker container image.                   |
+| `docker run --publish 8089:8080 --detach --name superchat superchat-image` | Launches the container.                            |
+| `docker container rm --force superchat`                                    | Remove the container.                              |
+
+# Vagrant
+
+To run the application with Vagrant, *VirtualBox* has to be installed on the system.
+
+| command                             | description                                        |
+|-------------------------------------|----------------------------------------------------|
+| `vagrant up --provision-with run`   | Starts the VM and runs `gradle bootRun`.           |
+| `vagrant up --provision-with build` | Starts the VM and builds the project.              |
+| `vagrant ssh`                       | Connect to the VM via `ssh`.                       |
+| `vagrant destroy`                   | Destroys the VM.                                   |
+
+
 # Technologien und Frameworks
 - **Buildprozess**: Gradle
 - **Persistenz, Anwendungslogik**: Spring Boot mit Modulen

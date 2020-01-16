@@ -1,7 +1,10 @@
-package selabws19.team2.graphqlskeleton.domain.log;
+package selabws19.team2.graphqlskeleton.application.resolver;
 
 import com.coxautodev.graphql.tools.GraphQLQueryResolver;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.domain.log.Log;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 
 import java.util.Collection;
 

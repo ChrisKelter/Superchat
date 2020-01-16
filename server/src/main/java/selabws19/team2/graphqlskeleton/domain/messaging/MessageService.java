@@ -7,7 +7,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
 import javax.servlet.http.Part;
@@ -28,6 +31,7 @@ public class MessageService implements Serializable {
     private final TagRepository tagRepository;
     private final MessageFactory messageFactory;
     private final StorageService storageService;
+    private final LogService logService;
 
     public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService) {
         this.messageRepository = messageRepository;
@@ -35,6 +39,7 @@ public class MessageService implements Serializable {
         this.messageFactory = messageFactory;
         this.tagRepository= tagRepository;
         this.storageService = storageService;
+        this.logService = logService;
     }
 
     @PreAuthorize("isAuthenticated()")
@@ -58,6 +63,7 @@ public class MessageService implements Serializable {
             return false;
         }
 
+        logService.log(AuthUtil.currentUser().getUsername(), LogEvent.MESSAGE_DELETE, "deleted message "+message.getId());
     }
 
 
