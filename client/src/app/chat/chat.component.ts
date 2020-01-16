@@ -13,6 +13,8 @@ import {ManageMessageDialogComponent} from './manage-message-dialog/manage-messa
 import {MessageTagDialogComponent} from './message-tag-dialog/message-tag-dialog.component';
 import {MessageAttachmentDialogComponent} from './message-attachment-dialog/message-attachment-dialog.component';
 import {Validators} from '@angular/forms';
+import {SystemSettings} from "../data/systemSettings/systemSettings";
+import {SystemSettingService} from "../data/systemSettings/systemSetting.service";
 
 
 
@@ -35,6 +37,8 @@ export class ChatComponent implements OnInit, OnChanges {
   selectedTags: Tag[] = [];
   attachment: File = null;
 
+  systemSettings: SystemSettings;
+
   dataSource: MatTableDataSource<Channel>;
   displayedColumns = ['name'];
 
@@ -43,6 +47,7 @@ export class ChatComponent implements OnInit, OnChanges {
   constructor(private channelService: ChannelService,
               private authService: AuthService,
               private userService: UserService,
+              private systemSettingService: SystemSettingService,
               private dialog: MatDialog) {
     this.dataSource = new MatTableDataSource();
     this.dialogConfig.width = '500px';
@@ -55,6 +60,7 @@ export class ChatComponent implements OnInit, OnChanges {
     this.loadChannels();
     this.loadAllTags();
     this.loadUserData();
+    this.loadSystemSettings();
     this.messageText = '';
   }
 
@@ -199,8 +205,11 @@ export class ChatComponent implements OnInit, OnChanges {
     dialogConfig.width = '500px';
     dialogConfig.maxHeight = '80vh';
 
+
     dialogConfig.data = {
       attachment: this.attachment,
+      maxFileSize: this.systemSettings.maxUploadSize,
+      attachType: this.systemSettings.chosenFileTypes,
     };
 
     const dialog = this.dialog.open(MessageAttachmentDialogComponent, dialogConfig);
@@ -264,5 +273,13 @@ export class ChatComponent implements OnInit, OnChanges {
       return false;
     }
   }
+
+  loadSystemSettings(){
+    this.systemSettingService.getSystemSettings().subscribe(sysSet => {
+      this.systemSettings = sysSet;
+      console.log(this.systemSettings);
+    });
+  }
+
 }
 

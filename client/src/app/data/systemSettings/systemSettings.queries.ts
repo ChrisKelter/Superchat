@@ -11,6 +11,7 @@ export const getSystemSettings = gql`
     getSystemSettings {
       id
       supportedFileTypes
+      chosenFileTypes
       maxUploadSize
     }
   }
