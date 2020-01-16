@@ -36,7 +36,7 @@ class Channel extends AbstractChannel {
     Set<MessagingUser> invited = new HashSet<>();
 
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    private Set<SubChannel> subChannels = new HashSet<>();
+    private Set<Channel> subChannels = new HashSet<>();
 
     public boolean invite(Set<MessagingUser> toInvite) {
         // Don't invite users that are already in channel
@@ -67,7 +67,7 @@ class Channel extends AbstractChannel {
 
     public boolean isMember(MessagingUser user){return users.contains(user);}
 
-    public boolean add(SubChannel subChannel) {
+    public boolean add(Channel subChannel) {
         return subChannels.add(subChannel);
     }
 
