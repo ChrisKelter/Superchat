@@ -1,14 +1,11 @@
 package selabws19.team2.graphqlskeleton.domain.messaging.DTO;
 
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
-
 
 @EqualsAndHashCode(of = "id")
 public class MessageDTO {
@@ -18,6 +15,7 @@ public class MessageDTO {
     private Date timestamp;
     private Set<TagDTO> tags=new HashSet<>();
     private String attachment;
+    private ChannelDTO channel;
 
     public int getId() {
         return id;
@@ -65,5 +63,13 @@ public class MessageDTO {
 
     public void setAttachment(String attachment) {
         this.attachment = attachment;
+    }
+
+    public ChannelDTO getChannel() {
+        return channel;
+    }
+
+    public void setChannel(ChannelDTO channel) {
+        this.channel = channel;
     }
 }

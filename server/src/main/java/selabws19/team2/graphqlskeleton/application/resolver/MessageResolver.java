@@ -12,6 +12,7 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import javax.servlet.http.Part;
 import java.util.Collection;
+import java.util.Set;
 
 
 @Component
@@ -53,5 +54,9 @@ public class MessageResolver implements GraphQLQueryResolver, GraphQLMutationRes
 
     public boolean deleteMessage(int id){
         return messageService.delete(id);
+    }
+
+    public Set<MessageDTO> getAllUnreadMessagesFromUser(UserDTO user){
+        return messageService.getAllUnreadMessagesFromUser(user);
     }
 }

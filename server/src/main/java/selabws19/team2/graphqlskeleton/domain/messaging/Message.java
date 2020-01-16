@@ -1,5 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.ResultCheckStyle;
 import org.hibernate.annotations.SQLDelete;
 import org.hibernate.annotations.Where;
@@ -35,6 +36,13 @@ class Message {
 
     @ManyToMany(fetch = FetchType.EAGER)
     Set<Tag> tags = new HashSet<>();
+
+    @JsonIgnore
+    @ManyToOne
+    private Channel channel;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    private Set<MessagingUser> informedUsers = new HashSet<>();
 
     private String attachment;
 
@@ -94,5 +102,21 @@ class Message {
 
     public void setAttachment(String attachment) {
         this.attachment = attachment;
+    }
+
+    public Channel getChannel() {
+        return channel;
+    }
+
+    public void setChannel(Channel channel) {
+        this.channel = channel;
+    }
+
+    public Set<MessagingUser> getInformedUsers() {
+        return informedUsers;
+    }
+
+    public void setInformedUsers(Set<MessagingUser> informedUsers) {
+        this.informedUsers = informedUsers;
     }
 }

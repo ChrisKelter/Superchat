@@ -11,8 +11,10 @@ import {
   UpdateMessage,
   updateMessage,
   DeleteMessage,
-  deleteMessage
+  deleteMessage, GetAllUnreadMessagesFromUser, getAllUnreadMessagesFromUser
 } from './message.queries';
+import gql from "graphql-tag";
+import {User} from "../user/user";
 
 
 @Injectable({
@@ -49,5 +51,12 @@ export class MessageService {
       variables: {id}
     }).pipe(map(res => res.data.deleteMessage));
   }
-}
 
+  public getAllUnreadMessagesFromUser(user: User) {
+    return this.apollo.query<GetAllUnreadMessagesFromUser>({
+      query: getAllUnreadMessagesFromUser,
+      variables: {user}
+    }).pipe(map(res => res.data.getAllUnreadMessagesFromUser));
+  }
+
+}

@@ -61,3 +61,21 @@ export const deleteMessage = gql`
         deleteMessage(id:$id)
     }
 `;
+
+export interface GetAllUnreadMessagesFromUser {
+  getAllUnreadMessagesFromUser: Message[];
+}
+
+export const getAllUnreadMessagesFromUser = gql`
+  query getAllUnreadMessagesFromUser($user: UserInput){
+    getAllUnreadMessagesFromUser(user:$user){
+      id
+      text
+      timestamp
+      creator{
+        username
+        avatar
+      }
+    }
+  }
+`;

@@ -12,6 +12,8 @@ import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
 import javax.servlet.http.Part;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
+import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
+
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.*;
@@ -108,7 +110,7 @@ public class MessageService implements Serializable {
         }
 
         newMessage.setTags(setOfTags);
-
+        newMessage.setChannel(channel);
         Set<Message> messagesOfChannel = channel.getMessages();
         messagesOfChannel.add(newMessage);
         channel.setMessages(messagesOfChannel);
@@ -140,9 +142,21 @@ public class MessageService implements Serializable {
     }
 
     public Collection<MessageDTO> getAllMessagesFromChannel(int id) {
+        MessagingUser user = AuthUtil.currentUser();
         Channel channel = channelRepository.findById(id).orElse(null);
         if (channel != null) {
-            return messageFactory.createDTOSet(channel.getMessages());
+            Set<Message> messages = channel.getMessages();
+            Set<Message> savedMessages = new HashSet<>();
+            for(Message m : messages){
+                Set<MessagingUser> userSet = m.getInformedUsers();
+                if(!(userSet.contains(user))){
+                    userSet.add(user);
+                    m.setInformedUsers(userSet);
+                }
+                Message saved = messageRepository.save(m);
+                savedMessages.add(saved);
+            }
+            return messageFactory.createDTOSet(savedMessages);
         }
         return null;
     }
@@ -173,5 +187,31 @@ public class MessageService implements Serializable {
             logger.info("'{}' tried to update message '{}' with insufficient rights", currentUser.getUsername(), updated.getId());
             return null;
         }
+    }
+
+    public Set<MessageDTO> getAllUnreadMessagesFromUser(UserDTO user){
+
+        logger.info("in service userid {}", user.getUsername());
+
+        List<Channel> channelList= channelRepository.findAll();
+        Set<Message> unreadMessages = new HashSet<>();
+        MessagingUser messagingUser = new MessagingUser();
+        Set<Message> messagesByUser= new HashSet<>();
+        messagingUser.setUsername(user.getUsername());
+
+        logger.info("messaging user {}", messagingUser.getUsername());
+
+        for(Channel c: channelList) {
+            logger.info("for Channel id {}", c.getId());
+            messagesByUser=messageRepository.findAllByCreatorIsNotAndChannel(messagingUser,c);
+            for(Message m: messagesByUser){
+                if(!(m.getInformedUsers().contains(messagingUser) &&(!m.isDeleted()))){
+                    logger.info("for Message text {}", m.getText());
+                    unreadMessages.add(m);
+                }
+            }
+        }
+
+        return messageFactory.createDTOSet(unreadMessages);
     }
 }

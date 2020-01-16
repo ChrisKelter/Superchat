@@ -13,6 +13,7 @@ type Query {
     allLogs: [Log]
     invitations: [Channel]
     getSystemSettings: SystemSettings
+    getAllUnreadMessagesFromUser(user: UserInput):[Message]
 }
 
 type Mutation {
@@ -75,6 +76,7 @@ type Message {
     creator: User
     tags: [Tag]
     attachment: String
+    channel: Channel
 }
 
 input MessageInput {
@@ -137,6 +139,7 @@ input UserInput {
     phone: String
     office: String
     department: DepartmentInput
+    avatar: String
 }
 
 input DepartmentInput {
