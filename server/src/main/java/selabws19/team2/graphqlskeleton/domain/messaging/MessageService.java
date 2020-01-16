@@ -33,7 +33,7 @@ public class MessageService implements Serializable {
     private final StorageService storageService;
     private final LogService logService;
 
-    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService) {
+    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService, LogService logService) {
         this.messageRepository = messageRepository;
         this.channelRepository = channelRepository;
         this.messageFactory = messageFactory;
@@ -57,13 +57,13 @@ public class MessageService implements Serializable {
             messageRepository.delete(toDelete);
             MessageListener.onMessageSend(toDelete);
             logger.info("Message '{}'deleted by '{}'", id, currentUser.getUsername());
+            logService.log(AuthUtil.currentUser().getUsername(), LogEvent.MESSAGE_DELETE, "deleted message "+id);
             return true;
         } catch (AccessDeniedException e) {
             logger.info("'{}' tried to delete Message '{}' with insufficient rights", currentUser.getUsername(), id);
             return false;
         }
 
-        logService.log(AuthUtil.currentUser().getUsername(), LogEvent.MESSAGE_DELETE, "deleted message "+message.getId());
     }
 
 

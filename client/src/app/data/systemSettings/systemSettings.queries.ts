@@ -1,8 +1,8 @@
-import gql from "graphql-tag";
-import {SystemSettings} from "./systemSettings";
+import gql from 'graphql-tag';
+import {SystemSettings} from './systemSettings';
 
 export interface GetSystemSettings {
-  getSystemSettings: SystemSettings
+  getSystemSettings: SystemSettings;
 
 }
 
@@ -19,7 +19,7 @@ export const getSystemSettings = gql`
 
 
 export interface UpdateSystemSettings {
-  updateSystemSettings: SystemSettings
+  updateSystemSettings: SystemSettings;
 }
 
 export const updateSystemSettings = gql`
