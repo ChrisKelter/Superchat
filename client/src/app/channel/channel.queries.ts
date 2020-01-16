@@ -250,6 +250,7 @@ export const getAllMessagesFromChannel = gql`
             id
             name
         }
+        attachment
     }
   }
 `;

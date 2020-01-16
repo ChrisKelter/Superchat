@@ -75,6 +75,7 @@
   line-break: strict;
 }
 .username{
+  margin-top: 9px;
   float: left;
   color: #3f51b5;
 }
@@ -212,6 +213,12 @@
 
 .attachment-button{
   background-color: #5a970f;
+}
+
+.attachment-right{
+  margin-top: 9px;
+  float: right;
+  color: #aa6e6d;
 }
 
 
