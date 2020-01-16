@@ -186,7 +186,9 @@ export class SettingsComponent implements OnInit {
   loadSystemSettings(){
     this.systemSettingService.getSystemSettings().subscribe(sysSet => {
       this.systemSettings = sysSet;
-      this.availableFileTypes = sysSet.supportedFileTypes
+      this.availableFileTypes = sysSet.supportedFileTypes;
+      this.selectedFileTypes = sysSet.chosenFileTypes;
+      this.systemSettingsForm.get('maxFileSize').setValue(sysSet.maxUploadSize);
       console.log(this.availableFileTypes);
     });
   }

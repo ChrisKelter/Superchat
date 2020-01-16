@@ -42,7 +42,7 @@ insert into system_settings_supported_file_types(system_settings_id, supported_f
 insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.pdf');
 insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.jpg');
 
+insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.png');
+insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.pdf');
+insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.jpg');
 
-insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.png');
-insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.pdf');
-insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.jpg');
