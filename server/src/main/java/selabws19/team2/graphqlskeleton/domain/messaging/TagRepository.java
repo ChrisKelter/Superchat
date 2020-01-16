@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.tag;
+package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

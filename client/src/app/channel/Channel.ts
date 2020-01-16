@@ -1,4 +1,5 @@
 import {User} from '../data/user/user';
+import {Tag} from "../tags/Tag";
 
 export class Channel {
   id: number;
@@ -24,6 +25,8 @@ export class Message {
   text: string;
   timestamp: string;
   creator: User;
+  tags: Tag[];
+  attachment: string;
 }
 
 

@@ -39,7 +39,7 @@ class Channel extends AbstractChannel {
     private Set<SubChannel> subChannels = new HashSet<>();
 
     public boolean invite(Set<MessagingUser> toInvite) {
-        // Don't invite users that are alredy in channel
+        // Don't invite users that are already in channel
         toInvite.removeAll(users);
         return invited.addAll(toInvite);
     }
@@ -64,6 +64,8 @@ class Channel extends AbstractChannel {
     public boolean isModerator(MessagingUser user) {
         return moderators.contains(user);
     }
+
+    public boolean isMember(MessagingUser user){return users.contains(user);}
 
     public boolean add(SubChannel subChannel) {
         return subChannels.add(subChannel);

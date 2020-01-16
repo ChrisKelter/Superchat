@@ -9,15 +9,12 @@ import {
   addSubChannel,
   AddSubChannel,
   AllChannels,
-  AllMessagesFromChannel,
   ChannelById,
   CreateChannel,
   createChannel,
-  createMessageForChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getAllMessagesFromChannel,
   getChannelById,
   Invitation,
   invitations,
@@ -27,9 +24,6 @@ import {
   inviteUsers,
   JoinChannel,
   joinMutation,
-  MessageForChannel,
-  MessageSubscription,
-  messageSubscription,
   RemoveInvitation,
   removeInvitation,
   removeModerators,
@@ -40,6 +34,14 @@ import {
   UnInviteUsers,
   updateChannel,
   UpdateChannel,
+  AllMessagesFromChannel,
+  getAllMessagesFromChannel,
+  MessageForChannel,
+  createMessageForChannel,
+  MessageSubscription,
+  messageSubscription,
+  AllTags,
+  getAllTags
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -89,10 +91,10 @@ export class ChannelService {
     }).pipe(map(result => result.data.allMessagesFromChannel));
   }
 
-  public sendMessage(message: Message, id: number) {
+  public sendMessage(message: Message, id: number, attachment: File) {
     return this.apollo.mutate<MessageForChannel>({
       mutation: createMessageForChannel,
-      variables: {message, id}
+      variables: {message, id, attachment}
     }).pipe(map(result => result.data.messageForChannel));
   }
 
@@ -206,7 +208,7 @@ export class ChannelService {
       variables: {channelId, name}
     }).pipe(map(result => {
       return result.data.addSubChannel;
-    }))
+    }));
   }
 
 
@@ -216,6 +218,12 @@ export class ChannelService {
       user.username = u.username;
       return user;
     });
+  }
+
+  public getAllTags() {
+    return this.apollo.query<AllTags>({
+      query: getAllTags,
+    }).pipe(map(result => result.data.allTags));
   }
 }
 

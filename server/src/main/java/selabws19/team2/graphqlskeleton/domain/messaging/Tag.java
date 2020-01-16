@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.data.tag;
+package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -13,7 +13,6 @@ public class Tag {
     private Long id;
 
     private String name;
-
 
     public Long getId() {
         return id;

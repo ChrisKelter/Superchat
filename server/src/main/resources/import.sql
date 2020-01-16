@@ -30,3 +30,19 @@ insert into auth_user select username from user;
 insert into log (id, event, create_date, log_message, username) values (-1, 'LOGIN', '2020-01-01 00:00:10', 'logged in', 'admin');
 insert into log (id, event, create_date, log_message, username) values (-2, 'LOGIN', '2020-01-01 00:00:20', 'logged in', 'user1');
 insert into log (id, event, create_date, log_message, username) values (-3, 'LOGIN', '2020-01-01 00:00:30', 'logged in', 'user2');
+
+-- test tags
+insert into tag (id, name) values (-1, '#test')
+insert into tag (id, name) values (-2, '#purchasing')
+
+-- systemSettings
+insert into system_settings(id, max_upload_size) values (1, 100000);
+
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.png');
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.pdf');
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.jpg');
+
+
+insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.png');
+insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.pdf');
+insert into system_settings_chosen_file_types(system_settings_id, supported_file_types) values (1, '.jpg');

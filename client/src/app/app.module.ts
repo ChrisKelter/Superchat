@@ -52,7 +52,10 @@ import {SubChannelDialogComponent} from './channel/super-channel/sub-channel-dia
 import {ResetPasswordComponent} from './reset-password/reset-password.component';
 import {MatStepperModule} from '@angular/material/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
-import {MatBadgeModule} from "@angular/material/badge";
+import {MatBadgeModule} from '@angular/material/badge';
+import {ManageMessageDialogComponent} from './chat/manage-message-dialog/manage-message-dialog.component';
+import {MessageTagDialogComponent} from "./chat/message-tag-dialog/message-tag-dialog.component";
+import {MessageAttachmentDialogComponent} from "./chat/message-attachment-dialog/message-attachment-dialog.component";
 
 @NgModule({
   declarations: [
@@ -76,7 +79,10 @@ import {MatBadgeModule} from "@angular/material/badge";
     LogComponent,
     InvitationsComponent,
     SubChannelDialogComponent,
-    ResetPasswordComponent
+    ResetPasswordComponent,
+    ManageMessageDialogComponent,
+    MessageTagDialogComponent,
+    MessageAttachmentDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -114,7 +120,7 @@ import {MatBadgeModule} from "@angular/material/badge";
     FormsModule,
     MatStepperModule,
     NgxCaptchaModule,
-    MatBadgeModule
+    MatBadgeModule,
   ],
   providers: [
     AuthGuardService,
@@ -135,7 +141,10 @@ import {MatBadgeModule} from "@angular/material/badge";
     ManageUserDialogComponent,
     ManageChannelDialogComponent,
     UserAddDialogComponent,
-    SubChannelDialogComponent
+    SubChannelDialogComponent,
+    ManageMessageDialogComponent,
+    MessageTagDialogComponent,
+    MessageAttachmentDialogComponent
   ]
 })
 export class AppModule {

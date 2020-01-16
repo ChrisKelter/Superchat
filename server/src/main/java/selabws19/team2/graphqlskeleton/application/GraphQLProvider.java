@@ -9,13 +9,12 @@ import graphql.schema.GraphQLSchema;
 import graphql.servlet.core.ApolloScalars;
 import org.springframework.context.annotation.Bean;
 import org.springframework.stereotype.Component;
+import selabws19.team2.graphqlskeleton.application.resolver.*;
 import selabws19.team2.graphqlskeleton.application.resolver.AuthenticationResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.ChannelResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.TestResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.UserResolver;
-import selabws19.team2.graphqlskeleton.data.tag.TagResolver;
 import selabws19.team2.graphqlskeleton.application.resolver.LogResolver;
-import selabws19.team2.graphqlskeleton.domain.messaging.MessageResolver;
 
 import javax.annotation.PostConstruct;
 import java.io.IOException;
@@ -41,6 +40,7 @@ public class GraphQLProvider {
     private final TagResolver tagResolver;
     private final MessageResolver messageResolver;
     private final LogResolver logResolver;
+    private final SystemSettingsResolver systemSettingsResolver;
 
     public GraphQLProvider(
             UserResolver userResolver,
@@ -49,7 +49,8 @@ public class GraphQLProvider {
             TagResolver tagResolver,
             MessageResolver messageResolver,
             TestResolver testResolver,
-            LogResolver logResolver
+            LogResolver logResolver,
+            SystemSettingsResolver systemSettingsResolver
     )
     {
         this.userResolver = userResolver;
@@ -59,6 +60,7 @@ public class GraphQLProvider {
         this.tagResolver = tagResolver;
         this.messageResolver = messageResolver;
         this.logResolver = logResolver;
+        this.systemSettingsResolver = systemSettingsResolver;
     }
 
     @Bean
@@ -89,7 +91,8 @@ public class GraphQLProvider {
                         testResolver,
                         logResolver,
                         tagResolver,
-                        messageResolver
+                        messageResolver,
+                        systemSettingsResolver
                 )
                 .build()
                 .makeExecutableSchema();

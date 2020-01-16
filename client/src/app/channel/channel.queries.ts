@@ -1,5 +1,6 @@
 import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
+import {Tag} from "../tags/Tag";
 
 export interface AllChannels {
   allChannels: Channel[];
@@ -190,7 +191,13 @@ export const messageSubscription = gql`
       timestamp
       creator{
         username
+          avatar
       }
+      tags{
+        id
+        name
+      }
+      attachment
     }
   }`;
 
@@ -237,7 +244,13 @@ export const getAllMessagesFromChannel = gql`
       timestamp
       creator{
         username
+          avatar
       }
+        tags{
+            id
+            name
+        }
+        attachment
     }
   }
 `;
@@ -248,15 +261,31 @@ export interface MessageForChannel {
 }
 
 export const createMessageForChannel = gql`
-  mutation createMessage($message:MessageInput, $id:ID){
-    createMessage(input:$message, id:$id){
-      id
-      text
-      timestamp
-      creator{
-        username
-      }
+    mutation createMessage($message:MessageInput, $id:ID, $attachment: Upload){
+        createMessage(input:$message, id:$id, attachment:$attachment){
+            id
+            text
+            timestamp
+            tags{
+                id
+                name
+            }
+            creator{
+                username
+            }
+            attachment
+        }
     }
-  }
 `;
 
+export interface AllTags {
+  allTags: Tag[];
+}
+
+export const getAllTags = gql`
+    query allTags{
+        allTags{
+            name
+        }
+    }
+`;

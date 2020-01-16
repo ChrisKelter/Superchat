@@ -1,76 +1,90 @@
-<mat-toolbar>
-  <span>Chat</span>
-</mat-toolbar>
-
-<div class="main-container">
-  <mat-form-field>
+<div class="contact-bar">
+<div class="contact-bar-child">
+  <mat-form-field class="search">
     <mat-icon matSuffix>search</mat-icon>
     <mat-label>Search for channels</mat-label>
     <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
   </mat-form-field>
-  <div class="table-container">
+
     <table mat-table [dataSource]="dataSource" matSort>
       <!-- Channel Name Column -->
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
         <td mat-cell *matCellDef="let channel" (click)="onSelect(channel)"> {{channel.name}}</td>
       </ng-container>
-
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
-    <mat-paginator *ngIf="dataSource.data.length>5" [pageSizeOptions]="[5, 10, 20]"
-                   showFirstLastButtons></mat-paginator>
-  </div>
+</div>
+</div>
 
-  <div *ngIf="selectedChannel">
-    <h1>{{selectedChannel.name}}</h1>
+<div class="main-container">
+  <div *ngIf="selectedChannel" class="if-container">
+    <mat-toolbar class="channel-bar">
+      <span>{{selectedChannel.name}}</span>
+    </mat-toolbar>
+  <div class="content">
 
-    <div class="message-container">
-      <table mat-table [dataSource]="tableSource" matSort>
-        <!-- Content of message -->
-        <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Message</th>
-          <td mat-cell *matCellDef="let message" (click)="onMessageSelect(message)"> {{message.text}}</td>
-        </ng-container>
-        <ng-container matColumnDef="timestamp">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header> Timestamp </th>
-          <td mat-cell *matCellDef="let message"> {{message.timestamp}} </td>
-        </ng-container>
-        <ng-container matColumnDef="creator">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header> Timestamp </th>
-          <td mat-cell *matCellDef="let message"> {{message.creator.username}} </td>
-        </ng-container>
+    <mat-list>
+      <div *ngFor="let message of chatData">
+        <div *ngIf="isCreator(message)" class="m">
+          <mat-list-item class="creator-message">
+            <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
+            <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chatdata">
+              <span class="username"> {{message.creator.username}}</span>
+              <button class="text-right" mat-button (click)="openMessageDialog(message)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <a class="attachment-right" *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">
+                <mat-icon>attach_file</mat-icon>
+              </a>
+              <p class="messageText">{{message.text}}</p>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "UTC"}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+            </div>
+          </mat-list-item>
+        </div>
+        <div *ngIf="!isCreator(message)"  class="m">
+          <mat-list-item class="member-message">
+            <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
+            <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chatdata">
+              <span class="username"> {{message.creator.username}}</span>
+              <p class="messageText">{{message.text}}</p>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "ETC"}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+              <a *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">{{message.attachment}}</a>
+            </div>
+          </mat-list-item>
+        </div>
+      </div>
+    </mat-list>
 
-        <tr mat-row *matRowDef="let row; columns: displayedMessageColumns;"></tr>
-      </table>
-      <mat-paginator *ngIf="dataSource.data.length>5" [pageSizeOptions]="[5, 10, 20]"
-                     showFirstLastButtons></mat-paginator>
+      <div class="input-bar">
+        <div class="input-field-wrapper">
+          <input matInput id="message" [(ngModel)]="messageText" class="input-field">
+        </div>
+        <div class="send-button-wrapper">
+          <button mat-button class="send-button" (click)="sendMessage()">
+            <mat-icon>send</mat-icon>
+          </button>
+        </div>
+        <div class="tag-button-wrapper">
+          <button mat-button class="tag-button" (click)="openTagDialog()">
+            <mat-icon>local_offer</mat-icon>
+          </button>
+        </div>
+        <div class="attachment-button-wrapper">
+          <button mat-button class="tag-button" (click)="openAttachmentDialog()" *ngIf="!hasAttachment()">
+            <mat-icon>attach_file</mat-icon>
+          </button>
+          <button mat-button class="attachment-button" (click)="openAttachmentDialog()" *ngIf="hasAttachment()">
+            <mat-icon>attach_file</mat-icon>
+          </button>
+        </div>
+      </div>
+
     </div>
-
-    <div *ngIf="selectedMessage">
-      <h1>{{selectedMessage.text}} {{selectedMessage.timestamp}}</h1>
-   </div>
-    <!--
-    <table matSort (matSortChange)="sortData($event)">
-      <tr>
-        <th mat-sort-header="name">Message</th>
-        <th mat-sort-header="timestamp">Time</th>
-      </tr>
-
-      <tr *ngFor="let message of sortedData">
-        <td>{{message.text}}</td>
-        <td>{{message.timestamp}}</td>
-      </tr>
-    </table>
-    -->
-    <mat-form-field>
-      <button matSuffix (click)="sendMessage()">
-        <mat-icon>send</mat-icon>
-      </button>
-      <input matInput id="message" [(ngModel)]="messageText">
-    </mat-form-field>
-
-
   </div>
 
 </div>

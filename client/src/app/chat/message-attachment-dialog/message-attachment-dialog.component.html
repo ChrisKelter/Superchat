@@ -1,0 +1,23 @@
+<h1 mat-dialog-title>
+  <ng-container>Add Attachment to Message</ng-container>
+</h1>
+
+<form [formGroup]="attachmentForm">
+  <mat-form-field>
+    <ngx-mat-file-input formControlName="attachment" placeholder="File" [accept]="attachString"></ngx-mat-file-input>
+    <mat-icon matSuffix>attach_file</mat-icon>
+    <mat-error *ngIf="attachmentForm.get('attachment').hasError('required')">
+      Please select a file
+    </mat-error>
+    <mat-error *ngIf="attachmentForm.get('attachment').hasError('maxContentSize')">
+      File size exceeded
+
+    </mat-error>
+  </mat-form-field>
+</form>
+
+<mat-dialog-actions>
+  <button type="button" mat-raised-button (click)="doAbort()">Cancel</button>
+  <button type="submit" mat-raised-button (click)="doSave()" color="primary">Save</button>
+</mat-dialog-actions>
+

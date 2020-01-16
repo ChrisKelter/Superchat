@@ -15,6 +15,13 @@
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
   </div>
+
+  <mat-form-field>
+    <button matSuffix (click)="addTag()">
+      <mat-icon>add</mat-icon>
+    </button>
+    <input matInput id="message" [(ngModel)]="tagName">
+  </mat-form-field>
 </div>
 
 
