@@ -6,6 +6,7 @@ public class SystemSettingsDTO {
 
     public Long id;
     public Set<String> supportedFileTypes;
+    private Set<String> chosenFileTypes;
     public Integer maxUploadSize;
 
     public Long getId() {
@@ -22,6 +23,14 @@ public class SystemSettingsDTO {
 
     public void setSupportedFileTypes(Set<String> supportedFileTypes) {
         this.supportedFileTypes = supportedFileTypes;
+    }
+
+    public Set<String> getChosenFileTypes() {
+        return chosenFileTypes;
+    }
+
+    public void setChosenFileTypes(Set<String> chosenFileTypes) {
+        this.chosenFileTypes = chosenFileTypes;
     }
 
     public Integer getMaxUploadSize() {

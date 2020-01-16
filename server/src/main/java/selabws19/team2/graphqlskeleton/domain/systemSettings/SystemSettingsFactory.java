@@ -8,7 +8,7 @@ public class SystemSettingsFactory extends ModelFactory {
         return create(systemSettings, SystemSettingsDTO.class);
     }
 
-    public static SystemSettings createUserEntity(SystemSettingsDTO systemSettingsDTO) {
+    public static SystemSettings createSystemSettingsEntity(SystemSettingsDTO systemSettingsDTO) {
         return create(systemSettingsDTO, SystemSettings.class);
     }
 }

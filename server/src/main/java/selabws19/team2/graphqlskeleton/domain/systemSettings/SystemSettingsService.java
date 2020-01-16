@@ -27,7 +27,7 @@ public class SystemSettingsService implements Serializable {
            return null;
        }else{
            SystemSettings updatedSetting = setting.get();
-           updatedSetting.setSupportedFileTypes(toUpdate.getSupportedFileTypes());
+           updatedSetting.setChosenFileTypes(toUpdate.getChosenFileTypes());
            updatedSetting.setMaxUploadSize(toUpdate.getMaxUploadSize());
 
            SystemSettings savedSetting = systemSettingsRepository.save(updatedSetting);

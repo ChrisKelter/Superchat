@@ -17,6 +17,9 @@ public class SystemSettings {
     @ElementCollection
     private Set<String> supportedFileTypes;
 
+    @ElementCollection
+    private Set<String> chosenFileTypes;
+
     private Integer maxUploadSize;
 
     public SystemSettings() {
@@ -37,6 +40,14 @@ public class SystemSettings {
 
     public void setSupportedFileTypes(Set<String> supportedFileTypes) {
         this.supportedFileTypes = supportedFileTypes;
+    }
+
+    public Set<String> getChosenFileTypes() {
+        return chosenFileTypes;
+    }
+
+    public void setChosenFileTypes(Set<String> chosenFileTypes) {
+        this.chosenFileTypes = chosenFileTypes;
     }
 
     public Integer getMaxUploadSize() {
