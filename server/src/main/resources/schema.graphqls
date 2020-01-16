@@ -166,11 +166,13 @@ enum LogEvent{
 type SystemSettings{
     id: ID,
     supportedFileTypes: [String],
+    chosenFileTypes: [String],
     maxUploadSize: Int,
 }
 
 input SystemSettingsInput{
     id: ID,
     supportedFileTypes: [String],
+    chosenFileTypes: [String],
     maxUploadSize: Int,
 }

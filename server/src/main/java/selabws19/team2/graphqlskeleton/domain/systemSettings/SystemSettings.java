@@ -1,9 +1,6 @@
 package selabws19.team2.graphqlskeleton.domain.systemSettings;
 
-import javax.persistence.ElementCollection;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
+import javax.persistence.*;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -14,10 +11,10 @@ public class SystemSettings {
     @GeneratedValue
     private Long id;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     private Set<String> supportedFileTypes;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     private Set<String> chosenFileTypes;
 
     private Integer maxUploadSize;

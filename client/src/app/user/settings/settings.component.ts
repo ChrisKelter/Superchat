@@ -1,12 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import {Form, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {CrossFieldErrorMatcher} from '../../error/CrossFieldErrorMatcher';
 import {MatSnackBar} from '@angular/material';
 import {UserService} from '../../data/user/user.service';
-import {User} from '../../data/user/user';
+import {User, UserRole} from '../../data/user/user';
 import {Department} from '../../data/user/department';
 import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
+import {SystemSettingService} from "../../data/systemSettings/systemSetting.service";
+import {SystemSettings} from "../../data/systemSettings/systemSettings";
 
 @Component({
   selector: 'app-settings',
@@ -17,8 +19,12 @@ export class SettingsComponent implements OnInit {
   updatedPWResult;
   userDataForm: FormGroup;
   passwordForm: FormGroup;
+  systemSettingsForm: FormGroup;
   errorMatcher = new CrossFieldErrorMatcher();
   currentUser: User;
+  systemSettings: SystemSettings;
+  availableFileTypes: String[];
+  selectedFileTypes: String[];
   allDepartments: Department[] = [];
   filteredDepartments: Observable<Department[]>;
   snackBackConfig = {
@@ -28,10 +34,12 @@ export class SettingsComponent implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private userService: UserService,
+    private systemSettingService: SystemSettingService,
     private snackBar: MatSnackBar
   ) {
     this.initUserDataForm();
     this.initPasswordForm();
+    this.initSystemSettingsForm();
   }
 
   private initUserDataForm() {
@@ -55,9 +63,17 @@ export class SettingsComponent implements OnInit {
     });
   }
 
+  private initSystemSettingsForm() {
+    this.systemSettingsForm = this.formBuilder.group({
+      fileType: [undefined, Validators.required],
+      maxFileSize: [undefined, Validators.required]
+    });
+  }
+
   ngOnInit() {
     this.loadUserData();
     this.loadDepartments();
+    this.loadSystemSettings();
   }
 
   private loadUserData() {
@@ -139,8 +155,40 @@ export class SettingsComponent implements OnInit {
     });
   }
 
+  updateSystemSettings(): void {
+    const updateSystemSettings = Object.assign(new SystemSettings(), this.systemSettings);
+    updateSystemSettings.chosenFileTypes = this.systemSettingsForm.get('fileType').value;
+    updateSystemSettings.maxUploadSize = this.systemSettingsForm.get('maxFileSize').value;
+    this.systemSettingService.updateSystemSettings(updateSystemSettings).subscribe(res =>{
+      if (res) {
+        this.snackBar.open('System Settings successfully updated', '', this.snackBackConfig);
+        this.systemSettings = res;
+      } else {
+        this.setCurrentUser(this.currentUser);  // reset form
+      }
+    })
+
+  }
+
   passwordValidator(form: FormGroup) {
     const condition = form.get('newPassword').value !== form.get('newPassword2').value;
     return condition ? { passwordsDoNotMatch: true} : null;
   }
+
+  currentUserIsAdmin(){
+    if(this.currentUser.roles.includes(UserRole.ADMIN)){
+      return true
+    }else{
+      return false
+    }
+  }
+
+  loadSystemSettings(){
+    this.systemSettingService.getSystemSettings().subscribe(sysSet => {
+      this.systemSettings = sysSet;
+      this.availableFileTypes = sysSet.supportedFileTypes
+      console.log(this.availableFileTypes);
+    });
+  }
+
 }

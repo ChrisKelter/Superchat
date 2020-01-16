@@ -34,3 +34,10 @@ insert into log (id, event, create_date, log_message, username) values (-3, 'LOG
 -- test tags
 insert into tag (id, name) values (-1, '#test')
 insert into tag (id, name) values (-2, '#purchasing')
+
+-- systemSettings
+insert into system_settings(id, max_upload_size) values (1, 100000);
+
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.png');
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.pdf');
+insert into system_settings_supported_file_types(system_settings_id, supported_file_types) values (1, '.jpg');
