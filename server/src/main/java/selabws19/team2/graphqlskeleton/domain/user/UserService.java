@@ -4,9 +4,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 
 import javax.servlet.http.Part;
@@ -26,6 +30,8 @@ public class UserService {
     private final StorageService storageService;
     private final DepartmentUtil departmentUtil;
     private final PasswordEncoder passwordEncoder;
+    private final UserRepository userRepository;
+    private final LogService logService;
     private AuthenticationService authenticationService;
 
     public UserService(
@@ -33,21 +39,26 @@ public class UserService {
             UserUtil userUtil,
             StorageService storageService,
             DepartmentUtil departmentUtil,
-            PasswordEncoder passwordEncoder) {
+            PasswordEncoder passwordEncoder,
+            UserRepository userRepository,
+            LogService logService) {
         this.authenticationService = authenticationService;
         this.userUtil = userUtil;
         this.storageService = storageService;
         this.departmentUtil = departmentUtil;
         this.passwordEncoder = passwordEncoder;
+        this.userRepository = userRepository;
+        this.logService = logService;
     }
 
     /**
      * Loads {@link UserDTO} identified by its username
      * @param username of {@link UserDTO} to load
      * @return {@link UserDTO}
+     * TODO: Load users through UserUtil. Currently not working because of ChannelDTO bug. See issue #25.
      */
     public UserDTO load(String username) {
-        User user = userUtil.load(username);
+        User user = userRepository.findFirstByUsername(username);
         return UserFactory.createUserDTO(user);
     }
 
@@ -188,6 +199,8 @@ public class UserService {
         User user = userUtil.load(username);
         try {
             userUtil.delete(user);
+            String currentUser = SecurityContextHolder.getContext().getAuthentication().getName();
+            logService.log(currentUser, LogEvent.USER_DELETE, "deleted user "+username);
             return true;
         } catch (AccessDeniedException e) {
             return false;   //tried do delete own user

@@ -2,8 +2,9 @@ import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {Tag} from './Tag';
-import {AllTags, getAllTags} from './tag.queries';
+import {AllTags, createTag, CreateTag, getAllTags} from './tag.queries';
 import {Injectable} from '@angular/core';
+import {Message} from "../channel/Channel";
 
 
 @Injectable({
@@ -20,6 +21,10 @@ export class TagService {
       map(result => result.data.allTags)
     );
   }
-
-
+  public addTag(tag: Tag) {
+    return this.apollo.mutate<CreateTag>({
+      mutation: createTag,
+      variables: {tag}
+    }).pipe(map(res => res.data.createTag));
+  }
 }

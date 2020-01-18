@@ -54,6 +54,26 @@
           Kennwort ändern fehlgeschlagen. Bitte überprüfen Sie Ihre Eingabe.
         </mat-error>
       </mat-tab>
+
+      <mat-tab label="System Settings" *ngIf="currentUser && currentUserIsAdmin()">
+        <form class="settings-form" [formGroup]="systemSettingsForm">
+        <mat-form-field appearance="outline">
+          <mat-label>Select File Type</mat-label>
+          <mat-select name="fileType" formControlName="fileType"
+                      [(ngModel)]="selectedFileTypes" multiple>
+            <mat-option *ngFor="let fT of availableFileTypes"
+                        [value]="fT">{{fT}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+          <mat-form-field class="form-full-width">
+            <input matInput type="number" placeholder="Max File size(Byte)" id="maxFileSize" name="maxFileSize" formControlName="maxFileSize" required>
+          </mat-form-field>
+        </form>
+        <div>
+          <button mat-button [disabled]="!systemSettingsForm.valid" (click)="updateSystemSettings()">Speichern</button>
+        </div>
+      </mat-tab>
+
     </mat-tab-group>
   </mat-card>
 </div>

@@ -1,10 +1,13 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
+import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
+import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
@@ -26,10 +29,18 @@ public class ChannelService implements Serializable {
     private Logger logger = LoggerFactory.getLogger(ChannelService.class);
 
     private final ChannelFactory channelFactory;
+    private final UserFactory userFactory;
+    private final InvitationListener invitationListener;
+    private final LogService logService;
 
-    public ChannelService(ChannelFactory channelFactory, ChannelRepository repository) {
+
+    public ChannelService(ChannelFactory channelFactory, ChannelRepository repository, UserFactory userFactory, InvitationListener invitationListener,
+                          LogService logService) {
         this.channelFactory = channelFactory;
         this.repository = repository;
+        this.userFactory = userFactory;
+        this.invitationListener = invitationListener;
+        this.logService = logService;
     }
 
     /**
@@ -37,7 +48,7 @@ public class ChannelService implements Serializable {
      *
      * @return Set of invited channels
      */
-    @PreAuthorize("hasAuthority('USER')")
+    @PreAuthorize("isAuthenticated()")
     public Set<ChannelDTO> invitations() {
         MessagingUser user = AuthUtil.currentUser();
         logger.info("Getting invitations of {}", user.getUsername());
@@ -63,9 +74,10 @@ public class ChannelService implements Serializable {
             return channelFactory.createDTO(channel);
         }
 
-        boolean isMember = channel.getUsers().contains(currentUser)
-                || channel.getInvited().contains(currentUser);
-        if (!isMember) {
+        boolean allowedToAccess = channel.getUsers().contains(currentUser)
+                || channel.getInvited().contains(currentUser)
+                || channel.getIsPublic();
+        if (!allowedToAccess) {
             logger.warn("{} tried to access channel {} with insufficent rights", currentUser.getUsername(), id);
             return null;
         }
@@ -110,15 +122,19 @@ public class ChannelService implements Serializable {
         if (channel.getIsPublic() == null) {
             channel.setIsPublic(false);
         }
+        // default of channel is non blocked
+        if (channel.getIsPublic() == null) {
+            channel.setIsBlocked(false);
+        }
 
         if (channel.getName() == null || channel.getName().isEmpty()) {
             logger.warn("'{}' tried to create channel without name", creator.getUsername());
             return null;
         }
         try {
-            channel.addModerators(Collections.singleton(creator));
             channel.setCreator(creator);
             channel.addUser(creator);
+            channel.addModerators(Collections.singleton(creator));
             Channel savedChannel = repository.save(channel);
             logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
             return channelFactory.createDTO(savedChannel);
@@ -130,7 +146,9 @@ public class ChannelService implements Serializable {
 
 
     /**
-     * Change the name of channel and/or its public state
+     * Change the name of channel
+     * and/or its public state
+     * and/or its blocked state
      * Only a moderator of  that channel may perform this action
      *
      * @param updated The Channel with modified name/public
@@ -154,6 +172,7 @@ public class ChannelService implements Serializable {
                 original.setName(updated.getName());
             }
             original.setIsPublic(updated.getIsPublic());
+            original.setIsBlocked(updated.getIsBlocked());
             Channel saved = repository.save(original);
             logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
             return channelFactory.createDTO(saved);
@@ -185,6 +204,8 @@ public class ChannelService implements Serializable {
         try {
             repository.delete(toDelete);
             logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
+            logService.log(currentUser.getUsername(), LogEvent.CHANNEL_DELETE, "deleted channel "+id);
+            invitationListener.onInvitationUpdate(currentUser);
             return true;
         } catch (AccessDeniedException e) {
             logger.info("'{}' tried to delete channel with insufficient rights '{}'", currentUser.getUsername(), id);
@@ -215,29 +236,29 @@ public class ChannelService implements Serializable {
             return null;
         }
         Channel joined = repository.save(channel);
+        invitationListener.onInvitationUpdate(currentUser);
         logger.info("'{}' joined channel with id '{}'", currentUser.getUsername(), joined.getId());
         return channelFactory.createDTO(joined);
     }
 
-// TODO: Removed for now, add again with manuel push instead of jpa listener
-//
-//    /**
-//     * every time a channel gets updated the user gets a list of all his invitations
-//     *
-//     * @return
-//     **/
-//    public Publisher<Set<ChannelDTO>> invitationSubscription() {
-//        ChannelUser user =  AuthUtil.currentUser();
-//        if (user == null) {
-//            return null;
-//        }
-//
-//        logger.info(user.username + " subscribed to invitations");
-//        Flowable<ChannelDomain> publisher = ChannelListener.getPublisher();
-//        return publisher
-//                .filter(channel -> channel.invited.contains(user))
-//                .map(c -> findInvitationsOfUser(user));
-//    }
+    /**
+     * Gets the set of all channels a user is invited to.
+     * updates everytime the invitation status of that user to a channel changes
+     */
+    @PreAuthorize("isAuthenticated()")
+    public Publisher<Set<ChannelDTO>> invitationSubscription() {
+        MessagingUser currentUser = AuthUtil.currentUser();
+        return invitationListener.getInvitationUpdatesByUser(currentUser)
+                .map(user -> {
+                    Set<ChannelDTO> invitations = invitations(currentUser);
+                    logger.info(currentUser.getUsername() + " has " + invitations.size() + " invitations");
+                    return invitations;
+                }).startWith(invitations(currentUser));
+    }
+
+    private Set<ChannelDTO> invitations(MessagingUser user) {
+        return channelFactory.createDTOSet(repository.findInvitationsByInvitedContains(user));
+    }
 
     /**
      * Invites multiple users with given usernames to a channel with given id
@@ -263,7 +284,7 @@ public class ChannelService implements Serializable {
             return false;
         }
         try {
-            Set<MessagingUser> users = channelFactory.userFactory.createDomainSet(invitedUsers);
+            Set<MessagingUser> users = userFactory.createDomainSet(invitedUsers);
             if (!channel.invite(users)) {
                 logger.warn("'{}' tried to invite into channel with id '{}' but no new user was added", currentUser.getUsername(), id);
                 return false;
@@ -271,8 +292,10 @@ public class ChannelService implements Serializable {
             Channel saved = repository.save(channel);
             Set<MessagingUser> invited = saved.getInvited();
             invited.retainAll(users);
-            invited.forEach(user ->
-                    logger.info("'{}' invited {} into channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            invited.forEach(user -> {
+                logger.info("'{}' invited {} into channel with id '{}'", currentUser.getUsername(), user.getUsername(), id);
+                invitationListener.onInvitationUpdate(user);
+            });
             return true;
         } catch (AccessDeniedException e) {
             logger.warn("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
@@ -284,27 +307,24 @@ public class ChannelService implements Serializable {
      * Removes users with given usernames from invitations to a channel with given id
      * Fails if current user is not a moderator of this channel
      *
-     * @param id           channel id where users get invited to
+     * @param id             channel id where users get invited to
      * @param unInvitedUsers users to invite
      * @return true if successfully invited
      */
     public boolean unInvite(int id, Set<UserDTO> unInvitedUsers) {
         MessagingUser currentUser = AuthUtil.currentUser();
-
         Optional<Channel> optional = repository.findById(id);
         if (!optional.isPresent()) {
             logger.warn("'{}' tried to uninvite from channel that doesn't exist '{}'", currentUser.getUsername(), id);
             return false;
         }
-
         Channel channel = optional.get();
-
         if (!channel.isModerator(currentUser)) {
             logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
         try {
-            Set<MessagingUser> unInvited = channelFactory.userFactory.createDomainSet(unInvitedUsers);
+            Set<MessagingUser> unInvited = userFactory.createDomainSet(unInvitedUsers);
             if (!channel.unInvite(unInvited)) {
                 logger.warn("'{}' tried to uninvite from channel with id '{}' but no new user was removed", currentUser.getUsername(), id);
                 return false;
@@ -312,8 +332,10 @@ public class ChannelService implements Serializable {
             Channel saved = repository.save(channel);
             Set<MessagingUser> invited = saved.getInvited();
             unInvited.removeAll(invited);
-            unInvited.forEach(user ->
-                    logger.info("'{}' uninvited {} from channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            unInvited.forEach(user -> {
+                logger.info("'{}' uninvited {} from channel with id '{}'", currentUser.getUsername(), user.getUsername(), id);
+                invitationListener.onInvitationUpdate(user);
+            });
             return true;
         } catch (AccessDeniedException e) {
             logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
@@ -321,7 +343,24 @@ public class ChannelService implements Serializable {
         }
     }
 
-
+    public boolean removeInvitation(int id) {
+        MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to uninvite from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        Channel channel = optional.get();
+        boolean removed = channel.unInvite(Collections.singleton(currentUser));
+        if (removed) {
+            repository.save(channel);
+            logger.info("{} removed his invitation to channel {}", currentUser.getUsername(), channel.id);
+            invitationListener.onInvitationUpdate(currentUser);
+        } else {
+            logger.warn("{} tried to remove his invitation to channel {}", currentUser.getUsername(), channel.id);
+        }
+        return removed;
+    }
 
     public boolean addModerators(int id, Set<UserDTO> moderators) {
         MessagingUser currentUser = AuthUtil.currentUser();
@@ -339,7 +378,7 @@ public class ChannelService implements Serializable {
             return false;
         }
         try {
-            Set<MessagingUser> moderatorUsers = channelFactory.userFactory.createDomainSet(moderators);
+            Set<MessagingUser> moderatorUsers = userFactory.createDomainSet(moderators);
             if (!channel.addModerators(moderatorUsers)) {
                 logger.warn("'{}' tried to add moderator to channel with id '{}' but no new user was added", currentUser.getUsername(), id);
                 return false;
@@ -373,7 +412,7 @@ public class ChannelService implements Serializable {
             return false;
         }
         try {
-            Set<MessagingUser> moderatorUsers = channelFactory.userFactory.createDomainSet(moderators);
+            Set<MessagingUser> moderatorUsers = userFactory.createDomainSet(moderators);
             if (!channel.removeModerators(moderatorUsers)) {
                 logger.warn("'{}' tried to remove all moderators from channel with id '{}'", currentUser.getUsername(), id);
                 return false;
@@ -385,13 +424,46 @@ public class ChannelService implements Serializable {
                     logger.info("'{}' removed {} as moderator to channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
             return true;
         } catch (AccessDeniedException e) {
-            logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            logger.warn("'{}' tried to remove moderator from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
     }
 
 
+    public boolean removeUsers(int id, Set<UserDTO> toRemove) {
+        MessagingUser currentUser = AuthUtil.currentUser();
 
+        Optional<Channel> optional = repository.findById(id);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to remove users from channel that doesn't exist '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = optional.get();
+
+        if (!(channel.isModerator(currentUser)) && !(toRemove.size() == 1 && toRemove.iterator().next().username.equals(currentUser.getUsername()))) {
+            logger.warn("'{}' tried to remove users from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+        try {
+            Set<MessagingUser> usersToRemove = userFactory.createDomainSet(toRemove);
+            if (!channel.removeUsers(usersToRemove)) {
+                logger.warn("'{}' tried to remove all moderators from channel with id '{}'", currentUser.getUsername(), id);
+                return false;
+            }
+            Channel saved = repository.save(channel);
+            Set<MessagingUser> savedModerators = saved.getModerators();
+            usersToRemove.removeAll(savedModerators);
+            usersToRemove.forEach(user ->
+                    logger.info("'{}' removed {} as user from channel with id '{}'", currentUser.getUsername(), user.getUsername(), id));
+            return true;
+        } catch (AccessDeniedException e) {
+            logger.warn("'{}' tried to remove user from channel with insufficient rights '{}'", currentUser.getUsername(), id);
+            return false;
+        }
+
+
+    }
 
 
     /**
@@ -407,10 +479,14 @@ public class ChannelService implements Serializable {
         Optional<Channel> optional = repository.findById(channelId);
         Channel channel = optional.get();
 
-        SubChannel subChannel = new SubChannel();
+        Channel subChannel = new Channel();
         subChannel.setCreator(currentUser);
         subChannel.setName(name);
+        subChannel.setIsBlocked(channel.getIsBlocked());
+        subChannel.setUsers(channel.getUsers());
+        subChannel.setModerators(channel.getModerators());
         channel.add(subChannel);
         return channelFactory.createDTO(repository.save(channel));
     }
+
 }

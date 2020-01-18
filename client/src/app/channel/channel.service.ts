@@ -9,15 +9,12 @@ import {
   addSubChannel,
   AddSubChannel,
   AllChannels,
-  AllMessagesFromChannel,
   ChannelById,
   CreateChannel,
   createChannel,
-  createMessageForChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
-  getAllMessagesFromChannel,
   getChannelById,
   Invitation,
   invitations,
@@ -27,15 +24,24 @@ import {
   inviteUsers,
   JoinChannel,
   joinMutation,
-  MessageForChannel,
-  MessageSubscription,
-  messageSubscription,
+  RemoveInvitation,
+  removeInvitation,
   removeModerators,
   RemoveModerators,
+  RemoveUsers,
+  removeUsers,
   unInviteUsers,
   UnInviteUsers,
   updateChannel,
   UpdateChannel,
+  AllMessagesFromChannel,
+  getAllMessagesFromChannel,
+  MessageForChannel,
+  createMessageForChannel,
+  MessageSubscription,
+  messageSubscription,
+  AllTags,
+  getAllTags
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -85,10 +91,10 @@ export class ChannelService {
     }).pipe(map(result => result.data.allMessagesFromChannel));
   }
 
-  public sendMessage(message: Message, id: number) {
+  public sendMessage(message: Message, id: number, attachment: File) {
     return this.apollo.mutate<MessageForChannel>({
       mutation: createMessageForChannel,
-      variables: {message, id}
+      variables: {message, id, attachment}
     }).pipe(map(result => result.data.messageForChannel));
   }
 
@@ -102,6 +108,7 @@ export class ChannelService {
   }
 
   public invite(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<InviteUsers>({
       mutation: inviteUsers,
       variables: {channelId, users}
@@ -111,6 +118,7 @@ export class ChannelService {
   }
 
   public unInvite(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<UnInviteUsers>({
       mutation: unInviteUsers,
       variables: {channelId, users}
@@ -119,7 +127,17 @@ export class ChannelService {
     );
   }
 
+  removeInvitation(channelId) {
+    return this.apollo.mutate<RemoveInvitation>({
+      mutation: removeInvitation,
+      variables: {channelId}
+    }).pipe(
+      map(result => result.data.removeInvitation)
+    );
+  }
+
   public addModerators(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<AddModerators>({
       mutation: addModerators,
       variables: {channelId, users}
@@ -129,6 +147,7 @@ export class ChannelService {
   }
 
   public removeModerators(channelId, users: User[]) {
+    users = this.onlyUsername(users);
     return this.apollo.mutate<RemoveModerators>({
       mutation: removeModerators,
       variables: {channelId, users}
@@ -137,19 +156,29 @@ export class ChannelService {
     );
   }
 
-  public getInvitations(){
+  removeUsers(channelId, users: User[]) {
+    users = this.onlyUsername(users);
+    return this.apollo.mutate<RemoveUsers>({
+      mutation: removeUsers,
+      variables: {channelId, users}
+    }).pipe(
+      map(result => result.data.removeUsers)
+    );
+  }
+
+  public getInvitations() {
     return this.apollo.query<Invitation>({
       query: invitations
-    }).pipe(map(res =>{
+    }).pipe(map(res => {
       return res.data.invitations;
     }));
   }
 
-  public getInvitationsSubscription() {
+  public getInvitationSubscription() {
     return this.apollo.subscribe<InvitationSubscription>({
       query: invitationSubscription,
     }).pipe(map(result => {
-      return result.data.invitations;
+      return result.data.invitationSubscription;
     }));
   }
 
@@ -176,10 +205,25 @@ export class ChannelService {
   addSubChannel(channelId: number, name: string) {
     return this.apollo.mutate<AddSubChannel>({
       mutation: addSubChannel,
-      variables:{channelId, name}
-    }).pipe(map(result=>{
+      variables: {channelId, name}
+    }).pipe(map(result => {
       return result.data.addSubChannel;
-    }))
+    }));
+  }
+
+
+  private onlyUsername(users: User[]) {
+    return users.map(u => {
+      let user = new User;
+      user.username = u.username;
+      return user;
+    });
+  }
+
+  public getAllTags() {
+    return this.apollo.query<AllTags>({
+      query: getAllTags,
+    }).pipe(map(result => result.data.allTags));
   }
 }
 

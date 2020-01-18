@@ -1,12 +1,13 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
-import { Observable } from 'rxjs';
-import { map, shareReplay } from 'rxjs/operators';
+import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
+import {Observable} from 'rxjs';
+import {map, shareReplay} from 'rxjs/operators';
 import {User} from '../data/user/user';
 import {AuthService} from '../authentication/auth.service';
 import {UserService} from '../data/user/user.service';
 import {Router} from '@angular/router';
 import {DEFAULT_PROFILE_IMG, SERVER_URL} from '../app.config';
+import {ChannelService} from "../channel/channel.service";
 
 @Component({
   selector: 'app-menu',
@@ -25,22 +26,25 @@ export class MenuComponent implements OnInit, OnDestroy {
   currentUser: User;
   avatar = DEFAULT_PROFILE_IMG;
   subscription;
+  notificationCount = '0';
 
   constructor(
     private breakpointObserver: BreakpointObserver,
     private authService: AuthService,
     private userService: UserService,
+    private channelService: ChannelService,
     private router: Router
   ) {
     // if own userData has been changed load new userData
     this.subscription = this.userService.getUpdatedUser().subscribe(() => {
-        this.loadCurrentUser();
-      });
+      this.loadCurrentUser();
+    });
   }
 
   ngOnInit() {
     this.addStyleForMenu();
     this.loadCurrentUser();
+    this.subscribeToInvitationCount();
   }
 
   ngOnDestroy(): void {
@@ -54,6 +58,12 @@ export class MenuComponent implements OnInit, OnDestroy {
         this.avatar = SERVER_URL + '/file/' + this.currentUser.avatar;
       }
     });
+  }
+
+  private subscribeToInvitationCount() {
+    this.channelService.getInvitationSubscription().subscribe(res => {
+      this.notificationCount = String(res.length)
+    })
   }
 
   doLogout() {
@@ -73,4 +83,7 @@ export class MenuComponent implements OnInit, OnDestroy {
     head.appendChild(style);
   }
 
+  openNotifications() {
+    this.router.navigate(['invitations'])
+  }
 }

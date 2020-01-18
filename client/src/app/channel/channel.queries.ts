@@ -1,5 +1,6 @@
 import {Channel, Message} from './Channel';
 import gql from 'graphql-tag';
+import {Tag} from "../tags/Tag";
 
 export interface AllChannels {
   allChannels: Channel[];
@@ -12,10 +13,15 @@ export const getAllChannels = gql`
       id
       name
       isPublic
+      isBlocked
       creator{
         username
         firstName
         lastName
+      }
+      subChannels{
+        id
+        name
       }
     }
   }
@@ -31,6 +37,7 @@ export const getChannelById = gql`
       id
       name
       isPublic
+      isBlocked
       users {username, firstName, lastName, avatar}
       invited{username, firstName, lastName}
       moderators{username, firstName, lastName}
@@ -52,6 +59,7 @@ export const createChannel = gql`
     createChannel(input:$channel){
       name
       isPublic
+      isBlocked
       creator{
         username
         firstName
@@ -81,6 +89,7 @@ export const updateChannel = gql`
       id
       name
       isPublic
+      isBlocked
     }
   }
 `;
@@ -105,6 +114,16 @@ export const unInviteUsers = gql`
   }
 `;
 
+export interface RemoveInvitation {
+  removeInvitation: boolean;
+}
+
+export const removeInvitation = gql`
+  mutation removeInvitation($channelId:ID!){
+    removeInvitation(channelId:$channelId)
+  }
+`;
+
 export interface AddModerators {
   addModerators: boolean;
 }
@@ -125,6 +144,16 @@ export const removeModerators = gql`
   }
 `;
 
+export interface RemoveUsers {
+  removeUsers: boolean;
+}
+
+export const removeUsers = gql`
+  mutation removeUsers($channelId:ID!,$users:[UserInput]){
+    removeUsers(channelId:$channelId, users:$users)
+  }
+`;
+
 export interface Invitation {
   invitations: Channel[]
 }
@@ -139,12 +168,12 @@ export const invitations = gql`
 `;
 
 export interface InvitationSubscription {
-  invitations: [Channel];
+  invitationSubscription: [Channel];
 }
 
 export const invitationSubscription = gql`
-  subscription invitations{
-    invitations{
+  subscription invitationSubscription{
+    invitationSubscription{
       id
       name
     }
@@ -162,10 +191,15 @@ export const messageSubscription = gql`
       timestamp
       creator{
         username
+          avatar
       }
+      tags{
+        id
+        name
+      }
+      attachment
     }
   }`;
-
 
 
 export interface JoinChannel {
@@ -186,33 +220,39 @@ export interface AddSubChannel {
 
 export const addSubChannel = gql`
   mutation addSubChannel($channelId:ID!,$name:String!){
-  addSubChannel(channelId:$channelId,name:$name){
-    id,
-    subChannels{
-      id
-      creator{
-        username
+    addSubChannel(channelId:$channelId,name:$name){
+      id,
+      subChannels{
+        id
+        creator{
+          username
+        }
+        name
       }
-      name
     }
-   }
-}`;
+  }`;
 
 export interface AllMessagesFromChannel {
   allMessagesFromChannel: Message[];
 }
 
 export const getAllMessagesFromChannel = gql`
-    query allMessagesFromChannel($id:ID){
-        allMessagesFromChannel(id:$id){
+  query allMessagesFromChannel($id:ID){
+    allMessagesFromChannel(id:$id){
+      id
+      text
+      timestamp
+      creator{
+        username
+          avatar
+      }
+        tags{
             id
-            text
-            timestamp
-            creator{
-                username
-            }
+            name
         }
+        attachment
     }
+  }
 `;
 
 
@@ -221,15 +261,31 @@ export interface MessageForChannel {
 }
 
 export const createMessageForChannel = gql`
-    mutation createMessage($message:MessageInput, $id:ID){
-        createMessage(input:$message, id:$id){
-          id
-          text
-          timestamp
-          creator{
-            username
-          }
+    mutation createMessage($message:MessageInput, $id:ID, $attachment: Upload){
+        createMessage(input:$message, id:$id, attachment:$attachment){
+            id
+            text
+            timestamp
+            tags{
+                id
+                name
+            }
+            creator{
+                username
+            }
+            attachment
         }
     }
 `;
 
+export interface AllTags {
+  allTags: Tag[];
+}
+
+export const getAllTags = gql`
+    query allTags{
+        allTags{
+            name
+        }
+    }
+`;

@@ -16,15 +16,12 @@ import java.util.stream.Collectors;
 @Component
 class ChannelFactory extends ModelFactory {
 
-    final UserFactory userFactory;
-
-    private final SubChannelFactory subChannelFactory;
+    private final UserFactory userFactory;
 
     final MessageFactory messageFactory;
 
-    public ChannelFactory(UserFactory userFactory, SubChannelFactory subChannelFactory, MessageFactory messageFactory) {
+    public ChannelFactory(UserFactory userFactory, MessageFactory messageFactory) {
         this.userFactory = userFactory;
-        this.subChannelFactory = subChannelFactory;
         this.messageFactory = messageFactory;
     }
 
@@ -35,6 +32,7 @@ class ChannelFactory extends ModelFactory {
         dto.setId(channel.getId());
         dto.setName(channel.getName());
         dto.setIsPublic(channel.getIsPublic());
+        dto.setIsBlocked(channel.getIsBlocked());
 
         dto.setMessages(messageFactory.createDTOSet(channel.getMessages()));
 
@@ -44,7 +42,7 @@ class ChannelFactory extends ModelFactory {
         dto.setUsers(userFactory.createDTOSet(channel.getUsers()));
         dto.setModerators(userFactory.createDTOSet(channel.getModerators()));
 
-        dto.setSubChannels(subChannelFactory.createDTOSet(channel.getSubChannels()));
+        dto.setSubChannels(this.createDTOSet(channel.getSubChannels()));
 
         return dto;
     }

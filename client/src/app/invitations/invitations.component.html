@@ -5,8 +5,15 @@
     </mat-card-title>
   </mat-card-header>
   <mat-card-content>
-    <mat-action-list>
-      <mat-list-item *ngFor="let channel of channels" (click)="doJoin(channel)">{{channel.name}}</mat-list-item>
-    </mat-action-list>
+    <mat-list>
+      <mat-list-item *ngFor="let channel of channels">
+          <button mat-icon-button color="primary">
+            <mat-icon (click)="doJoin(channel)">done</mat-icon>
+          </button>
+        <button mat-icon-button>
+            <mat-icon (click)="doRemove(channel)">clear</mat-icon>
+          </button>
+        {{channel.name}}</mat-list-item>
+    </mat-list>
   </mat-card-content>
 </mat-card>

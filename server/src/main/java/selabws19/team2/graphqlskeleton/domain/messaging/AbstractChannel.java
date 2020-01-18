@@ -31,7 +31,7 @@ abstract class AbstractChannel {
 
     private MessagingUser creator;
 
-    @OneToMany(fetch = FetchType.EAGER)
+    @OneToMany(fetch = FetchType.EAGER, mappedBy = "channel")
     private Set<Message> messages = new LinkedHashSet<>();
 
 }

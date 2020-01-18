@@ -24,6 +24,7 @@ import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor
 @Where(clause = "deleted = false")
 class Channel extends AbstractChannel {
     private Boolean isPublic;
+    private Boolean isBlocked;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private Set<MessagingUser> moderators = new HashSet<>();
@@ -35,11 +36,10 @@ class Channel extends AbstractChannel {
     Set<MessagingUser> invited = new HashSet<>();
 
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    private Set<SubChannel> subChannels = new HashSet<>();
-
+    private Set<Channel> subChannels = new HashSet<>();
 
     public boolean invite(Set<MessagingUser> toInvite) {
-        // Don't invite users that are alredy in channel
+        // Don't invite users that are already in channel
         toInvite.removeAll(users);
         return invited.addAll(toInvite);
     }
@@ -47,7 +47,6 @@ class Channel extends AbstractChannel {
     public boolean unInvite(Set<MessagingUser> toUnInvite) {
         return invited.removeAll(toUnInvite);
     }
-
 
     public boolean join(MessagingUser toJoin) {
         if (invited.contains(toJoin)) {
@@ -66,11 +65,14 @@ class Channel extends AbstractChannel {
         return moderators.contains(user);
     }
 
-    public boolean add(SubChannel subChannel) {
+    public boolean isMember(MessagingUser user){return users.contains(user);}
+
+    public boolean add(Channel subChannel) {
         return subChannels.add(subChannel);
     }
 
     public boolean addModerators(Set<MessagingUser> moderatorUsers) {
+        moderatorUsers.retainAll(this.users);
         return moderators.addAll(moderatorUsers);
     }
 
@@ -84,6 +86,23 @@ class Channel extends AbstractChannel {
             moderators = currentModerators;
             return true;
         }
+    }
+
+    public boolean removeUsers(Set<MessagingUser> usersToRemove) {
+        Set<MessagingUser> currentUsers = new HashSet<>(users);
+        Set<MessagingUser> currentModerators = new HashSet<>(moderators);
+        currentModerators.removeAll(usersToRemove);
+
+        if (currentModerators.isEmpty()) {
+            return false;
+        }
+        boolean removed = currentUsers.removeAll(usersToRemove);
+
+        if (removed) {
+            this.users = currentUsers;
+            this.moderators = currentModerators;
+        }
+        return removed;
     }
 
     public boolean addUser(MessagingUser creator) {

@@ -2,6 +2,7 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {Tag} from '../tags/Tag';
 import {TagService} from './tag.service';
 import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
+import {Message} from "../channel/Channel";
 
 
 @Component({
@@ -13,6 +14,7 @@ import {MatPaginator, MatSort, MatTableDataSource} from '@angular/material';
 export class TagsComponent implements OnInit {
 
   dataSource: MatTableDataSource<Tag>;
+  tagName: string;
   displayedColumns = ['name'];
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
@@ -33,5 +35,15 @@ export class TagsComponent implements OnInit {
     });
   }
 
+  addTag() {
+    let newTag;
+    newTag = new Tag()
+    newTag.name = this.tagName;
+
+    this.tagService.addTag(newTag).subscribe(tag => {
+      this.dataSource._updateChangeSubscription();
+      this.loadTags();
+    });
+  }
 
 }

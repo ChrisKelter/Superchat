@@ -4,8 +4,8 @@ plugins {
 }
 
 node {
-  version = '13.1.0'
-  npmVersion = '6.12.1'
+  version = '12.14.1'
+  npmVersion = '6.13.4'
   download = true
 
   workDir = file("${project.buildDir}/nodejs")

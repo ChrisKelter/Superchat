@@ -55,7 +55,7 @@ test {
 clover {
 	testIncludes = ['/test/**/*.java']
 
-	targetPercentage = '75%'
+	targetPercentage = '65%'
 
 	compiler {
 		encoding = 'UTF-8'
@@ -86,10 +86,11 @@ clover {
 		filter = 'main,getters,setters'
 
 		columns {
-			coveredMethods format: 'longbar', min: '75'
-			coveredStatements format: '%'
-			coveredBranches format: 'raw'
-			totalPercentageCovered format: '%', scope: 'package'
+			coveredMethods format: 'longbar', min: '65'
+			filteredElements format: '%'
+			avgMethodComplexity format: 'raw', scope: 'class'
+			lineCount format: 'raw'
+			totalPercentageCovered format: '%'
 		}
 	}
 }

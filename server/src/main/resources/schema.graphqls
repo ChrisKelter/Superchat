@@ -12,6 +12,8 @@ type Query {
     allMessagesFromChannel(id:ID):[Message]
     allLogs: [Log]
     invitations: [Channel]
+    getSystemSettings: SystemSettings
+    getAllUnreadMessagesFromUser(user: UserInput):[Message]
 }
 
 type Mutation {
@@ -26,52 +28,63 @@ type Mutation {
     testMultiFilesUpload(files: [Upload!]!): Boolean
     inviteUsers(channelId:ID!, users:[UserInput]):Boolean
     unInviteUsers(channelId:ID!, users:[UserInput]):Boolean
+    removeInvitation(channelId:ID!):Boolean
     addModerators(channelId:ID!, users:[UserInput]):Boolean
     removeModerators(channelId:ID!, users:[UserInput]):Boolean
+    removeUsers(channelId:ID!, users:[UserInput]):Boolean
     joinChannel(id:ID!):Channel
-    createMessage(input:MessageInput, id:ID):Message
+    createMessage(input:MessageInput, id:ID, attachment: Upload):Message
     addSubChannel(channelId:ID!,name:String):Channel
     initResetPassword(username:String, captchaToken:String):Boolean
     resetPasswordTokenExists(token:String): Boolean
     resetPassword(password: String, token: String): Boolean
     updatePassword(oldPassword: String, newPassword: String): Boolean
+    createTag(input:TagInput):Tag
+    updateMessage(input:MessageInput):Message
+    deleteMessage(id:ID):Boolean
+    updateSystemSettings(input:SystemSettingsInput):SystemSettings
 }
 
 type Subscription{
-    invitations: [Channel]
+    invitationSubscription: [Channel]
     messages(id:ID): [Message]
 }
 
 type Channel {
     id:ID!
     name:String
+    isBlocked:Boolean
     isPublic:Boolean
     creator:User
     users:[User]
     invited:[User]
     moderators:[User]
-    subChannels:[SubChannel]
+    subChannels:[Channel]
 }
-
-type SubChannel {
-    id :ID!
-    name: String
-    creator: User
-}
-
 
 type Message {
     id: ID
     text: String
     timestamp: String
     creator: User
+    tags: [Tag]
+    attachment: String
+    channel: Channel
 }
 
 input MessageInput {
-    text:String
+    id:ID
+    text: String
+    tags: [TagInput]
+    attachment: Upload
 }
 
 type Tag{
+    id: ID
+    name: String
+}
+
+input TagInput {
     id: ID
     name: String
 }
@@ -80,6 +93,7 @@ input ChannelInput {
     id:ID
     name:String
     isPublic:Boolean
+    isBlocked:Boolean
 }
 
 type User {
@@ -118,6 +132,7 @@ input UserInput {
     phone: String
     office: String
     department: DepartmentInput
+    avatar: String
 }
 
 input DepartmentInput {
@@ -141,5 +156,21 @@ enum LogEvent{
     LOGIN,
     LOGOUT,
     MESSAGE_DELETE,
-    CHANNEL_DELETE
+    CHANNEL_DELETE,
+    PASSWORD_RESET,
+    USER_DELETE
+}
+
+type SystemSettings{
+    id: ID,
+    supportedFileTypes: [String],
+    chosenFileTypes: [String],
+    maxUploadSize: Int,
+}
+
+input SystemSettingsInput{
+    id: ID,
+    supportedFileTypes: [String],
+    chosenFileTypes: [String],
+    maxUploadSize: Int,
 }

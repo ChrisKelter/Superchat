@@ -30,7 +30,6 @@ public class MessageListener {
         return publish;
     }
 
-
     public static void onMessageSend(Message m) {
         System.out.println(m + " in onchange with added messages");
         subject.onNext(m);
