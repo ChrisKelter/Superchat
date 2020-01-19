@@ -17,6 +17,7 @@ import javax.servlet.http.Part;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * UserService offers the methods of the UserManagement Domain
@@ -245,6 +246,24 @@ public class UserService {
         else {
             return false;
         }
+    }
+
+    public List<UserDTO> loadAllUsersEmailDaily() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.DAILY))
+                .collect(Collectors.toList());
+    }
+
+    public List<UserDTO> loadAllUsersEmailWeekly() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.WEEKLY))
+                .collect(Collectors.toList());
+    }
+
+    public List<UserDTO> loadAllUsersEmailMonthly() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.MONTHLY))
+                .collect(Collectors.toList());
     }
 
     /**

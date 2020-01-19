@@ -1,4 +1,4 @@
-package selabws19.team2.graphqlskeleton.infrastructure.util;
+package selabws19.team2.graphqlskeleton.util;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
