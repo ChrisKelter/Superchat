@@ -7,8 +7,8 @@ import {EmailProperty, User, UserRole} from '../../data/user/user';
 import {Department} from '../../data/user/department';
 import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
-import {SystemSettingService} from "../../data/systemSettings/systemSetting.service";
-import {SystemSettings} from "../../data/systemSettings/systemSettings";
+import {SystemSettingService} from '../../data/systemSettings/systemSetting.service';
+import {SystemSettings} from '../../data/systemSettings/systemSettings';
 
 @Component({
   selector: 'app-settings',
@@ -163,14 +163,14 @@ export class SettingsComponent implements OnInit {
     const updateSystemSettings = Object.assign(new SystemSettings(), this.systemSettings);
     updateSystemSettings.chosenFileTypes = this.systemSettingsForm.get('fileType').value;
     updateSystemSettings.maxUploadSize = this.systemSettingsForm.get('maxFileSize').value;
-    this.systemSettingService.updateSystemSettings(updateSystemSettings).subscribe(res =>{
+    this.systemSettingService.updateSystemSettings(updateSystemSettings).subscribe(res => {
       if (res) {
         this.snackBar.open('System Settings successfully updated', '', this.snackBackConfig);
         this.systemSettings = res;
       } else {
         this.setCurrentUser(this.currentUser);  // reset form
       }
-    })
+    });
 
   }
 
@@ -179,15 +179,11 @@ export class SettingsComponent implements OnInit {
     return condition ? { passwordsDoNotMatch: true} : null;
   }
 
-  currentUserIsAdmin(){
-    if (this.currentUser.roles.includes(UserRole.ADMIN)) {
-      return true;
-    } else {
-      return false;
-    }
+  currentUserIsAdmin() {
+    return this.currentUser.roles.includes(UserRole.ADMIN);
   }
 
-  loadSystemSettings(){
+  loadSystemSettings() {
     this.systemSettingService.getSystemSettings().subscribe(sysSet => {
       this.systemSettings = sysSet;
       this.availableFileTypes = sysSet.supportedFileTypes;
