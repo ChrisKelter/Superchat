@@ -45,6 +45,7 @@ class UserUtil {
      * Loads a list of all available {@link User}
      * @return List of {@link User}
      */
+    @PreAuthorize("isFullyAuthenticated()")
     public List<User> loadAll() {
         return userRepository.findAll();
     }

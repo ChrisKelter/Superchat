@@ -105,6 +105,7 @@ public class UserService {
             Department userDepartment = departmentUtil.load(convertedDepartment);
             createUser.setDepartment(userDepartment);
 
+            createUser.setEmailProperty(userDTO.getEmailProperty());
             createUser.setOffice(userDTO.getOffice());
             createUser.setPhone(userDTO.getPhone());
             createUser.setUsername(userDTO.getUsername());
@@ -113,6 +114,7 @@ public class UserService {
             createUser.setPassword(passwordEncoder.encode(userDTO.getPassword()));
             createUser.setEnabled(userDTO.isEnabled());
             createUser.setRoles(userDTO.getRoles());
+            createUser.setEmail(userDTO.getEmail());
 
             // saves in database
             logger.info("new user created with username " + userDTO.getUsername());
@@ -152,6 +154,8 @@ public class UserService {
             Department userDepartment = departmentUtil.load(convertedDepartment);
             updateUser.setDepartment(userDepartment);
 
+            updateUser.setEmailProperty(userDTO.getEmailProperty());
+            updateUser.setEmail(userDTO.getEmail());
             updateUser.setOffice(userDTO.getOffice());
             updateUser.setPhone(userDTO.getPhone());
             updateUser.setFirstName(userDTO.getFirstName());

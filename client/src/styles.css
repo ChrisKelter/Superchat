@@ -35,6 +35,10 @@ table {
   width: 100%;
 }
 
+.form-full-width mat-select {
+  width: 100%;
+}
+
 
 /* cover img */
 .mat-card-avatar {

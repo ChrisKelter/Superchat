@@ -37,6 +37,9 @@ public class User {
     @Enumerated(EnumType.STRING)
     private Set<UserRole> roles;
 
+    @Enumerated(EnumType.STRING)
+    private EmailProperty emailProperty;
+
     @Column(columnDefinition = "boolean default false", nullable = false)
     private boolean deleted;
     @Temporal(TemporalType.TIMESTAMP)
@@ -162,5 +165,13 @@ public class User {
 
     public void setUpdateDate(Date updateDate) {
         this.updateDate = updateDate;
+    }
+
+    public EmailProperty getEmailProperty() {
+        return emailProperty;
+    }
+
+    public void setEmailProperty(EmailProperty emailProperty) {
+        this.emailProperty = emailProperty;
     }
 }

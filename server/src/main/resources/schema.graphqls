@@ -108,6 +108,7 @@ type User {
     phone: String
     office: String
     department: Department
+    emailProperty: EmailProperty
 }
 
 type AuthData {
@@ -133,6 +134,7 @@ input UserInput {
     office: String
     department: DepartmentInput
     avatar: String
+    emailProperty: EmailProperty
 }
 
 input DepartmentInput {
@@ -144,6 +146,13 @@ enum UserRole{
     ADMIN,
     CHANNEL_EDITOR,
     USER
+}
+
+enum EmailProperty {
+    NEVER,
+    DAILY,
+    WEEKLY,
+    MONTHLY
 }
 
 type Log{
