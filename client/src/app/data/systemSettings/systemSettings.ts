@@ -1,7 +1,7 @@
 
 export class SystemSettings {
   id: number;
-  supportedFileTypes: String[];
-  chosenFileTypes: String[];
+  supportedFileTypes: string[];
+  chosenFileTypes: string[];
   maxUploadSize: number;
 }

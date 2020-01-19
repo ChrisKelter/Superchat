@@ -3,7 +3,7 @@ import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {CrossFieldErrorMatcher} from '../../error/CrossFieldErrorMatcher';
 import {MatSnackBar} from '@angular/material';
 import {UserService} from '../../data/user/user.service';
-import {User, UserRole} from '../../data/user/user';
+import {EmailProperty, User, UserRole} from '../../data/user/user';
 import {Department} from '../../data/user/department';
 import {Observable} from 'rxjs';
 import {map, startWith} from 'rxjs/operators';
@@ -23,8 +23,8 @@ export class SettingsComponent implements OnInit {
   errorMatcher = new CrossFieldErrorMatcher();
   currentUser: User;
   systemSettings: SystemSettings;
-  availableFileTypes: String[];
-  selectedFileTypes: String[];
+  availableFileTypes: string[];
+  selectedFileTypes: string[];
   allDepartments: Department[] = [];
   filteredDepartments: Observable<Department[]>;
   snackBackConfig = {
@@ -49,6 +49,8 @@ export class SettingsComponent implements OnInit {
       office: [undefined, Validators.required],
       phone: [undefined, Validators.required],
       department_str: [undefined, Validators.required],
+      email: [undefined, Validators.compose([Validators.required, Validators.email])],
+      emailProperty: [undefined, Validators.required],
       avatar: [undefined]
     });
   }
@@ -117,7 +119,7 @@ export class SettingsComponent implements OnInit {
   }
 
   private getFile(inputFile): File {
-    return inputFile === null ? null : inputFile._files[0];
+    return inputFile === null || inputFile === undefined ? null : inputFile._files[0];
   }
 
   updateUser(): void {
@@ -127,6 +129,8 @@ export class SettingsComponent implements OnInit {
       updateUser.office  = this.userDataForm.get('office').value;
       updateUser.phone = this.userDataForm.get('phone').value;
       updateUser.department = this.getDepartmentByName(this.userDataForm.get('department_str').value);
+      updateUser.email = this.userDataForm.get('email').value;
+      updateUser.emailProperty = this.userDataForm.get('emailProperty').value;
       updateUser.avatar = undefined;
       const avatar = this.getFile(this.userDataForm.get('avatar').value);
       this.userService.editUser(updateUser, avatar).subscribe(res => {
@@ -176,10 +180,10 @@ export class SettingsComponent implements OnInit {
   }
 
   currentUserIsAdmin(){
-    if(this.currentUser.roles.includes(UserRole.ADMIN)){
-      return true
-    }else{
-      return false
+    if (this.currentUser.roles.includes(UserRole.ADMIN)) {
+      return true;
+    } else {
+      return false;
     }
   }
 
@@ -191,6 +195,10 @@ export class SettingsComponent implements OnInit {
       this.systemSettingsForm.get('maxFileSize').setValue(sysSet.maxUploadSize);
       console.log(this.availableFileTypes);
     });
+  }
+
+  getEmailProperties(): EmailProperty[] {
+    return Object.keys(EmailProperty).map(key => EmailProperty[key]);
   }
 
 }
