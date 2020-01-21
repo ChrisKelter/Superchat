@@ -8,92 +8,94 @@
 </mat-toolbar>
 
 
-<mat-card>
-  <div [hidden]="!authService.isChannelEditor()">
-    <mat-form-field>
-      <mat-icon matSuffix>search</mat-icon>
-      <mat-label>Search for channels</mat-label>
-      <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
-    </mat-form-field>
-    <div class="table-container">
-      <table mat-table [dataSource]="dataSource" matSort>
-        <!-- Channel Name Column -->
-        <ng-container matColumnDef="name">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
-          <td mat-cell *matCellDef="let channel"> {{channel.name}} </td>
-        </ng-container>
+<div class="main-container">
+  <mat-card>
+    <div [hidden]="!authService.isChannelEditor()">
+      <mat-form-field class="search-input">
+        <mat-icon matSuffix>search</mat-icon>
+        <mat-label>Search for channels</mat-label>
+        <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
+      </mat-form-field>
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort>
+          <!-- Channel Name Column -->
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
+            <td mat-cell *matCellDef="let channel"> {{channel.name}} </td>
+          </ng-container>
 
-        <!-- Public State -->
-        <ng-container matColumnDef="public">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let channel" class="icon-column">
-            <button mat-icon-button disabled>
-              <mat-icon *ngIf="channel.isPublic">public</mat-icon>
-              <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
-            </button>
-          </td>
-        </ng-container>
+          <!-- Public State -->
+          <ng-container matColumnDef="public">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let channel" class="icon-column">
+              <button mat-icon-button disabled>
+                <mat-icon *ngIf="channel.isPublic">public</mat-icon>
+                <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <!-- Blocked State -->
-        <ng-container matColumnDef="blocked">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let channel" class="icon-column">
-            <button mat-icon-button disabled>
-              <mat-icon color="warn" *ngIf="channel.isBlocked">block</mat-icon>
-            </button>
-          </td>
-        </ng-container>
+          <!-- Blocked State -->
+          <ng-container matColumnDef="blocked">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let channel" class="icon-column">
+              <button mat-icon-button disabled>
+                <mat-icon color="warn" *ngIf="channel.isBlocked">block</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <!-- Channel Creator Column -->
-        <ng-container matColumnDef="creator">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header>Creator</th>
-          <td mat-cell *matCellDef="let channel"> {{channel.creator.username}} </td>
-        </ng-container>
+          <!-- Channel Creator Column -->
+          <ng-container matColumnDef="creator">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Creator</th>
+            <td mat-cell *matCellDef="let channel"> {{channel.creator.username}} </td>
+          </ng-container>
 
-        <!-- Open Column -->
-        <ng-container matColumnDef="open">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let channel" class="icon-column">
-            <button mat-icon-button (click)="navigateToChannel(channel)">
-              <mat-icon>open_in_new</mat-icon>
-            </button>
-          </td>
-        </ng-container>
+          <!-- Open Column -->
+          <ng-container matColumnDef="open">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let channel" class="icon-column">
+              <button mat-icon-button (click)="navigateToChannel(channel)">
+                <mat-icon>open_in_new</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <!-- Edit Column -->
-        <ng-container matColumnDef="edit">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let channel" class="icon-column">
-            <button mat-icon-button>
-              <mat-icon (click)="openEdit(channel)">edit</mat-icon>
-            </button>
-          </td>
-        </ng-container>
+          <!-- Edit Column -->
+          <ng-container matColumnDef="edit">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let channel" class="icon-column">
+              <button mat-icon-button>
+                <mat-icon (click)="openEdit(channel)">edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <!-- Delete Column -->
-        <ng-container matColumnDef="delete">
-          <th mat-header-cell *matHeaderCellDef></th>
-          <td mat-cell *matCellDef="let channel" class="icon-column">
-            <button mat-icon-button>
-              <mat-icon (click)="doDelete(channel)">delete_forever</mat-icon>
-            </button>
-          </td>
-        </ng-container>
+          <!-- Delete Column -->
+          <ng-container matColumnDef="delete">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let channel" class="icon-column">
+              <button mat-icon-button>
+                <mat-icon (click)="doDelete(channel)">delete_forever</mat-icon>
+              </button>
+            </td>
+          </ng-container>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-      </table>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns;sticky:true"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
 
-      <mat-paginator [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
+        <mat-paginator [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
+      </div>
     </div>
-  </div>
-  <ng-container *ngIf="!authService.isChannelEditor()">
-    <mat-action-list>
-      <mat-list-item *ngFor="let channel of dataSource.data"
-                     (click)="navigateToChannel(channel)">{{channel.name}}</mat-list-item>
-    </mat-action-list>
-  </ng-container>
-</mat-card>
+    <ng-container *ngIf="!authService.isChannelEditor()">
+      <mat-action-list>
+        <mat-list-item *ngFor="let channel of dataSource.data"
+                       (click)="navigateToChannel(channel)">{{channel.name}}</mat-list-item>
+      </mat-action-list>
+    </ng-container>
+  </mat-card>
+</div>
 
 
 

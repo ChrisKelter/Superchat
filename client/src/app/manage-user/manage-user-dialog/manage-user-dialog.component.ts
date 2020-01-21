@@ -1,7 +1,7 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material';
 import {AbstractControl, FormBuilder, FormGroup, ValidatorFn, Validators} from '@angular/forms';
-import {User, UserRole} from '../../data/user/user';
+import {EmailProperty, User, UserRole} from '../../data/user/user';
 import {UserService} from '../../data/user/user.service';
 import {AuthService} from '../../authentication/auth.service';
 import {Observable} from 'rxjs';
@@ -49,7 +49,9 @@ export class ManageUserDialogComponent implements OnInit {
       avatar: [undefined],
       department: [this.user.department.name, Validators.required],
       office: [this.user.office, Validators.required],
-      phone: [this.user.phone, Validators.required]
+      phone: [this.user.phone, Validators.required],
+      email: [this.user.email, Validators.compose([Validators.email, Validators.required])],
+      emailProperty: [this.user.emailProperty, Validators.required]
     });
 
     if (!this.newUser) {
@@ -110,6 +112,8 @@ export class ManageUserDialogComponent implements OnInit {
     this.user.department = this.getDepartmentByName(this.userFormGroup.get('department').value);
     this.user.phone = this.userFormGroup.get('phone').value;
     this.user.office = this.userFormGroup.get('office').value;
+    this.user.email = this.userFormGroup.get('email').value;
+    this.user.emailProperty = this.userFormGroup.get('emailProperty').value;
     const avatar = this.getFile(this.userFormGroup.get('avatar').value);
 
     if (this.newUser) {
@@ -152,6 +156,10 @@ export class ManageUserDialogComponent implements OnInit {
       const condition = allUsers.findIndex(u => u.username === username) > 0;
       return condition ? { usernameExists: true} : null;
     };
+  }
+
+  getEmailProperties(): EmailProperty[] {
+    return Object.keys(EmailProperty).map(key => EmailProperty[key]);
   }
 
 }

@@ -17,6 +17,7 @@ import javax.servlet.http.Part;
 import java.io.IOException;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * UserService offers the methods of the UserManagement Domain
@@ -105,6 +106,7 @@ public class UserService {
             Department userDepartment = departmentUtil.load(convertedDepartment);
             createUser.setDepartment(userDepartment);
 
+            createUser.setEmailProperty(userDTO.getEmailProperty());
             createUser.setOffice(userDTO.getOffice());
             createUser.setPhone(userDTO.getPhone());
             createUser.setUsername(userDTO.getUsername());
@@ -113,6 +115,7 @@ public class UserService {
             createUser.setPassword(passwordEncoder.encode(userDTO.getPassword()));
             createUser.setEnabled(userDTO.isEnabled());
             createUser.setRoles(userDTO.getRoles());
+            createUser.setEmail(userDTO.getEmail());
 
             // saves in database
             logger.info("new user created with username " + userDTO.getUsername());
@@ -152,6 +155,8 @@ public class UserService {
             Department userDepartment = departmentUtil.load(convertedDepartment);
             updateUser.setDepartment(userDepartment);
 
+            updateUser.setEmailProperty(userDTO.getEmailProperty());
+            updateUser.setEmail(userDTO.getEmail());
             updateUser.setOffice(userDTO.getOffice());
             updateUser.setPhone(userDTO.getPhone());
             updateUser.setFirstName(userDTO.getFirstName());
@@ -241,6 +246,24 @@ public class UserService {
         else {
             return false;
         }
+    }
+
+    public List<UserDTO> loadAllUsersEmailDaily() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.DAILY))
+                .collect(Collectors.toList());
+    }
+
+    public List<UserDTO> loadAllUsersEmailWeekly() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.WEEKLY))
+                .collect(Collectors.toList());
+    }
+
+    public List<UserDTO> loadAllUsersEmailMonthly() {
+        return loadAll().stream()
+                .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.MONTHLY))
+                .collect(Collectors.toList());
     }
 
     /**

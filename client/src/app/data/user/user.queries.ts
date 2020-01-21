@@ -17,6 +17,8 @@ export const authUser = gql`
           avatar
           phone
           office
+          email
+          emailProperty
           department {
             id
             name
@@ -39,6 +41,8 @@ export const allUsers = gql`
           enabled
           phone
           office
+          email
+          emailProperty
           department {
             id
             name
@@ -72,6 +76,8 @@ export const createUser = gql`
          password
          phone
          office
+         email
+         emailProperty
          department {
             id
             name
@@ -95,6 +101,8 @@ export const updateUser = gql`
          password
          phone
          office
+         email
+         emailProperty
          department {
             id
             name
@@ -118,6 +126,8 @@ export const userByName = gql`
           avatar
           phone
           office
+          email
+          emailProperty
           department {
             id
             name

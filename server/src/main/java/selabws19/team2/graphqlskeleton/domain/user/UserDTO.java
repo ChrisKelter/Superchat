@@ -26,4 +26,5 @@ public class UserDTO {
     public DepartmentDTO department;
     public Set<UserRole> roles;
     boolean enabled;
+    private EmailProperty emailProperty;
 }

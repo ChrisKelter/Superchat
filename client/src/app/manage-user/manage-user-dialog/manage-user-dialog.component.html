@@ -31,6 +31,18 @@
   </mat-form-field>
 
   <mat-form-field class="form-full-width">
+    <input matInput placeholder="Email" type="text" name="email" id="email" formControlName="email" required>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
+    <mat-select placeholder="Email Notification" formControlName="emailProperty">
+      <mat-option *ngFor="let prop of getEmailProperties()" [value]="prop">
+        {{prop}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field class="form-full-width">
     <input matInput placeholder="Phone" type="text" name="phone" id="phone" formControlName="phone" required>
   </mat-form-field>
 
