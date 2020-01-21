@@ -54,9 +54,10 @@ import {MatStepperModule} from '@angular/material/stepper';
 import {NgxCaptchaModule} from 'ngx-captcha';
 import {MatBadgeModule} from '@angular/material/badge';
 import {ManageMessageDialogComponent} from './chat/manage-message-dialog/manage-message-dialog.component';
-import {MessageTagDialogComponent} from "./chat/message-tag-dialog/message-tag-dialog.component";
-import {MessageAttachmentDialogComponent} from "./chat/message-attachment-dialog/message-attachment-dialog.component";
+import {MessageTagDialogComponent} from './chat/message-tag-dialog/message-tag-dialog.component';
+import {MessageAttachmentDialogComponent} from './chat/message-attachment-dialog/message-attachment-dialog.component';
 import {ManageTagDialogComponent} from './tags/manage-tag-dialog/manage-tag-dialog.component';
+import {TagAliasDialogComponent} from './tags/tag-alias-dialog/tag-alias-dialog.component';
 
 @NgModule({
   declarations: [
@@ -85,6 +86,7 @@ import {ManageTagDialogComponent} from './tags/manage-tag-dialog/manage-tag-dial
     MessageTagDialogComponent,
     MessageAttachmentDialogComponent,
     ManageTagDialogComponent,
+    TagAliasDialogComponent,
   ],
   imports: [
     BrowserModule,
@@ -148,6 +150,7 @@ import {ManageTagDialogComponent} from './tags/manage-tag-dialog/manage-tag-dial
     MessageTagDialogComponent,
     MessageAttachmentDialogComponent,
     ManageTagDialogComponent,
+    TagAliasDialogComponent,
   ]
 })
 export class AppModule {

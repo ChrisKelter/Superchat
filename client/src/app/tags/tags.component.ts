@@ -4,6 +4,7 @@ import {TagService} from './tag.service';
 import {MatPaginator, MatSnackBar, MatSort, MatTableDataSource} from '@angular/material';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageTagDialogComponent} from './manage-tag-dialog/manage-tag-dialog.component';
+import {TagAliasDialogComponent} from './tag-alias-dialog/tag-alias-dialog.component';
 
 
 @Component({
@@ -64,7 +65,8 @@ export class TagsComponent implements OnInit {
     this.dialogConfig.data = {
       tag: newTag,
       newTag: true,
-      allTags: this.allTags
+      allTags: this.allTags,
+      originTags: this.originTags
     };
 
     const dialogRef = this.dialog.open(ManageTagDialogComponent, this.dialogConfig);
@@ -99,8 +101,18 @@ export class TagsComponent implements OnInit {
   }
 
   private replaceTag(tag: Tag) {
-    const index = this.dataSource.data.findIndex(p => p.name === tag.name);
-    this.dataSource.data[index] = tag;
+    if (tag) {
+      const index = this.dataSource.data.findIndex(p => p.id === tag.id);
+      this.dataSource.data[index] = tag;
+    }
     this.dataSource._updateChangeSubscription();
+  }
+
+  public showAliases(chosen: Tag) {
+    this.dialogConfig.data = {
+      tag: chosen,
+    };
+
+    const dialogRef = this.dialog.open(TagAliasDialogComponent, this.dialogConfig);
   }
 }

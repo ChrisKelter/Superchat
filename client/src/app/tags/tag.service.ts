@@ -2,7 +2,17 @@ import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {Tag} from './Tag';
-import {AllOriginTags, AllTags, combineTags, CombineTags, createTag, CreateTag, getAllTags, getOriginTags} from './tag.queries';
+import {
+  AllAliasesForTag,
+  AllOriginTags,
+  AllTags,
+  combineTags,
+  CombineTags,
+  createTag,
+  CreateTag, getAllAliasesForTag,
+  getAllTags,
+  getOriginTags
+} from './tag.queries';
 import {Injectable} from '@angular/core';
 
 
@@ -26,6 +36,15 @@ export class TagService {
       query: getOriginTags
     }).pipe(
       map(result => result.data.allOriginTags)
+    );
+  }
+
+  public getAllAliasesForTag(tag: Tag): Observable<Tag[]> {
+    return this.apollo.query<AllAliasesForTag>({
+      query: getAllAliasesForTag,
+      variables: {tag}
+    }).pipe(
+      map(result => result.data.allAliasesForTag)
     );
   }
 

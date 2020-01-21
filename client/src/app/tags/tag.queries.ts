@@ -30,6 +30,20 @@ export const getOriginTags = gql`
   }
 `;
 
+export interface AllAliasesForTag {
+  allAliasesForTag: Tag[];
+}
+
+export const getAllAliasesForTag = gql`
+  query allAliasesForTag($tag:TagInput){
+    allAliasesForTag(tag:$tag){
+      id
+      name
+      isAlias
+    }
+  }
+`;
+
 export interface CreateTag {
   createTag: Tag;
 }

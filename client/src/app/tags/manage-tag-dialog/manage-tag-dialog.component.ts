@@ -25,16 +25,10 @@ export class ManageTagDialogComponent implements OnInit {
     this.originTags = this.data.originTags;
 
     this.tagFormGroup = this.formBuilder.group({
-      name: [this.tag.name, Validators.compose(
-        [this.newTag ? Validators.required : null, this.newTag ? this.nameValidator(allTags) : null]
-      )],
+      name: [this.tag.name, this.newTag ? this.nameValidator(allTags) : null],
       alias: [this.tag.isAlias],
       aliasOf: [this.tag.aliasOf],
     });
-
-    if (!this.newTag) {
-      this.tagFormGroup.get('name').disable();
-    }
 
     this.originTags = this.originTags.filter(tag => !(tag.id === this.tag.id));
   }
