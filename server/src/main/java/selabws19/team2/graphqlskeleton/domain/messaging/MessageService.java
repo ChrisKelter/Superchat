@@ -172,8 +172,11 @@ public class MessageService implements Serializable {
 
     @PreAuthorize("isAuthenticated()")
     public MessageDTO update(MessageDTO updated) {
-
         MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<MessagingChannel> channel = channelRepository.findById(updated.getChannel().getId());
+        if(!channel.isPresent() || channel.get().getIsBlocked()){
+            logger.error("'{}' tried to update message with id '{}' in blocked or deleted channel {}", currentUser, updated.getId(), updated.getChannel().getId());
+        }
         Optional<Message> originalOptional = messageRepository.findById(updated.getId());
         try {
             Message original = originalOptional.get();
