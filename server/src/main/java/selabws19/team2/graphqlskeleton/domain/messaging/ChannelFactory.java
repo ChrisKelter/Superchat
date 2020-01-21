@@ -18,10 +18,13 @@ class ChannelFactory extends ModelFactory {
 
     private final UserFactory userFactory;
 
+    private final SubChannelFactory subChannelFactory;
+
     final MessageFactory messageFactory;
 
-    public ChannelFactory(UserFactory userFactory, MessageFactory messageFactory) {
+    public ChannelFactory(UserFactory userFactory, SubChannelFactory subChannelFactory, MessageFactory messageFactory) {
         this.userFactory = userFactory;
+        this.subChannelFactory = subChannelFactory;
         this.messageFactory = messageFactory;
     }
 
@@ -42,7 +45,7 @@ class ChannelFactory extends ModelFactory {
         dto.setUsers(userFactory.createDTOSet(channel.getUsers()));
         dto.setModerators(userFactory.createDTOSet(channel.getModerators()));
 
-        dto.setSubChannels(this.createDTOSet(channel.getSubChannels()));
+        dto.setSubChannels(subChannelFactory.createDTOSet(channel.getSubChannels()));
 
         return dto;
     }

@@ -197,7 +197,7 @@ public class ChannelService implements Serializable {
             return false;
         }
         Channel toDelete = optional.get();
-        if (!toDelete.isModerator(currentUser)) {
+        if (!toDelete.hasModerator(currentUser)) {
             logger.info("'{}' tried to delete channel with id '{}' but is not moderator of this channel", currentUser.getUsername(), id);
             return false;
         }
@@ -279,7 +279,7 @@ public class ChannelService implements Serializable {
 
         Channel channel = optional.get();
 
-        if (!channel.isModerator(currentUser)) {
+        if (!channel.hasModerator(currentUser)) {
             logger.warn("'{}' tried to invite into channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
@@ -319,7 +319,7 @@ public class ChannelService implements Serializable {
             return false;
         }
         Channel channel = optional.get();
-        if (!channel.isModerator(currentUser)) {
+        if (!channel.hasModerator(currentUser)) {
             logger.warn("'{}' tried to uninvite from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
@@ -373,7 +373,7 @@ public class ChannelService implements Serializable {
 
         Channel channel = optional.get();
 
-        if (!channel.isModerator(currentUser)) {
+        if (!channel.hasModerator(currentUser)) {
             logger.warn("'{}' tried to add moderators to channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
@@ -407,7 +407,7 @@ public class ChannelService implements Serializable {
 
         Channel channel = optional.get();
 
-        if (!channel.isModerator(currentUser)) {
+        if (!channel.hasModerator(currentUser)) {
             logger.warn("'{}' tried to remove moderators from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
@@ -441,7 +441,7 @@ public class ChannelService implements Serializable {
 
         Channel channel = optional.get();
 
-        if (!(channel.isModerator(currentUser)) && !(toRemove.size() == 1 && toRemove.iterator().next().username.equals(currentUser.getUsername()))) {
+        if (!(channel.hasModerator(currentUser)) && !(toRemove.size() == 1 && toRemove.iterator().next().username.equals(currentUser.getUsername()))) {
             logger.warn("'{}' tried to remove users from channel with insufficient rights '{}'", currentUser.getUsername(), id);
             return false;
         }
@@ -474,19 +474,28 @@ public class ChannelService implements Serializable {
      * @return The Channel where the SubChannel was created, null if not allowed / possible
      */
     public ChannelDTO addSubChannel(int channelId, String name) {
-        // TODO eroor checking and handling
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Channel> optional = repository.findById(channelId);
+        if (!optional.isPresent()) {
+            logger.warn("'{}' tried to add subchannel to non existing super channel '{}'", currentUser.getUsername(), channelId);
+            return null;
+        }
         Channel channel = optional.get();
-
-        Channel subChannel = new Channel();
+        SubChannel subChannel = new SubChannel();
         subChannel.setCreator(currentUser);
         subChannel.setName(name);
-        subChannel.setIsBlocked(channel.getIsBlocked());
-        subChannel.setUsers(channel.getUsers());
-        subChannel.setModerators(channel.getModerators());
-        channel.add(subChannel);
-        return channelFactory.createDTO(repository.save(channel));
+
+        if(!channel.hasModerator(currentUser)){
+            logger.warn("'{}' tried to add subchannel  but is not moderator of the channel '{}'", currentUser.getUsername(), channelId);
+            return null;
+        }
+        boolean added = channel.add(subChannel);
+        if(!added){
+            logger.warn("tried to add subchannel {} to channel {}", subChannel.id, channel.id);
+        }
+        Channel saved = repository.save(channel);
+        logger.info("{} added subchannel {} to channel {}", currentUser, subChannel.id, saved.id);
+        return channelFactory.createDTO(saved);
     }
 
 }

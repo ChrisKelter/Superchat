@@ -20,6 +20,6 @@ public class ChannelDTO {
     private Set<UserDTO> moderators = new HashSet<>();
     private Set<UserDTO> users = new HashSet<>();
     private Set<UserDTO> invited = new HashSet<>();
-    private Set<ChannelDTO> subChannels = new HashSet<>();
+    private Set<SubChannelDTO> subChannels = new HashSet<>();
     private Set<MessageDTO> messages = new HashSet<>();
 }

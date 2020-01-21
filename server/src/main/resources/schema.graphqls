@@ -59,8 +59,15 @@ type Channel {
     users:[User]
     invited:[User]
     moderators:[User]
-    subChannels:[Channel]
+    subChannels:[SubChannel]
 }
+
+type SubChannel {
+    id :ID!
+    name: String
+    creator: User
+}
+
 
 type Message {
     id: ID
