@@ -13,8 +13,8 @@ import java.util.Set;
 import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor;
 
 /**
- * Represents a Channel in the MessagingDomain
- *
+ * Represents a in the MessagingDomain
+ * This channel can have SubChannels
  * @author Oskar Neuhuber
  */
 @Getter
@@ -22,7 +22,7 @@ import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor
 @Entity
 @SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
-class Channel extends AbstractChannel {
+class Channel extends MessagingChannel {
     private Boolean isPublic;
     private Boolean isBlocked;
 
@@ -36,7 +36,7 @@ class Channel extends AbstractChannel {
     Set<MessagingUser> invited = new HashSet<>();
 
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    private Set<Channel> subChannels = new HashSet<>();
+    private Set<SubChannel> subChannels = new HashSet<>();
 
     public boolean invite(Set<MessagingUser> toInvite) {
         // Don't invite users that are already in channel
@@ -61,13 +61,13 @@ class Channel extends AbstractChannel {
         }
     }
 
-    public boolean isModerator(MessagingUser user) {
+    public boolean hasModerator(MessagingUser user) {
         return moderators.contains(user);
     }
 
-    public boolean isMember(MessagingUser user){return users.contains(user);}
+    public boolean hasMember(MessagingUser user){return users.contains(user);}
 
-    public boolean add(Channel subChannel) {
+    public boolean add(SubChannel subChannel) {
         return subChannels.add(subChannel);
     }
 
