@@ -42,12 +42,12 @@ export class TagsComponent implements OnInit {
   public loadTags() {
     this.tagService.getAll().subscribe(tags => {
       this.allTags = tags;
-      this.dataSource.data = tags;
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
     });
     this.tagService.getAllOrigin().subscribe(tags => {
       this.originTags = tags;
+      this.dataSource.data = tags;
+      this.dataSource.paginator = this.paginator;
+      this.dataSource.sort = this.sort;
     });
   }
 

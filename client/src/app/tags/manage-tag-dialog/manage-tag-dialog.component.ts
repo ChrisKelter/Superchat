@@ -35,6 +35,8 @@ export class ManageTagDialogComponent implements OnInit {
     if (!this.newTag) {
       this.tagFormGroup.get('name').disable();
     }
+
+    this.originTags = this.originTags.filter(tag => !(tag.id === this.tag.id));
   }
   tagFormGroup: FormGroup;
   tag: Tag;
