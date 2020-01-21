@@ -10,7 +10,9 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * Entity that represents a Channel and SubChannel
+ * Abstract Entity that represents a Channel and SubChannel
+ *
+ * Is implemented either by Channel or SubChannel
  *
  * <a href ="https://thoughts-on-java.org/implement-soft-delete-hibernate">Soft deletion source</a>
  *
@@ -51,7 +53,7 @@ abstract class MessagingChannel {
     }
 
     public boolean mayWrite(MessagingUser user) {
-        return getIsPublic() || hasMember(creator) || hasModerator(creator);
+        return getIsPublic() || hasMember(user) || hasModerator(user);
     }
 
 }

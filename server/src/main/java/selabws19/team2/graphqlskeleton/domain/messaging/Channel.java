@@ -13,8 +13,8 @@ import java.util.Set;
 import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor;
 
 /**
- * Represents a Channel in the MessagingDomain
- *
+ * Represents a in the MessagingDomain
+ * This channel can have SubChannels
  * @author Oskar Neuhuber
  */
 @Getter

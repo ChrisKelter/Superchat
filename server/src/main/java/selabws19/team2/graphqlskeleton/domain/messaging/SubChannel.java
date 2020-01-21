@@ -10,6 +10,7 @@ import java.util.Collection;
 
 /**
  * Represents a SubChannel in the MessagingDomain
+ * The  SubChannel gets its properties from the parent channel and has its own messages
  *
  * @author Oskar Neuhuber
  */
