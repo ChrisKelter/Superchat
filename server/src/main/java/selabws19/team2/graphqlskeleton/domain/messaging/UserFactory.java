@@ -23,12 +23,7 @@ class UserFactory extends ModelFactory {
     }
 
     public UserDTO createDTO(MessagingUser user) {
-        UserDTO userDTO = userService.load(user.getUsername());
-        if(userDTO==null){
-            userDTO = new UserDTO();
-            userDTO.username = "DELETED USER";
-        }
-        return userDTO;
+        return userService.load(user.getUsername());
     }
 
     public Set<UserDTO> createDTOSet(Set<MessagingUser> users) {
