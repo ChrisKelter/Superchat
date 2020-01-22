@@ -71,8 +71,7 @@ export class ManageTagDialogComponent implements OnInit {
       });
     } else if (this.tag.isAlias) {
       const originTagId = this.tagFormGroup.get('aliasOf').value;
-      const originTag = this.originTags.find(tag => tag.name === originTagId)
-      this.tagService.combineTags(originTag, this.data.tag).subscribe(res => {
+      this.tagService.combineTags(originTagId, this.data.tag.id).subscribe(res => {
         if (res) {
           this.dialogResult.success = true;
           this.dialogResult.tag = null;

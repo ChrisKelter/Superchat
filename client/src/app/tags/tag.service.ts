@@ -55,7 +55,7 @@ export class TagService {
     }).pipe(map(res => res.data.createTag));
   }
 
-  public combineTags(origin: Tag, alias: Tag) {
+  public combineTags(origin: number, alias: number) {
     return this.apollo.mutate<CombineTags>({
       mutation: combineTags,
       variables: {origin, alias}

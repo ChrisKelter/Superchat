@@ -11,26 +11,28 @@ import javax.persistence.*;
 class Tag {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue
+    private long id;
 
     private String name;
 
     @Column(nullable = false)
     private boolean isAlias;
 
-    private Long aliasOf;
+    @Column(nullable = true)
+    private long aliasOf;
 
 
     public Tag() {
         this.isAlias = false;
+        this.aliasOf = 0;
     }
 
-    public Long getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(long id) {
         this.id = id;
     }
 
@@ -50,11 +52,11 @@ class Tag {
         isAlias = alias;
     }
 
-    public Long getAliasOf() {
+    public long getAliasOf() {
         return aliasOf;
     }
 
-    public void setAliasOf(Long aliasOf) {
+    public void setAliasOf(long aliasOf) {
         this.aliasOf = aliasOf;
     }
 }

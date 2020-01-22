@@ -42,7 +42,7 @@ type Mutation {
     resetPassword(password: String, token: String): Boolean
     updatePassword(oldPassword: String, newPassword: String): Boolean
     createTag(input:TagInput):Tag
-    combineTags(input:TagInput, input:TagInput):Boolean
+    combineTags(origin:ID, alias:ID):Boolean
     updateMessage(input:MessageInput):Message
     deleteMessage(id:ID):Boolean
     updateSystemSettings(input:SystemSettingsInput):SystemSettings

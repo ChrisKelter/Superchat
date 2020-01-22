@@ -51,7 +51,9 @@ export interface CreateTag {
 export const createTag = gql`
     mutation createTag($tag:TagInput){
         createTag(input:$tag){
-            name
+          id
+          name
+          isAlias
         }
     }
 `;
@@ -61,8 +63,8 @@ export interface CombineTags {
 }
 
 export const combineTags = gql`
-    mutation combineTags($origin:TagInput, $alias:TagInput){
-      combineTags(input:$origin, input:$alias)
+    mutation combineTags($origin:ID, $alias:ID){
+      combineTags(origin:$origin, alias:$alias)
     }
 `;
 

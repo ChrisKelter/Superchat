@@ -25,5 +25,5 @@ public class TagResolver implements GraphQLMutationResolver, GraphQLQueryResolve
         return tagService.create(tag);
     }
 
-    public boolean combineTags(TagDTO origin, TagDTO alias) { return tagService.combineTags(origin, alias); }
+    public boolean combineTags(long origin, long alias) { return tagService.combineTags(origin, alias); }
 }
