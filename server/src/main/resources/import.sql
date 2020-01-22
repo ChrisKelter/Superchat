@@ -34,6 +34,10 @@ insert into log (id, event, create_date, log_message, username) values (-3, 'LOG
 -- test tags
 insert into tag (id, name, is_alias) values (-1, '#test', false)
 insert into tag (id, name, is_alias) values (-2, '#purchasing', false)
+insert into tag (id, name, is_alias, alias_of) values (-3, '#test1', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-4, '#test2', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-5, '#test3', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-6, '#test4', true, -1)
 
 -- systemSettings
 insert into system_settings(id, max_upload_size) values (1, 100000);
