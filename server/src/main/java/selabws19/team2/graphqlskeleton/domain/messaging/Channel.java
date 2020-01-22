@@ -20,7 +20,7 @@ import static selabws19.team2.graphqlskeleton.domain.messaging.AuthUtil.isEditor
 @Getter
 @Setter
 @Entity
-@SQLDelete(sql = "UPDATE CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
+@SQLDelete(sql = "UPDATE MESSAGING_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
 class Channel extends MessagingChannel {
     private Boolean isPublic;

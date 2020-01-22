@@ -3,6 +3,9 @@ package selabws19.team2.graphqlskeleton.domain.messaging;
 import lombok.Getter;
 import lombok.Setter;
 import org.checkerframework.common.aliasing.qual.Unique;
+import org.hibernate.annotations.ResultCheckStyle;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 import java.util.Collection;
@@ -21,6 +24,9 @@ import java.util.Set;
 @Getter
 @Setter
 @Entity
+@Where(clause = "deleted = false")
+
+@SQLDelete(sql = "UPDATE MESSAGING_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 abstract class MessagingChannel {
     @GeneratedValue

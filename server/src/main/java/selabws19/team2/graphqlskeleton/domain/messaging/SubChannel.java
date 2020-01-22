@@ -15,8 +15,8 @@ import java.util.Collection;
  * @author Oskar Neuhuber
  */
 @Entity
-@SQLDelete(sql = "UPDATE SUB_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 @Where(clause = "deleted = false")
+@SQLDelete(sql = "UPDATE MESSAGING_CHANNEL SET deleted = true WHERE id = ?", check = ResultCheckStyle.COUNT)
 class SubChannel extends MessagingChannel {
 
     @ManyToOne
