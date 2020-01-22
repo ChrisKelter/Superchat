@@ -1,25 +1,20 @@
 <div class="contact-bar">
-  <div class="contact-bar-child">
-    <mat-form-field class="search">
-      <mat-icon matSuffix>search</mat-icon>
-      <mat-label>Search for channels</mat-label>
-      <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
-    </mat-form-field>
+<div class="contact-bar-child">
+  <mat-form-field class="search">
+    <mat-icon matSuffix>search</mat-icon>
+    <mat-label>Search for channels</mat-label>
+    <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
+  </mat-form-field>
 
     <table mat-table [dataSource]="dataSource" matSort>
       <!-- Channel Name Column -->
       <ng-container matColumnDef="name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
-        <td mat-cell *matCellDef="let channel">
-          <div (click)="onSelect(channel)">{{channel.name}}</div>
-          <div (click)="onSelect(sub)" *ngFor="let sub of channel.subChannels">
-            <mat-icon>subdirectory_arrow_right</mat-icon>
-            {{sub.name}}</div>
-        </td>
+        <td mat-cell *matCellDef="let channel" (click)="onSelect(channel)"> {{channel.name}}</td>
       </ng-container>
       <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
-  </div>
+</div>
 </div>
 
 <div class="main-container">
@@ -27,49 +22,43 @@
     <mat-toolbar class="channel-bar">
       <span>{{selectedChannel.name}}</span>
     </mat-toolbar>
-    <div class="content">
+  <div class="content">
 
-      <mat-list>
-        <div *ngFor="let message of chatData">
-          <div *ngIf="isCreator(message)" class="m">
-            <mat-list-item class="creator-message">
-              <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar
-                   [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
-              <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar
-                   [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
-              <div class="chatdata">
-                <span class="username"> {{message.creator.username}}</span>
-                <button class="text-right" mat-button (click)="openMessageDialog(message)">
-                  <mat-icon>edit</mat-icon>
-                </button>
-                <a class="attachment-right" *ngIf="messageWithAttachment(message)"
-                   href="http://localhost:8080/file/{{message.attachment}}">
-                  <mat-icon>attach_file</mat-icon>
-                </a>
-                <p class="messageText">{{message.text}}</p>
-                <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "UTC"}}</span>
-                <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
-              </div>
-            </mat-list-item>
-          </div>
-          <div *ngIf="!isCreator(message)" class="m">
-            <mat-list-item class="member-message">
-              <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar
-                   [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
-              <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar
-                   [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
-              <div class="chatdata">
-                <span class="username"> {{message.creator.username}}</span>
-                <p class="messageText">{{message.text}}</p>
-                <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "ETC"}}</span>
-                <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
-                <a *ngIf="messageWithAttachment(message)"
-                   href="http://localhost:8080/file/{{message.attachment}}">{{message.attachment}}</a>
-              </div>
-            </mat-list-item>
-          </div>
+    <mat-list>
+      <div *ngFor="let message of chatData">
+        <div *ngIf="isCreator(message)" class="m">
+          <mat-list-item class="creator-message">
+            <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
+            <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chatdata">
+              <span class="username"> {{message.creator.username}}</span>
+              <button class="text-right" mat-button (click)="openMessageDialog(message)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <a class="attachment-right" *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">
+                <mat-icon>attach_file</mat-icon>
+              </a>
+              <p class="messageText">{{message.text}}</p>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "UTC"}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+            </div>
+          </mat-list-item>
         </div>
-      </mat-list>
+        <div *ngIf="!isCreator(message)"  class="m">
+          <mat-list-item class="member-message">
+            <div class="chat-avatar" *ngIf="hasAvatar(message)" mat-card-avatar [ngStyle]="{backgroundImage: 'url('+'http://localhost:8080'+'/file/'+message.creator.avatar+')'}"></div>
+            <div class="menu-avatar" *ngIf="!(hasAvatar(message))" mat-card-avatar [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
+            <div class="chatdata">
+              <span class="username"> {{message.creator.username}}</span>
+              <p class="messageText">{{message.text}}</p>
+              <span class="time-right">{{parseDate(message.timestamp) | date:"HH:mm" : "ETC"}}</span>
+              <span *ngFor="let tag of message.tags" class="text-left">{{tag.name}}</span>
+              <a *ngIf="messageWithAttachment(message)" href="http://localhost:8080/file/{{message.attachment}}">{{message.attachment}}</a>
+            </div>
+          </mat-list-item>
+        </div>
+      </div>
+    </mat-list>
 
       <div class="input-bar">
         <div class="input-field-wrapper">

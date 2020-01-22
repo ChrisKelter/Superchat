@@ -1,20 +1,22 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import io.reactivex.Flowable;
+import org.jetbrains.annotations.NotNull;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
 import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
+import javax.servlet.http.Part;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
-import javax.servlet.http.Part;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.*;
@@ -25,13 +27,13 @@ public class MessageService implements Serializable {
     private Logger logger = LoggerFactory.getLogger(MessageService.class);
 
     private final MessageRepository messageRepository;
-    private final MessagingChannelRepository channelRepository;
+    private final ChannelRepository channelRepository;
     private final TagRepository tagRepository;
     private final MessageFactory messageFactory;
     private final StorageService storageService;
     private final LogService logService;
 
-    public MessageService(MessageRepository messageRepository, MessagingChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService, LogService logService) {
+    public MessageService(MessageRepository messageRepository, ChannelRepository channelRepository, MessageFactory messageFactory, TagRepository tagRepository, StorageService storageService, LogService logService) {
         this.messageRepository = messageRepository;
         this.channelRepository = channelRepository;
         this.messageFactory = messageFactory;
@@ -69,10 +71,10 @@ public class MessageService implements Serializable {
     public MessageDTO createMessage(MessageDTO message, int channel_id, Part attachment) {
 
         MessagingUser creator = AuthUtil.currentUser();
-        MessagingChannel channel = channelRepository.findById(channel_id).orElse(null);
+        Channel channel = channelRepository.findById(channel_id).orElse(null);
 
         // if the current user is no member or moderator of the channel
-        if(!(channel == null || channel.mayWrite(creator))){
+        if(!(channel.isMember(creator) || channel.isModerator(creator))){
             return null;
         }
 
@@ -122,7 +124,7 @@ public class MessageService implements Serializable {
         try {
             Message savedMessage = messageRepository.save(newMessage);
             logger.info("Created message '{}' ", savedMessage.getText());
-            MessagingChannel savedChannel = channelRepository.save(channel);
+            Channel savedChannel = channelRepository.save(channel);
             MessageListener.onMessageSend(savedMessage);
             logger.info("Created message '{}' in channel '{}'", savedMessage.getText(), savedChannel.getName());
             return messageFactory.createDTO(savedMessage);
@@ -132,10 +134,8 @@ public class MessageService implements Serializable {
         }
     }
 
-
-
     public Publisher<Collection<MessageDTO>> getLiveMessages(int channel_id) {
-        Optional<MessagingChannel> channel = channelRepository.findById(channel_id);
+        Optional<Channel> channel = channelRepository.findById(channel_id);
         if (!channel.isPresent()) {
             return null;
         }
@@ -149,7 +149,7 @@ public class MessageService implements Serializable {
 
     public Collection<MessageDTO> getAllMessagesFromChannel(int id) {
         MessagingUser user = AuthUtil.currentUser();
-        MessagingChannel channel = channelRepository.findById(id).orElse(null);
+        Channel channel = channelRepository.findById(id).orElse(null);
         if (channel != null) {
             Set<Message> messages = channel.getMessages();
             Set<Message> savedMessages = new HashSet<>();
@@ -199,16 +199,17 @@ public class MessageService implements Serializable {
 
         logger.info("in service userid {}", user.getUsername());
 
-        List<MessagingChannel> channelList= channelRepository.findAll();
+        List<Channel> channelList= channelRepository.findAll();
         Set<Message> unreadMessages = new HashSet<>();
         MessagingUser messagingUser = new MessagingUser();
+        Set<Message> messagesByUser= new HashSet<>();
         messagingUser.setUsername(user.getUsername());
 
         logger.info("messaging user {}", messagingUser.getUsername());
 
-        for(MessagingChannel c: channelList) {
+        for(Channel c: channelList) {
             logger.info("for Channel id {}", c.getId());
-            Set<Message> messagesByUser = messageRepository.findAllByCreatorIsNotAndChannelId(messagingUser, c.id);
+            messagesByUser=messageRepository.findAllByCreatorIsNotAndChannel(messagingUser,c);
             for(Message m: messagesByUser){
                 if(!(m.getInformedUsers().contains(messagingUser) &&(!m.isDeleted()))){
                     logger.info("for Message text {}", m.getText());

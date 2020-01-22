@@ -39,7 +39,7 @@ class Message {
 
     @JsonIgnore
     @ManyToOne
-    private MessagingChannel channel;
+    private Channel channel;
 
     @ElementCollection(fetch = FetchType.EAGER)
     private Set<MessagingUser> informedUsers = new HashSet<>();
@@ -104,11 +104,11 @@ class Message {
         this.attachment = attachment;
     }
 
-    public MessagingChannel getChannel() {
+    public Channel getChannel() {
         return channel;
     }
 
-    public void setChannel(MessagingChannel channel) {
+    public void setChannel(Channel channel) {
         this.channel = channel;
     }
 
