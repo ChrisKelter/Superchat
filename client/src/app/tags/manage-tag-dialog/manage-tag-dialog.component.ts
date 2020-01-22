@@ -13,6 +13,16 @@ import {TagService} from '../tag.service';
 export class ManageTagDialogComponent implements OnInit {
   errorMatcher = new CrossFieldErrorMatcher();
 
+  tagFormGroup: FormGroup;
+  tag: Tag;
+  aliases: Tag[];
+  newTag: boolean;
+  originTags: Tag[];
+  dialogResult = {
+    success: false,
+    tag: null
+  };
+
   constructor(
     private dialogRef: MatDialogRef<ManageTagDialogComponent>,
     private formBuilder: FormBuilder,
@@ -31,18 +41,19 @@ export class ManageTagDialogComponent implements OnInit {
     });
 
     this.originTags = this.originTags.filter(tag => !(tag.id === this.tag.id));
+
+    if (!this.newTag) {
+      this.tagFormGroup.get('name').disable();
+    }
   }
-  tagFormGroup: FormGroup;
-  tag: Tag;
-  newTag: boolean;
-  originTags: Tag[];
-  dialogResult = {
-    success: false,
-    tag: null
-  };
 
   ngOnInit() {
-
+    this.tagService.getAllAliasesForTag(this.tag).subscribe(tags => {
+      this.aliases = tags;
+      if (this.aliases.length > 0) {
+        this.tagFormGroup.get('alias').disable();
+      }
+    });
   }
 
   public doSave() {
@@ -59,7 +70,8 @@ export class ManageTagDialogComponent implements OnInit {
         this.dialogRef.close(this.dialogResult);
       });
     } else if (this.tag.isAlias) {
-      const originTag = this.tagFormGroup.get('aliasOf').value;
+      const originTagId = this.tagFormGroup.get('aliasOf').value;
+      const originTag = this.originTags.find(tag => tag.name === originTagId)
       this.tagService.combineTags(originTag, this.data.tag).subscribe(res => {
         if (res) {
           this.dialogResult.success = true;

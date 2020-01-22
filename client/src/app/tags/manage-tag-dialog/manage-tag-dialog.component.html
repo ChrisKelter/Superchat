@@ -20,10 +20,10 @@
 
   <mat-slide-toggle *ngIf="!newTag" name="alias" id="alias" formControlName="alias" color="primary">Alias of another tag</mat-slide-toggle>
 
-  <mat-form-field class="form-full-width" *ngIf="!newTag">
+  <mat-form-field class="form-full-width" *ngIf="!newTag && tagFormGroup.get('alias').value">
     <mat-label>Alias of Tag</mat-label>
     <mat-select multiple="false" formControlName="aliasOf" required="false">
-      <mat-option  *ngFor="let t of originTags" [value]="t">{{t.name}}</mat-option>
+      <mat-option  *ngFor="let t of originTags" [value]="t.name">{{t.name}}</mat-option>
     </mat-select>
   </mat-form-field>
 
