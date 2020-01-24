@@ -14,9 +14,9 @@
       <mat-form-field class="search-input">
         <mat-icon matSuffix>search</mat-icon>
         <mat-label>Search for channels</mat-label>
-        <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
+        <input matInput [(ngModel)]="search" placeholder="Search for channels">
       </mat-form-field>
-      <app-channel-tree [channelList]="channelList" [navigateToChannel]="navigateToChannel"[openEdit]="openEdit" [doDelete]="doDelete"></app-channel-tree>
+      <app-channel-tree [channelList]="channelList" [search]="search" [navigateToChannel]="navigateToChannel" [openEdit]="openEdit" [doDelete]="doDelete"></app-channel-tree>
 
      <!-- <div class="table-container">
         <table mat-table [dataSource]="dataSource" matSort>

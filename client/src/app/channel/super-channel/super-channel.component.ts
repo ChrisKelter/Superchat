@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, ParamMap} from '@angular/router';
+import {ActivatedRoute, ParamMap, Router} from '@angular/router';
 import {ChannelService} from '../channel.service';
 import {Channel} from '../Channel';
 import {UserService} from '../../data/user/user.service';
@@ -23,7 +23,8 @@ export class SuperChannelComponent implements OnInit {
   constructor(private route: ActivatedRoute,
               private channelService: ChannelService,
               private userService: UserService,
-              private dialog: MatDialog) {
+              private dialog: MatDialog,
+              private router:Router) {
   }
 
   ngOnInit() {
@@ -162,4 +163,8 @@ export class SuperChannelComponent implements OnInit {
       this.currentUser = res;
     });
   }
+
+  navigateToChannel = (channel: Channel): void => {
+    this.router.navigate(['channel', channel.id]);
+  };
 }

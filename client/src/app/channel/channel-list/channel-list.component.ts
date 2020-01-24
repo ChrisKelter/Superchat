@@ -18,6 +18,8 @@ import {Router} from '@angular/router';
 export class ChannelListComponent implements OnInit {
   channelList: Channel[];
 
+  search:String="";
+
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
   private dialogConfig = new MatDialogConfig();
@@ -36,13 +38,7 @@ export class ChannelListComponent implements OnInit {
 
   private loadChannels() {
     this.channelService.getAll().subscribe(channels => {
-      console.log("retrieved "+channels.length+" channels: ")
-      console.log(channels)
-
-
        this.channelList = channels;
-
-
     });
   }
 

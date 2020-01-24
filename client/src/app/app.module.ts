@@ -58,7 +58,7 @@ import {MessageTagDialogComponent} from './chat/message-tag-dialog/message-tag-d
 import {MessageAttachmentDialogComponent} from './chat/message-attachment-dialog/message-attachment-dialog.component';
 import {ManageTagDialogComponent} from './tags/manage-tag-dialog/manage-tag-dialog.component';
 import {TagAliasDialogComponent} from './tags/tag-alias-dialog/tag-alias-dialog.component';
-import {ChannelTreeComponent} from './channel-tree/channel-tree.component';
+import {ChannelTreeComponent} from './channel/channel-tree/channel-tree.component';
 import {MatTreeModule} from "@angular/material/tree";
 
 @NgModule({
