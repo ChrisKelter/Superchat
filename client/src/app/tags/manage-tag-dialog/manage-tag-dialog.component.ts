@@ -53,7 +53,9 @@ export class ManageTagDialogComponent implements OnInit {
   }
 
   public doSave() {
-    this.tag = new Tag();
+    if (this.newTag) {
+      this.tag = new Tag();
+    }
     this.tag.name = this.tagFormGroup.get('name').value;
     this.tag.isAlias = this.tagFormGroup.get('alias').value;
 
@@ -67,10 +69,10 @@ export class ManageTagDialogComponent implements OnInit {
       });
     } else {
       this.tag.aliasOf = this.tagFormGroup.get('aliasOf').value;
-      this.tagService.editTag(this.tag).subscribe(res => {
-        if (res) {
-          this.dialogResult.success = res;
-          this.dialogResult.tag = null;
+      this.tagService.editTag(this.tag).subscribe(resTag => {
+        if (resTag) {
+          this.dialogResult.success = true;
+          this.dialogResult.tag = resTag;
         }
         this.dialogRef.close(this.dialogResult);
       });

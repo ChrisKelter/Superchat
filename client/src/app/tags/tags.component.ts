@@ -92,7 +92,7 @@ export class TagsComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageTagDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
-        this.loadTags();
+        this.replaceTag(saveResult.tag)
         this.snackBar.open('Edited tag successfully', '', this.snackBackConfig);
       } else if (saveResult) {
         this.snackBar.open('Failed to edit tag', '', this.snackBackConfig);
@@ -103,7 +103,11 @@ export class TagsComponent implements OnInit {
   private replaceTag(tag: Tag) {
     if (tag) {
       const index = this.dataSource.data.findIndex(p => p.id === tag.id);
-      this.dataSource.data[index] = tag;
+      if (tag.isAlias) {
+        this.dataSource.data.splice(index, 1);
+      } else {
+        this.dataSource.data[index] = tag;
+      }
     }
     this.dataSource._updateChangeSubscription();
   }

@@ -63,7 +63,7 @@ public class TagService implements Serializable {
      * @return true or false
      */
     @PreAuthorize("hasAnyAuthority('ADMIN')")
-    public boolean updateTag(TagDTO tag) {
+    public TagDTO updateTag(TagDTO tag) {
         Tag edited = tagRepository.findById(tag.getId())
           .orElse(tagFactory.crateDomain(tag));
 
@@ -75,14 +75,14 @@ public class TagService implements Serializable {
                 }
             } catch (Exception e) {
                 logger.info("Tag {} could not be set as an alias and was therefore not updated!", edited.getId());
-                return false;
+                return null;
             }
         }
 
         edited.setName(tag.getName());
         edited.setAlias(tag.getIsAlias());
         edited.setAliasOf(tag.getAliasOf());
-        tagRepository.save(edited);
-        return true;
+        Tag saved = tagRepository.save(edited);
+        return tagFactory.createDTO(saved);
     }
 }

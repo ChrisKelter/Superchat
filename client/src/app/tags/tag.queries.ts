@@ -64,7 +64,11 @@ export interface UpdateTag {
 
 export const updateTag = gql`
     mutation updateTag($tag:TagInput){
-      updateTag(input:$tag:)
+      updateTag(input:$tag){
+        id
+        name
+        isAlias
+      }
     }
 `;
 

@@ -23,5 +23,5 @@ public class TagResolver implements GraphQLMutationResolver, GraphQLQueryResolve
 
     public TagDTO createTag(TagDTO tag) { return tagService.create(tag); }
 
-    public boolean updateTag(TagDTO tag) { return tagService.updateTag(tag); }
+    public TagDTO updateTag(TagDTO tag) { return tagService.updateTag(tag); }
 }
