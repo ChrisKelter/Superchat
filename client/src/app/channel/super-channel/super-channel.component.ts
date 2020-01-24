@@ -8,6 +8,7 @@ import {UserAddDialogComponent} from './user-add-dialog/user-add-dialog.componen
 import {User} from '../../data/user/user';
 import {SubChannelDialogComponent} from "./sub-channel-dialog/sub-channel-dialog.component";
 import {ConfirmDialogComponent} from "../../confirm-dialog/confirm-dialog.component";
+import {ManageChannelDialogComponent} from "../manage-channel-dialog/manage-channel-dialog.component";
 
 @Component({
   selector: 'app-super-channel',
@@ -24,7 +25,7 @@ export class SuperChannelComponent implements OnInit {
               private channelService: ChannelService,
               private userService: UserService,
               private dialog: MatDialog,
-              private router:Router) {
+              private router: Router) {
   }
 
   ngOnInit() {
@@ -152,10 +153,14 @@ export class SuperChannelComponent implements OnInit {
     );
   }
 
+  isModeratorOfChannel(): boolean {
+    return this.channel.moderators.some(moderator => moderator.username === this.currentUser.username)
+  }
+
   canJoinChannel():boolean{
-    return (this.channel == null || this.currentUser == null)
+    return (this.channel == null || this.currentUser == null || this.channel.isPublic || this.channel.isBlocked)
       ? false
-      : this.channel.users.some(user => user.username === this.currentUser.username);
+      : !this.channel.users.some(user => user.username === this.currentUser.username);
   }
 
   private loadCurrentUser() {
@@ -167,4 +172,18 @@ export class SuperChannelComponent implements OnInit {
   navigateToChannel = (channel: Channel): void => {
     this.router.navigate(['channel', channel.id]);
   };
+
+  openEdit(channel: Channel) {
+    this.dialogConfig.data = {
+      channel,
+      newUser: false
+    };
+
+    const dialogRef = this.dialog.open(ManageChannelDialogComponent, this.dialogConfig);
+    dialogRef.afterClosed().subscribe(saveResult => {
+      if (saveResult && saveResult.success) {
+        this.loadChannel();
+      }
+    });
+  }
 }

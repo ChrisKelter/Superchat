@@ -1,7 +1,7 @@
 <ng-container *ngIf="channel">
   <mat-card>
     <mat-card-title>{{channel.name}}
-      <button id="joinButton" mat-raised-button (click)="doJoinChannel()" color="primary" *ngIf="!canJoinChannel()">Join Channel</button>
+      <button id="joinButton" mat-raised-button (click)="doJoinChannel()" color="primary" *ngIf="canJoinChannel()">Join Channel</button>
     </mat-card-title>
     <mat-card-content>
 
@@ -14,7 +14,7 @@
           </mat-expansion-panel-header>
           <mat-list>
             <mat-list-item *ngFor="let user of channel.users">
-              <button mat-icon-button>
+              <button mat-icon-button *ngIf="isModeratorOfChannel()">
                 <mat-icon (click)="removeUser(user)">cancel</mat-icon>
               </button>
               {{user.firstName}} {{user.lastName}}</mat-list-item>
@@ -27,14 +27,14 @@
               {{channel.moderators.length}} Moderators
             </mat-panel-title>
           </mat-expansion-panel-header>
-          <button mat-raised-button color="primary" (click)="addModerator()">
+          <button *ngIf="isModeratorOfChannel()" mat-raised-button color="primary" (click)="addModerator()">
             <mat-icon>person_add</mat-icon>
             Add Moderator
           </button>
           <mat-list>
             <mat-list-item *ngFor="let user of channel.moderators">
               <button mat-icon-button>
-                <mat-icon (click)="removeModerator(user)">cancel</mat-icon>
+                <mat-icon (click)="removeModerator(user)" *ngIf="isModeratorOfChannel()&&channel.moderators.length>1">cancel</mat-icon>
               </button>
               {{user.firstName}} {{user.lastName}}
             </mat-list-item>
@@ -47,13 +47,13 @@
               {{channel.invited.length}} Invited
             </mat-panel-title>
           </mat-expansion-panel-header>
-          <button mat-raised-button color="primary" (click)="inviteUser()">
+          <button *ngIf="isModeratorOfChannel()" mat-raised-button color="primary" (click)="inviteUser()">
             <mat-icon>person_add</mat-icon>
             Invite User
           </button>
           <mat-list>
             <mat-list-item *ngFor="let user of channel.invited">
-              <button mat-icon-button>
+              <button mat-icon-button *ngIf="isModeratorOfChannel()">
                 <mat-icon (click)="unInvite(user)">cancel</mat-icon>
               </button>
               {{user.firstName}} {{user.lastName}}
@@ -67,7 +67,7 @@
               {{channel.subChannels.length}} SubChannels
             </mat-panel-title>
           </mat-expansion-panel-header>
-          <button mat-raised-button color="primary" (click)="addSubChannel()">
+          <button *ngIf="isModeratorOfChannel()" mat-raised-button color="primary" (click)="addSubChannel()">
             <mat-icon>library_add</mat-icon>
             Add SubChannel
           </button>
