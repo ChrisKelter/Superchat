@@ -16,15 +16,17 @@
         <mat-label>Search for channels</mat-label>
         <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
       </mat-form-field>
-      <div class="table-container">
+      <app-channel-tree [channelList]="channelList" [navigateToChannel]="navigateToChannel"[openEdit]="openEdit" [doDelete]="doDelete"></app-channel-tree>
+
+     <!-- <div class="table-container">
         <table mat-table [dataSource]="dataSource" matSort>
-          <!-- Channel Name Column -->
+          &lt;!&ndash; Channel Name Column &ndash;&gt;
           <ng-container matColumnDef="name">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
             <td mat-cell *matCellDef="let channel"> {{channel.name}} </td>
           </ng-container>
 
-          <!-- Public State -->
+          &lt;!&ndash; Public State &ndash;&gt;
           <ng-container matColumnDef="public">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let channel" class="icon-column">
@@ -35,7 +37,7 @@
             </td>
           </ng-container>
 
-          <!-- Blocked State -->
+          &lt;!&ndash; Blocked State &ndash;&gt;
           <ng-container matColumnDef="blocked">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let channel" class="icon-column">
@@ -45,13 +47,13 @@
             </td>
           </ng-container>
 
-          <!-- Channel Creator Column -->
+          &lt;!&ndash; Channel Creator Column &ndash;&gt;
           <ng-container matColumnDef="creator">
             <th mat-header-cell *matHeaderCellDef mat-sort-header>Creator</th>
             <td mat-cell *matCellDef="let channel"> {{channel.creator.username}} </td>
           </ng-container>
 
-          <!-- Open Column -->
+          &lt;!&ndash; Open Column &ndash;&gt;
           <ng-container matColumnDef="open">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let channel" class="icon-column">
@@ -61,7 +63,7 @@
             </td>
           </ng-container>
 
-          <!-- Edit Column -->
+          &lt;!&ndash; Edit Column &ndash;&gt;
           <ng-container matColumnDef="edit">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let channel" class="icon-column">
@@ -71,7 +73,7 @@
             </td>
           </ng-container>
 
-          <!-- Delete Column -->
+          &lt;!&ndash; Delete Column &ndash;&gt;
           <ng-container matColumnDef="delete">
             <th mat-header-cell *matHeaderCellDef></th>
             <td mat-cell *matCellDef="let channel" class="icon-column">
@@ -86,7 +88,7 @@
         </table>
 
         <mat-paginator [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
-      </div>
+      </div>-->
     </div>
     <ng-container *ngIf="!authService.isChannelEditor()">
       <mat-action-list>
@@ -96,6 +98,3 @@
     </ng-container>
   </mat-card>
 </div>
-
-
-<app-channel-tree [channelList]="dataSource.data"></app-channel-tree>
