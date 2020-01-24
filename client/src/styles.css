@@ -19,7 +19,13 @@ table {
   position: relative;
   margin-left: 100px;
   margin-right: 100px;
+}
 
+@media (max-width:960px ) {
+  .main-container{
+    margin-left:0;
+    margin-right:0;
+  }
 }
 
 .table-container {
