@@ -13,7 +13,7 @@ import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTo
 import selabws19.team2.graphqlskeleton.domain.authentication.exception.RefreshTokenNonExistenceException;
 import selabws19.team2.graphqlskeleton.domain.user.UserRole;
 import selabws19.team2.graphqlskeleton.domain.user.UserService;
-import selabws19.team2.graphqlskeleton.infrastructure.util.JWTTokenUtil;
+import selabws19.team2.graphqlskeleton.util.JWTTokenUtil;
 
 import java.util.List;
 import java.util.Set;

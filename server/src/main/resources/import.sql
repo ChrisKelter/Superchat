@@ -14,7 +14,7 @@ insert into user_user_role select username, 'USER' from user;
 
 
 -- insert users
-insert into user (username, password, first_name, last_name, enabled, email) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1, 'test@kelter.at');
+insert into user (username, password, first_name, last_name, enabled, email, email_property) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1, 'test@kelter.at', 'WEEKLY');
 insert into user_user_role values ('admin', 'ADMIN');
 insert into user_user_role values ('admin', 'CHANNEL_EDITOR');
 insert into user_user_role values ('admin', 'USER');

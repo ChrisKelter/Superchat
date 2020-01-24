@@ -11,7 +11,7 @@ import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
-import selabws19.team2.graphqlskeleton.infrastructure.util.JWTTokenUtil;
+import selabws19.team2.graphqlskeleton.util.JWTTokenUtil;
 
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;

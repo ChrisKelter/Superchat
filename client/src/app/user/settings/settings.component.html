@@ -16,6 +16,16 @@
             <input matInput placeholder="Phone" id="phone" name="phone" formControlName="phone" required>
           </mat-form-field>
           <mat-form-field class="form-full-width">
+            <input matInput placeholder="Email" type="text" name="email" id="email" formControlName="email" required>
+          </mat-form-field>
+          <mat-form-field class="form-full-width">
+            <mat-select placeholder="Email Notification" formControlName="emailProperty">
+              <mat-option *ngFor="let prop of getEmailProperties()" [value]="prop">
+                {{prop}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field class="form-full-width">
             <input type="text" placeholder="Department" matInput formControlName="department_str" [matAutocomplete]="auto" required>
             <mat-autocomplete #auto="matAutocomplete">
               <mat-option *ngFor="let option of filteredDepartments | async" [value]="option.name">
