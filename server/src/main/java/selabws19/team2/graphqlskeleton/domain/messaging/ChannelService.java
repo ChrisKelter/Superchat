@@ -480,8 +480,10 @@ public class ChannelService implements Serializable {
         Channel channel = optional.get();
 
         Channel subChannel = new Channel();
-        subChannel.setCreator(currentUser);
         subChannel.setName(name);
+        subChannel.setCreator(currentUser);
+
+        subChannel.setIsPublic(channel.getIsPublic());
         subChannel.setIsBlocked(channel.getIsBlocked());
         subChannel.setUsers(channel.getUsers());
         subChannel.setModerators(channel.getModerators());

@@ -1,5 +1,4 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
-import {MatTableDataSource} from '@angular/material/table';
 import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {MatPaginator} from '@angular/material/paginator';
 import {MatSort} from '@angular/material/sort';
@@ -8,7 +7,6 @@ import {ChannelService} from '../channel.service';
 import {AuthService} from '../../authentication/auth.service';
 import {ManageChannelDialogComponent} from '../manage-channel-dialog/manage-channel-dialog.component';
 import {ConfirmDialogComponent} from '../../confirm-dialog/confirm-dialog.component';
-import {UserRole} from '../../data/user/user';
 import {Router} from '@angular/router';
 
 
@@ -18,34 +16,29 @@ import {Router} from '@angular/router';
   styleUrls: ['./channel-list.component.css']
 })
 export class ChannelListComponent implements OnInit {
+  channelList: Channel[];
 
-  dataSource: MatTableDataSource<Channel>;
-  displayedColumns = ['public', 'blocked', 'name', 'creator'];
+  search:String="";
+
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
   private dialogConfig = new MatDialogConfig();
 
 
   constructor(private channelService: ChannelService, private authService: AuthService, private dialog: MatDialog, private router: Router) {
-    this.dataSource = new MatTableDataSource();
     this.dialogConfig.width = '500px';
     this.dialogConfig.maxHeight = '80vh';
   }
 
   ngOnInit() {
     this.loadChannels();
-    if (this.authService.hasAuthority([UserRole.CHANNEL_EDITOR])) {
-      this.displayedColumns.push('open', 'edit', 'delete');
-    }
-    this.dataSource.paginator = this.paginator
+
   }
 
 
   private loadChannels() {
     this.channelService.getAll().subscribe(channels => {
-      this.dataSource.data = channels;
-      this.dataSource.paginator = this.paginator;
-      this.dataSource.sort = this.sort;
+       this.channelList = channels;
     });
   }
 
@@ -63,14 +56,8 @@ export class ChannelListComponent implements OnInit {
     });
   }
 
-  filterChannels(value: string) {
-    this.dataSource.filter = value.trim().toLowerCase();
-    if (this.dataSource.paginator) {
-      this.dataSource.paginator.firstPage();
-    }
-  }
 
-  doDelete(channel: Channel) {
+  doDelete = (channel: Channel) => {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '500px';
     dialogConfig.maxHeight = '600px';
@@ -94,11 +81,9 @@ export class ChannelListComponent implements OnInit {
         });
       }
     });
+  };
 
-
-  }
-
-  openEdit(channel: Channel) {
+  openEdit = (channel: Channel) => {
     this.dialogConfig.data = {
       channel,
       newUser: false
@@ -110,9 +95,9 @@ export class ChannelListComponent implements OnInit {
         this.loadChannels();
       }
     });
-  }
+  };
 
-  navigateToChannel(channel: Channel) {
+  navigateToChannel = (channel: Channel): void => {
     this.router.navigate(['channel', channel.id]);
-  }
+  };
 }
