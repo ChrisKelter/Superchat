@@ -2,7 +2,6 @@ import {NestedTreeControl} from '@angular/cdk/tree';
 import {Component, Input} from '@angular/core';
 import {MatTreeNestedDataSource} from '@angular/material/tree';
 import {Channel} from "../Channel";
-import {flatten} from "@angular/compiler";
 
 
 /**
@@ -26,12 +25,8 @@ export class ChannelTreeComponent {
       this.dataSource.data = this._channelList;
     }else {
       this.dataSource.data = this._channelList.filter(channel => this.containsChannelName(channel,value));
-      this.findChannelsToExpand(this.dataSource.data,value).forEach(c=>this.treeControl.expand(c))
+      this.dataSource.data.forEach(c=>this.treeControl.expand(c))
     }
-  }
-
-  private findChannelsToExpand(list:Channel[],search:string):Channel[] {
-    return flatten(list.map(c=>c.subChannels)).filter(channel=>this.containsChannelName(channel,search))
   }
 
   private containsChannelName(channel:Channel, search: string){
