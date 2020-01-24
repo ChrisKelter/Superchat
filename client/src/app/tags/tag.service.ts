@@ -6,12 +6,10 @@ import {
   AllAliasesForTag,
   AllOriginTags,
   AllTags,
-  combineTags,
-  CombineTags,
   createTag,
   CreateTag, getAllAliasesForTag,
   getAllTags,
-  getOriginTags
+  getOriginTags, updateTag, UpdateTag
 } from './tag.queries';
 import {Injectable} from '@angular/core';
 
@@ -55,10 +53,10 @@ export class TagService {
     }).pipe(map(res => res.data.createTag));
   }
 
-  public combineTags(origin: number, alias: number) {
-    return this.apollo.mutate<CombineTags>({
-      mutation: combineTags,
-      variables: {origin, alias}
-    }).pipe(map(res => res.data.combineTags));
+  public editTag(tag: Tag) {
+    return this.apollo.mutate<UpdateTag>({
+      mutation: updateTag,
+      variables: {tag}
+    }).pipe(map(res => res.data.updateTag));
   }
 }

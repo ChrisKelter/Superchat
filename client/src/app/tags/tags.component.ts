@@ -92,7 +92,7 @@ export class TagsComponent implements OnInit {
     const dialogRef = this.dialog.open(ManageTagDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(saveResult => {
       if (saveResult && saveResult.success) {
-        this.replaceTag(saveResult.tag);
+        this.loadTags();
         this.snackBar.open('Edited tag successfully', '', this.snackBackConfig);
       } else if (saveResult) {
         this.snackBar.open('Failed to edit tag', '', this.snackBackConfig);

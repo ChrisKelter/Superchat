@@ -59,30 +59,30 @@ public class TagService implements Serializable {
     }
 
     /**
-     * Set tag as alias of another.
-     * @param aliasId tag-id to be marked as an alias
+     * Method to update a tag.
+     * @return true or false
      */
-    @PreAuthorize("hasAuthority('ADMIN')")
-    public boolean combineTags(long originId, long aliasId) {
-        Tag origin = tagRepository.findById(originId).orElse(null);
-        Tag alias = tagRepository.findById(aliasId).orElse(null);
-        try {
-            if (origin == null || alias == null) {
-                throw new Exception("Submitted Id's were not found!");
-            }
-            if (origin.isAlias()) {
-                throw new Exception("Origin tag is already an alias!");
-            }
+    @PreAuthorize("hasAnyAuthority('ADMIN')")
+    public boolean updateTag(TagDTO tag) {
+        Tag edited = tagRepository.findById(tag.getId())
+          .orElse(tagFactory.crateDomain(tag));
 
-            alias.setAlias(true);
-            alias.setAliasOf(originId);
-            logger.info("Tag {} was set as alias of {}",alias.getId(), origin.getId());
-            tagRepository.save(alias);
-
-            return true;
-        } catch(Exception e) {
-            //TODO: Log exception
-            return false;
+        if (tag.isAlias()) {
+            try {
+                Tag origin = tagRepository.findById(tag.getAliasOf()).orElse(null);
+                if (origin.isAlias()) {
+                    throw new Exception("Origin tag is already an alias!");
+                }
+            } catch (Exception e) {
+                logger.info("Tag {} could not be set as an alias and was therefore not updated!", edited.getId());
+                return false;
+            }
         }
+
+        edited.setName(tag.getName());
+        edited.setAlias(tag.getIsAlias());
+        edited.setAliasOf(tag.getAliasOf());
+        tagRepository.save(edited);
+        return true;
     }
 }

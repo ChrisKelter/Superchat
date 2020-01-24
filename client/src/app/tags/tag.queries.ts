@@ -58,13 +58,13 @@ export const createTag = gql`
     }
 `;
 
-export interface CombineTags {
-  combineTags: boolean;
+export interface UpdateTag {
+  updateTag: boolean;
 }
 
-export const combineTags = gql`
-    mutation combineTags($origin:ID, $alias:ID){
-      combineTags(origin:$origin, alias:$alias)
+export const updateTag = gql`
+    mutation updateTag($tag:TagInput){
+      updateTag(input:$tag:)
     }
 `;
 

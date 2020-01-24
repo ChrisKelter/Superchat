@@ -41,10 +41,6 @@ export class ManageTagDialogComponent implements OnInit {
     });
 
     this.originTags = this.originTags.filter(tag => !(tag.id === this.tag.id));
-
-    if (!this.newTag) {
-      this.tagFormGroup.get('name').disable();
-    }
   }
 
   ngOnInit() {
@@ -69,11 +65,11 @@ export class ManageTagDialogComponent implements OnInit {
         }
         this.dialogRef.close(this.dialogResult);
       });
-    } else if (this.tag.isAlias) {
-      const originTagId = this.tagFormGroup.get('aliasOf').value;
-      this.tagService.combineTags(originTagId, this.data.tag.id).subscribe(res => {
+    } else {
+      this.tag.aliasOf = this.tagFormGroup.get('aliasOf').value;
+      this.tagService.editTag(this.tag).subscribe(res => {
         if (res) {
-          this.dialogResult.success = true;
+          this.dialogResult.success = res;
           this.dialogResult.tag = null;
         }
         this.dialogRef.close(this.dialogResult);
