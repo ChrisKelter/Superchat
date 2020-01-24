@@ -1,6 +1,5 @@
 import gql from 'graphql-tag';
 import {Tag} from './Tag';
-import {Channel} from "../channel/Channel";
 
 
 export interface AllTags {
@@ -12,6 +11,35 @@ export const getAllTags = gql`
     allTags{
       id
       name
+      isAlias
+    }
+  }
+`;
+
+export interface AllOriginTags {
+  allOriginTags: Tag[];
+}
+
+export const getOriginTags = gql`
+  query allOriginTags{
+    allOriginTags{
+      id
+      name
+      isAlias
+    }
+  }
+`;
+
+export interface AllAliasesForTag {
+  allAliasesForTag: Tag[];
+}
+
+export const getAllAliasesForTag = gql`
+  query allAliasesForTag($tag:TagInput){
+    allAliasesForTag(tag:$tag){
+      id
+      name
+      isAlias
     }
   }
 `;
@@ -23,8 +51,24 @@ export interface CreateTag {
 export const createTag = gql`
     mutation createTag($tag:TagInput){
         createTag(input:$tag){
-            name
+          id
+          name
+          isAlias
         }
+    }
+`;
+
+export interface UpdateTag {
+  updateTag: boolean;
+}
+
+export const updateTag = gql`
+    mutation updateTag($tag:TagInput){
+      updateTag(input:$tag){
+        id
+        name
+        isAlias
+      }
     }
 `;
 

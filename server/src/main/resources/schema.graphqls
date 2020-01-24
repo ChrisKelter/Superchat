@@ -9,6 +9,8 @@ type Query {
     allDepartments: [Department]
     sendTestMail: Boolean
     allTags: [Tag]
+    allOriginTags: [Tag]
+    allAliasesForTag(tag: TagInput): [Tag]
     allMessagesFromChannel(id:ID):[Message]
     allLogs: [Log]
     invitations: [Channel]
@@ -40,6 +42,7 @@ type Mutation {
     resetPassword(password: String, token: String): Boolean
     updatePassword(oldPassword: String, newPassword: String): Boolean
     createTag(input:TagInput):Tag
+    updateTag(input:TagInput):Tag
     updateMessage(input:MessageInput):Message
     deleteMessage(id:ID):Boolean
     updateSystemSettings(input:SystemSettingsInput):SystemSettings
@@ -82,11 +85,14 @@ input MessageInput {
 type Tag{
     id: ID
     name: String
+    isAlias: Boolean
 }
 
 input TagInput {
     id: ID
     name: String
+    isAlias: Boolean
+    aliasOf: Int
 }
 
 input ChannelInput {

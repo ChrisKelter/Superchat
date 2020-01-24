@@ -2,9 +2,16 @@ import {Apollo} from 'apollo-angular';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {Tag} from './Tag';
-import {AllTags, createTag, CreateTag, getAllTags} from './tag.queries';
+import {
+  AllAliasesForTag,
+  AllOriginTags,
+  AllTags,
+  createTag,
+  CreateTag, getAllAliasesForTag,
+  getAllTags,
+  getOriginTags, updateTag, UpdateTag
+} from './tag.queries';
 import {Injectable} from '@angular/core';
-import {Message} from "../channel/Channel";
 
 
 @Injectable({
@@ -21,10 +28,35 @@ export class TagService {
       map(result => result.data.allTags)
     );
   }
+
+  public getAllOrigin(): Observable<Tag[]> {
+    return this.apollo.query<AllOriginTags>({
+      query: getOriginTags
+    }).pipe(
+      map(result => result.data.allOriginTags)
+    );
+  }
+
+  public getAllAliasesForTag(tag: Tag): Observable<Tag[]> {
+    return this.apollo.query<AllAliasesForTag>({
+      query: getAllAliasesForTag,
+      variables: {tag}
+    }).pipe(
+      map(result => result.data.allAliasesForTag)
+    );
+  }
+
   public addTag(tag: Tag) {
     return this.apollo.mutate<CreateTag>({
       mutation: createTag,
       variables: {tag}
     }).pipe(map(res => res.data.createTag));
+  }
+
+  public editTag(tag: Tag) {
+    return this.apollo.mutate<UpdateTag>({
+      mutation: updateTag,
+      variables: {tag}
+    }).pipe(map(res => res.data.updateTag));
   }
 }

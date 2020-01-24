@@ -32,8 +32,12 @@ insert into log (id, event, create_date, log_message, username) values (-2, 'LOG
 insert into log (id, event, create_date, log_message, username) values (-3, 'LOGIN', '2020-01-01 00:00:30', 'logged in', 'user2');
 
 -- test tags
-insert into tag (id, name) values (-1, '#test')
-insert into tag (id, name) values (-2, '#purchasing')
+insert into tag (id, name, is_alias, alias_of) values (-1, '#test', false, 0)
+insert into tag (id, name, is_alias, alias_of) values (-2, '#purchasing', false, 0)
+insert into tag (id, name, is_alias, alias_of) values (-3, '#test1', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-4, '#test2', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-5, '#test3', true, -1)
+insert into tag (id, name, is_alias, alias_of) values (-6, '#test4', true, -1)
 
 -- systemSettings
 insert into system_settings(id, max_upload_size) values (1, 100000);

@@ -1,24 +1,38 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import javax.persistence.*;
 
-
+/**
+ * Entity representing a Tag.
+ *
+ * @author ..., Lukas Dötlinger
+ */
 @Entity
-public class Tag {
+class Tag {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    @GeneratedValue
+    private long id;
 
     private String name;
 
-    public Long getId() {
+    @Column(nullable = false)
+    private boolean isAlias;
+
+    @Column(nullable = true)
+    private long aliasOf;
+
+
+    public Tag() {
+        this.isAlias = false;
+        this.aliasOf = 0;
+    }
+
+    public long getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(long id) {
         this.id = id;
     }
 
@@ -28,5 +42,21 @@ public class Tag {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public boolean isAlias() {
+        return isAlias;
+    }
+
+    public void setAlias(boolean alias) {
+        isAlias = alias;
+    }
+
+    public long getAliasOf() {
+        return aliasOf;
+    }
+
+    public void setAliasOf(long aliasOf) {
+        this.aliasOf = aliasOf;
     }
 }
