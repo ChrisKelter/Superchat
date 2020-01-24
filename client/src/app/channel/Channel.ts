@@ -11,15 +11,8 @@ export class Channel {
   isPublic: boolean;
   isBlocked: boolean;
   messages: string[];
-  subChannels: SubChannel[];
+  subChannels: Channel[];
 }
-
-export class SubChannel {
-  id: number;
-  name: string;
-  creator: User;
-}
-
 export class Message {
   id: number;
   text: string;
