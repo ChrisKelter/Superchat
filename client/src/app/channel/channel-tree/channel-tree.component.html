@@ -11,14 +11,14 @@
       </button>
       {{channel.name}}
       <span class="fill-remaining-space"></span>
-      <button mat-icon-button (click)="navigateToChannel(channel)">
+      <button mat-icon-button *ngIf="navigateToChannel" (click)="navigateToChannel(channel)">
         <mat-icon>open_in_new</mat-icon>
       </button>
       <button mat-icon-button>
-        <mat-icon (click)="openEdit(channel)">edit</mat-icon>
+        <mat-icon *ngIf="openEdit" (click)="openEdit(channel)">edit</mat-icon>
       </button>
       <button mat-icon-button>
-        <mat-icon (click)="doDelete(channel)">delete_forever</mat-icon>
+        <mat-icon *ngIf="doDelete" (click)="doDelete(channel)">delete_forever</mat-icon>
       </button>
     </li>
   </mat-tree-node>
@@ -41,14 +41,14 @@
         </button>
         {{channel.name}}
         <span class="fill-remaining-space"></span>
-        <button mat-icon-button (click)="navigateToChannel(channel)">
+        <button mat-icon-button *ngIf="navigateToChannel" (click)="navigateToChannel(channel)">
           <mat-icon>open_in_new</mat-icon>
         </button>
         <button mat-icon-button>
-          <mat-icon (click)="openEdit(channel)">edit</mat-icon>
+          <mat-icon *ngIf="openEdit" (click)="openEdit(channel)">edit</mat-icon>
         </button>
         <button mat-icon-button>
-          <mat-icon (click)="doDelete(channel)">delete_forever</mat-icon>
+          <mat-icon *ngIf="doDelete" (click)="doDelete(channel)">delete_forever</mat-icon>
         </button>
       </div>
       <ul [class.example-tree-invisible]="!treeControl.isExpanded(channel)">

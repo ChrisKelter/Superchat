@@ -23,9 +23,10 @@ export class ChannelTreeComponent {
     value = value.trim();
     if(value.length==0){
       this.dataSource.data = this._channelList;
+      this.treeControl.collapseAll();
     }else {
       this.dataSource.data = this._channelList.filter(channel => this.containsChannelName(channel,value));
-      this.dataSource.data.forEach(c=>this.treeControl.expand(c))
+      this.dataSource.data.forEach(c=>this.treeControl.expandDescendants(c))
     }
   }
 
