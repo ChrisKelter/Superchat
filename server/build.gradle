@@ -86,11 +86,11 @@ clover {
 		filter = 'main,getters,setters'
 
 		columns {
-			coveredMethods format: 'longbar', min: '65'
+			totalPercentageCovered format: 'longbar'
 			filteredElements format: '%'
 			avgMethodComplexity format: 'raw', scope: 'class'
 			lineCount format: 'raw'
-			totalPercentageCovered format: '%'
+			coveredMethods format: '%', min: '65'
 		}
 	}
 }
