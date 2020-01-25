@@ -1,22 +1,20 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
 import io.reactivex.Flowable;
-import org.jetbrains.annotations.NotNull;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
 import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
-import javax.servlet.http.Part;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
+import javax.servlet.http.Part;
 import java.io.IOException;
 import java.io.Serializable;
 import java.util.*;
@@ -47,9 +45,21 @@ public class MessageService implements Serializable {
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Message> originalOptional = messageRepository.findById(id);
 
+        if(!originalOptional.isPresent()){
+            logger.info("'{}' tried to delete already deleted message with id '{}'", currentUser.getUsername(), id);
+            return false;
+        }
         Message toDelete = originalOptional.get();
         if (!(toDelete.isCreator(currentUser))) {
             logger.info("'{}' tried to delete message with id '{}' but is not creator of message", currentUser.getUsername(), id);
+            return false;
+        }
+
+        Channel channel = channelRepository.findById(toDelete.getChannel().getId()).orElse(null);
+
+        // if the current user is no member or moderator of the channel
+        if(channel==null || channel.getIsBlocked()){
+            logger.info("'{}' tried to delete message with id '{}' in blocked or deleted channel {} ", currentUser.getUsername(), id, toDelete.getChannel().id);
             return false;
         }
 
@@ -74,7 +84,7 @@ public class MessageService implements Serializable {
         Channel channel = channelRepository.findById(channel_id).orElse(null);
 
         // if the current user is no member or moderator of the channel
-        if(!(channel.isMember(creator) || channel.isModerator(creator))){
+        if(!(channel.isMember(creator) || channel.isModerator(creator) || channel.getIsBlocked())){
             return null;
         }
 
@@ -174,6 +184,10 @@ public class MessageService implements Serializable {
     public MessageDTO update(MessageDTO updated) {
 
         MessagingUser currentUser = AuthUtil.currentUser();
+        Optional<Channel> channel = channelRepository.findById(updated.getChannel().getId());
+        if(!channel.isPresent() || channel.get().getIsBlocked()){
+            logger.error("'{}' tried to update message with id '{}' in blocked or deleted channel {}", currentUser, updated.getId(), updated.getChannel().getId());
+        }
         Optional<Message> originalOptional = messageRepository.findById(updated.getId());
         try {
             Message original = originalOptional.get();
