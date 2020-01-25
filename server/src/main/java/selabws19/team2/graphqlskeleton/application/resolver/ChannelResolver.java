@@ -83,6 +83,16 @@ public class ChannelResolver implements GraphQLQueryResolver, GraphQLMutationRes
         }
     }
 
+    public Publisher<Boolean> channelSubscription() {
+        try {
+            return channelService.channelSubscription();
+        }catch (AuthenticationException e){
+            return null;
+        }
+    }
+
+
+
     public ChannelDTO joinChannel(int channelId) {
         return channelService.join(channelId);
     }

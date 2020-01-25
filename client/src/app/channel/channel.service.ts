@@ -9,12 +9,19 @@ import {
   addSubChannel,
   AddSubChannel,
   AllChannels,
+  AllMessagesFromChannel,
+  AllTags,
   ChannelById,
+  ChannelSubscription,
+  channelSubscription,
   CreateChannel,
   createChannel,
+  createMessageForChannel,
   DeleteChannel,
   deleteChannel,
   getAllChannels,
+  getAllMessagesFromChannel,
+  getAllTags,
   getChannelById,
   Invitation,
   invitations,
@@ -24,6 +31,9 @@ import {
   inviteUsers,
   JoinChannel,
   joinMutation,
+  MessageForChannel,
+  MessageSubscription,
+  messageSubscription,
   RemoveInvitation,
   removeInvitation,
   removeModerators,
@@ -33,15 +43,7 @@ import {
   unInviteUsers,
   UnInviteUsers,
   updateChannel,
-  UpdateChannel,
-  AllMessagesFromChannel,
-  getAllMessagesFromChannel,
-  MessageForChannel,
-  createMessageForChannel,
-  MessageSubscription,
-  messageSubscription,
-  AllTags,
-  getAllTags
+  UpdateChannel
 } from './channel.queries';
 import {User} from '../data/user/user';
 
@@ -179,6 +181,14 @@ export class ChannelService {
       query: invitationSubscription,
     }).pipe(map(result => {
       return result.data.invitationSubscription;
+    }));
+  }
+
+  public getChannelSubscription() {
+    return this.apollo.subscribe<ChannelSubscription>({
+      query: channelSubscription,
+    }).pipe(map(result => {
+      return result.data.channelSubscription;
     }));
   }
 

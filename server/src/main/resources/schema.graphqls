@@ -50,6 +50,7 @@ type Mutation {
 
 type Subscription{
     invitationSubscription: [Channel]
+    channelSubscription: Boolean
     messages(id:ID): [Message]
 }
 

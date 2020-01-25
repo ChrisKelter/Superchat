@@ -84,7 +84,7 @@ public class MessageService implements Serializable {
         Channel channel = channelRepository.findById(channel_id).orElse(null);
 
         // if the current user is no member or moderator of the channel
-        if(!(channel.isMember(creator) || channel.isModerator(creator) || channel.getIsBlocked())){
+        if(channel==null || !(channel.isMember(creator) || channel.isModerator(creator) || channel.getIsBlocked())){
             return null;
         }
 

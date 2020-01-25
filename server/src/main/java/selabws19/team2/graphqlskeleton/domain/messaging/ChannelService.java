@@ -14,6 +14,7 @@ import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.io.Serializable;
 import java.util.Collections;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -32,16 +33,18 @@ public class ChannelService implements Serializable {
     private final ChannelFactory channelFactory;
     private final UserFactory userFactory;
     private final InvitationListener invitationListener;
+    private final ChannelListener channelListener;
     private final LogService logService;
 
 
     public ChannelService(ChannelFactory channelFactory, ChannelRepository repository, UserFactory userFactory, InvitationListener invitationListener,
-                          LogService logService) {
+                          LogService logService, ChannelListener channelListener) {
         this.channelFactory = channelFactory;
         this.repository = repository;
         this.userFactory = userFactory;
         this.invitationListener = invitationListener;
         this.logService = logService;
+        this.channelListener = channelListener;
     }
 
     /**
@@ -143,6 +146,7 @@ public class ChannelService implements Serializable {
             channel.addUser(creator);
             channel.addModerators(Collections.singleton(creator));
             Channel savedChannel = repository.save(channel);
+            channelListener.onChannelUpdate(savedChannel);
             logger.info("New channel '{}' created by '{}'", channel.getName(), creator.getUsername());
             return channelFactory.createDTO(savedChannel);
         } catch (AccessDeniedException e) {
@@ -181,6 +185,7 @@ public class ChannelService implements Serializable {
             original.setIsPublic(updated.getIsPublic());
             original.setIsBlocked(updated.getIsBlocked());
             Channel saved = repository.save(original);
+            channelListener.onChannelUpdate(saved);
             logger.info("Channel '{}' updated by '{}'", saved.getName(), currentUser.getUsername());
             return channelFactory.createDTO(saved);
         } catch (AccessDeniedException e) {
@@ -210,6 +215,7 @@ public class ChannelService implements Serializable {
         }
         try {
             repository.delete(toDelete);
+            channelListener.onChannelUpdate(toDelete);
             logger.info("Channel '{}' was deleted by '{}'", id, currentUser.getUsername());
             logService.log(currentUser.getUsername(), LogEvent.CHANNEL_DELETE, "deleted channel "+id);
             invitationListener.onInvitationUpdate(currentUser);
@@ -244,6 +250,7 @@ public class ChannelService implements Serializable {
         }
         Channel joined = repository.save(channel);
         invitationListener.onInvitationUpdate(currentUser);
+        channelListener.onChannelUpdate(joined);
         logger.info("'{}' joined channel with id '{}'", currentUser.getUsername(), joined.getId());
         return channelFactory.createDTO(joined);
     }
@@ -261,6 +268,18 @@ public class ChannelService implements Serializable {
                     logger.info(currentUser.getUsername() + " has " + invitations.size() + " invitations");
                     return invitations;
                 }).startWith(invitations(currentUser));
+    }
+
+    /**
+     * Gets the set of all channels a user may access
+     * updates everytime the invitation status of that user to a channel changes
+     */
+    @PreAuthorize("isAuthenticated()")
+    public Publisher<Boolean> channelSubscription() {
+        MessagingUser currentUser = AuthUtil.currentUser();
+        logger.info("{} subscribed to channel updates", currentUser.getUsername());
+        return channelListener.getChannelUpdates()
+                .map(Objects::nonNull).startWith(true);
     }
 
     private Set<ChannelDTO> invitations(MessagingUser user) {
@@ -500,6 +519,7 @@ public class ChannelService implements Serializable {
         subChannel.setUsers(channel.getUsers());
         subChannel.setModerators(channel.getModerators());
         channel.add(subChannel);
+        channelListener.onChannelUpdate(subChannel);
         return channelFactory.createDTO(repository.save(channel));
     }
 

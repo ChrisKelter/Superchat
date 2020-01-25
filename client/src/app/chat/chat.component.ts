@@ -265,7 +265,7 @@ export class ChatComponent implements OnInit, OnChanges {
 
   private selectChannel() {
     this.activatedRoute.params.subscribe(params =>
-    this.selectedChannel = this.dataSource.data.find(c => c.id == params.id));
+   this.onSelect(this.dataSource.data.find(c => c.id == params.id)));
   }
 }
 
