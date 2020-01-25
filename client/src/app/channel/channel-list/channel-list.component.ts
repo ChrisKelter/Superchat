@@ -18,7 +18,7 @@ import {Router} from '@angular/router';
 export class ChannelListComponent implements OnInit {
   channelList: Channel[];
 
-  search:String="";
+  search: String = "";
 
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
   @ViewChild(MatSort, {static: true}) sort: MatSort;
@@ -32,14 +32,19 @@ export class ChannelListComponent implements OnInit {
 
   ngOnInit() {
     this.loadChannels();
-
+    this.subscribeToChannelupdates();
   }
 
-
   private loadChannels() {
-    this.channelService.getAll().subscribe(channels => {
-       this.channelList = channels;
+    this.channelService.getAll().subscribe(refreshedChannels => {
+      this.channelList = refreshedChannels
     });
+  }
+
+  private subscribeToChannelupdates() {
+    this.channelService.getChannelSubscription().subscribe(() => {
+      this.loadChannels()
+    })
   }
 
   openAddChannel() {
@@ -74,7 +79,6 @@ export class ChannelListComponent implements OnInit {
         this.channelService.delete(channel.id).subscribe(deleted => {
           if (deleted) {
             console.log('Deleted successfully');
-            this.loadChannels();
           } else {
             console.log('Could not delete');
           }

@@ -179,6 +179,15 @@ export const invitationSubscription = gql`
     }
   }`;
 
+export interface ChannelSubscription {
+  channelSubscription: boolean;
+}
+
+export const channelSubscription = gql`
+  subscription channelSubscription{
+    channelSubscription
+  }`;
+
 export interface MessageSubscription {
   messages: [Message];
 }

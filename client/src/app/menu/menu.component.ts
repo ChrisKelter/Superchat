@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
 import {Observable} from 'rxjs';
 import {map, shareReplay} from 'rxjs/operators';
@@ -9,7 +9,6 @@ import {Router} from '@angular/router';
 import {DEFAULT_PROFILE_IMG, SERVER_URL} from '../app.config';
 import {ChannelService} from "../channel/channel.service";
 import {Channel} from "../channel/Channel";
-import {MatSidenav} from "@angular/material/sidenav";
 
 @Component({
   selector: 'app-menu',
@@ -51,6 +50,7 @@ export class MenuComponent implements OnInit, OnDestroy {
     this.loadCurrentUser();
     this.subscribeToInvitationCount();
     this.loadChannels();
+    this.subscribeToChannelupdates()
   }
 
   ngOnDestroy(): void {
@@ -94,9 +94,16 @@ export class MenuComponent implements OnInit, OnDestroy {
   }
 
   private loadChannels() {
-    this.channelService.getAll().subscribe(value => this.channelList = value)
+    this.channelService.getAll().subscribe(refreshedChannels => {
+      this.channelList = refreshedChannels
+    });
   }
 
+  private subscribeToChannelupdates() {
+    this.channelService.getChannelSubscription().subscribe(() => {
+      this.loadChannels()
+    })
+  }
   startChat = (channel: Channel): void => {
     this.router.navigate(['chat', channel.id]);
   };
