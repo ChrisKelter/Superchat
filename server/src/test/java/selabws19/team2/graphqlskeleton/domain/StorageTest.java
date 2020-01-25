@@ -27,7 +27,7 @@ public class StorageTest {
     @Test
     public void deleteFileFailed() {
         Assertions.assertThrows(IOException.class, () -> {
-            storageService.delete("fileDoesNotExists.txt");
+            storageService.delete("fileDoesNotExists0.txt");
         });
     }
 
@@ -38,13 +38,6 @@ public class StorageTest {
         Assertions.assertDoesNotThrow(() -> {
             storageService.delete("test.txt");
         });
-    }
-
-    @Test
-    @DirtiesContext
-    public void loadFileFailed() {
-        Path file = storageService.load("fileDoesNotExists.txt");
-        Assert.assertNull("the loaded file should be null", file);
     }
 
     @Test

@@ -25,7 +25,7 @@ public class JWTTokenUtil implements Serializable {
     private String secret;
 
     @Value("${jwt.accesstoken.validity}")
-    private int jwtValidity;
+    private long jwtValidity;
 
     /**
      * Retrieve username from JWT
