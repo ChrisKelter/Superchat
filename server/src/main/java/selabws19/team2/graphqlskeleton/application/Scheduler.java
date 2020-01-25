@@ -9,6 +9,8 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.email.Email;
 import selabws19.team2.graphqlskeleton.domain.email.EmailService;
+import selabws19.team2.graphqlskeleton.domain.messaging.ChannelService;
+import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.MessageService;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
@@ -29,11 +31,13 @@ public class Scheduler {
     private final UserService userService;
     private final MessageService messageService;
     private final EmailService emailService;
+    private final ChannelService channelService;
 
-    public Scheduler(UserService userService, MessageService messageService, EmailService emailService) {
+    public Scheduler(UserService userService, MessageService messageService, EmailService emailService, ChannelService channelService) {
         this.userService = userService;
         this.messageService = messageService;
         this.emailService = emailService;
+        this.channelService = channelService;
     }
 
     /**
@@ -70,11 +74,13 @@ public class Scheduler {
      */
     private void sendMail(UserDTO user) {
         Set<MessageDTO> unreadMessages = messageService.getAllUnreadMessagesFromUser(user);
-        if (unreadMessages.size() > 0) {
+        Set<ChannelDTO> invitations = channelService.invitationsByUser(user);
+
+        if (unreadMessages.size() > 0 || invitations.size() > 0) {
             Email email = new Email();
             email.setAddressTo(user.getEmail());
             email.setSubject(user.getEmailProperty() + " Reminder");
-            email.setContent(generateUnreadMessagesMail(user, unreadMessages.size()));
+            email.setContent(generateUnreadMessagesMail(user, unreadMessages.size(), invitations.size()));
 
             try {
                 emailService.send(email);
@@ -88,12 +94,14 @@ public class Scheduler {
      * Generates the email message
      * @param userDTO the email will be send to
      * @param numberOfUnreadMessages number of unread messages
+     * @param numberOfInvitations number of invitations
      * @return email text
      */
-    private String generateUnreadMessagesMail(UserDTO userDTO, long numberOfUnreadMessages) {
+    private String generateUnreadMessagesMail(UserDTO userDTO, long numberOfUnreadMessages, long numberOfInvitations) {
         return "Dear Mrs./Mr. " + userDTO.getFirstName() + " " + userDTO.getLastName() + "!<br><br>" +
                 "We want to inform you that you have<br><br>" +
-                "<b>" + numberOfUnreadMessages + " unread</b> messages<br><br>"+
+                "<b>" + numberOfUnreadMessages + " unread</b> messages<br>"+
+                "<b>" + numberOfInvitations + "unresponsed</b> invitations<br><br>"+
                 "Kind regards.<br><br>Please do not answer to this email, it has been created automatically.";
     }
 

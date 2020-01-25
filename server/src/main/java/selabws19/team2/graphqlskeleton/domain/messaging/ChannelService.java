@@ -6,9 +6,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
+import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
 import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
+import selabws19.team2.graphqlskeleton.domain.user.User;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.io.Serializable;
@@ -52,6 +54,12 @@ public class ChannelService implements Serializable {
     public Set<ChannelDTO> invitations() {
         MessagingUser user = AuthUtil.currentUser();
         logger.info("Getting invitations of {}", user.getUsername());
+        return channelFactory.createDTOSet(repository.findInvitationsByInvitedContains(user));
+    }
+
+    @PreAuthorize("isFullyAuthenticated()")
+    public Set<ChannelDTO> invitationsByUser(UserDTO userDTO) {
+        MessagingUser user = ModelFactory.create(userDTO, MessagingUser.class);
         return channelFactory.createDTOSet(repository.findInvitationsByInvitedContains(user));
     }
 
