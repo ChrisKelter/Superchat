@@ -29,10 +29,14 @@ Alternatively, you can also start an *Angular* development server with `gradle c
 
 ## Test Coverage
 
+### Backend
 Use `gradle cloverGenerateReport` to generate a coverage report, which can be found at `./server/build/reports/clover/html/index.html`.
 
 Target coverage is set to 65%, therefore the gradle task might fail, while a report will still be created.
 
+### Frontend
+
+Run `ng testCoverage` in the `./client/` folder to test the frontend. A coverage report will be generated at `./client/coverage/graphql-skeleton/src/index.html`
 # Docker
 
 To run the application with Docker, use the following commands. Note that the image has to be built first.
@@ -61,7 +65,8 @@ To run the application with Vagrant, *VirtualBox* has to be installed on the sys
 - **Schnittstelle zwischen Client und Server**: GraphQL
 - **Rollen- und Rechteverwaltung**: Spring Security mit JWT
 - **UI**: Angular
-- **Tests**: Karma
+- **Frontend Tests**: Karma
+- **Backend Tests**: JUnit
 - **Dokumentation**: JavaDoc
 - **Deployment**: Docker
 
