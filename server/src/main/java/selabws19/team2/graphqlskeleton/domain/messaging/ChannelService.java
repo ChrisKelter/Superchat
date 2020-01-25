@@ -10,7 +10,6 @@ import selabws19.team2.graphqlskeleton.domain.ModelFactory;
 import selabws19.team2.graphqlskeleton.domain.log.LogEvent;
 import selabws19.team2.graphqlskeleton.domain.log.LogService;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
-import selabws19.team2.graphqlskeleton.domain.user.User;
 import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
 
 import java.io.Serializable;
@@ -351,6 +350,11 @@ public class ChannelService implements Serializable {
         }
     }
 
+    /**
+     * Removes own invitation from a given channel
+     * @param id
+     * @return
+     */
     public boolean removeInvitation(int id) {
         MessagingUser currentUser = AuthUtil.currentUser();
         Optional<Channel> optional = repository.findById(id);

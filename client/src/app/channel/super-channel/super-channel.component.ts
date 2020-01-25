@@ -59,7 +59,7 @@ export class SuperChannelComponent implements OnInit {
   }
 
   addModerator() {
-    this.dialogConfig.data = {currentUsers: this.channel.moderators, potentialUsers: this.channel.users};
+    this.dialogConfig.data = {currentUsers: this.channel.moderators};
     const dialogRef: MatDialogRef<UserAddDialogComponent, User[]> = this.dialog.open(UserAddDialogComponent, this.dialogConfig);
     dialogRef.afterClosed().subscribe(dialogResult => {
       if (dialogResult && dialogResult.length > 0) {
