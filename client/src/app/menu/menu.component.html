@@ -7,7 +7,7 @@
       <div class="menu-avatar" *ngIf="avatar" mat-card-avatar
            [ngStyle]="{backgroundImage:'url(' + avatar  + ')'}"></div>
       <mat-accordion>
-        <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel [expanded]=false>
           <mat-expansion-panel-header>
             <mat-panel-title>
               <b>{{currentUser.firstName + ' ' + currentUser.lastName}}</b>
@@ -18,7 +18,6 @@
             <a mat-list-item [routerLink]="'/channels'">Channels</a>
             <a mat-list-item [routerLink]="'/manage-user'" *ngIf="authService.isAdmin()">Manage Users</a>
             <a mat-list-item [routerLink]="'/system-log'" *ngIf="authService.isAdmin()">System Log</a>
-            <a mat-list-item [routerLink]="'/chat'">Chat</a>
             <a mat-list-item [routerLink]="'/tags'">Tags</a>
             <a mat-list-item (click)="doLogout()">Logout</a>
           </mat-nav-list>
@@ -26,11 +25,12 @@
       </mat-accordion>
       <mat-divider></mat-divider>
     </mat-card>
-    <mat-nav-list>
-      <a mat-list-item href="#">Link 1</a>
-      <a mat-list-item href="#">Link 2</a>
-      <a mat-list-item href="#">Link 3</a>
-    </mat-nav-list>
+    <mat-form-field class="search-input">
+      <mat-icon matSuffix>search</mat-icon>
+      <mat-label>Search for channels</mat-label>
+      <input matInput [(ngModel)]="search" placeholder="Search for channels">
+    </mat-form-field>
+    <app-channel-tree [search]="search" [channelList]="channelList" [navigateToChannel]="startChat"></app-channel-tree>
   </mat-sidenav>
   <mat-sidenav-content>
     <mat-toolbar color="primary">

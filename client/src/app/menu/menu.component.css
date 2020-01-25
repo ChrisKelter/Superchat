@@ -45,3 +45,8 @@
 .notification {
   margin-right: 15px;
 }
+
+.search-input {
+   width: 90%;
+  margin-left: 20px;
+ }
