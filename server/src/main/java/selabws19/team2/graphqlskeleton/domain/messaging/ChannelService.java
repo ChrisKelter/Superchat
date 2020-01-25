@@ -49,7 +49,7 @@ public class ChannelService implements Serializable {
      *
      * @return Set of invited channels
      */
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("isFullyAuthenticated()")
     public Set<ChannelDTO> invitations() {
         MessagingUser user = AuthUtil.currentUser();
         logger.info("Getting invitations of {}", user.getUsername());
