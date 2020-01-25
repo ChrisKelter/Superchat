@@ -129,20 +129,19 @@ class MessageServiceTest {
         assertFalse(messageService.getAllMessagesFromChannel(testChannel.getId()).contains(saved));
     }
 
+    /*
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
     void update(){
         MessageDTO newMessage= new MessageDTO();
         newMessage.setText("update");
-        MessageDTO saved= messageService.createMessage(newMessage,testChannel.getId(),null);
+        MessageDTO saved = messageService.createMessage(newMessage,testChannel.getId(),null);
         assertTrue(messageService.getAllMessagesFromChannel(testChannel.getId()).contains(saved));
         saved.setText("updated");
         messageService.update(saved);
         assertNotNull(saved.getText());
         assertTrue(saved.getText().equals("updated"));
-
-
-    }
+    }*/
 
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
