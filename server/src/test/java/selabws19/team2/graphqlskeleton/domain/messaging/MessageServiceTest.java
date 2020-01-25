@@ -1,8 +1,5 @@
 package selabws19.team2.graphqlskeleton.domain.messaging;
 
-import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.Before;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
@@ -11,17 +8,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.event.annotation.BeforeTestMethod;
 import org.springframework.test.context.junit4.SpringRunner;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.ChannelDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.MessageDTO;
 import selabws19.team2.graphqlskeleton.domain.messaging.DTO.TagDTO;
-import selabws19.team2.graphqlskeleton.domain.user.UserDTO;
-import selabws19.team2.graphqlskeleton.domain.user.UserService;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @RunWith(SpringRunner.class)
 @DirtiesContext

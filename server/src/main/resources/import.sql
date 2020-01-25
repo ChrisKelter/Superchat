@@ -12,17 +12,27 @@ insert into user (username,enabled,first_name,last_name,password) values ('Cadma
 insert into user (username,enabled,first_name,last_name,password) values ('HiramIrwin','true','Hiram','Irwin','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('KieranCarrillo','true','Kieran','Carrillo','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('MalcolmClements','true','Malcolm','Clements','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('MadesonWarren','true','Madeson','Warren','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('NeveCantrell','true','Neve','Cantrell','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('UrsaMartinez','true','Ursa','Martinez','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('BriannaBurks','true','Brianna','Burks','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('JinGiles','true','Jin','Giles','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('ColinMerritt','true','Colin','Merritt','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S'),('FritzTyson','true','Fritz','Tyson','$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S');
 insert into user_user_role select username, 'USER' from user;
 
-
 -- insert users
-insert into user (username, password, first_name, last_name, enabled, email, email_property) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1, 'test@kelter.at', 'WEEKLY');
+insert into user (username, password, first_name, last_name, enabled, email, email_property, department_id, office, phone, update_date, create_date) values ('admin', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Admin', 'Istrator', 1, 'admin@kelter.at', 'WEEKLY', -1, '3N04', '+33 44 55 655', now(), now());
 insert into user_user_role values ('admin', 'ADMIN');
 insert into user_user_role values ('admin', 'CHANNEL_EDITOR');
 insert into user_user_role values ('admin', 'USER');
-insert into user (username, password, first_name, last_name, enabled) values ('user1', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Max', 'Mustermann', 1);
+insert into user (username, password, first_name, last_name, enabled, email, email_property, department_id, office, phone, update_date, create_date) values ('user1', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Max', 'Mustermann', 1, 'user1@kelter.at', 'DAILY', -2, '3M04', '+33 44 55 656', now(), now());
 insert into user_user_role values ('user1', 'CHANNEL_EDITOR');
 insert into user_user_role values ('user1', 'USER');
-insert into user (username, password, first_name, last_name, enabled) values ('user2', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Susi', 'Kaufgern', 1);
+insert into user (username, password, first_name, last_name, enabled, email, email_property, department_id, office, phone, update_date, create_date) values ('user2', '$2a$10$UAX93rcb0ux.UfkSUL8wOOKqIxzzV/oWRriGUT/tiwMjyFnRB4y3S', 'Susi', 'Kaufgern', 1, 'user2@kelter.at', 'NEVER', -3, '3S04', '+33 44 55 657', now(), now());
 insert into user_user_role values ('user2', 'USER');
+
+-- insert disabled user for tests
+insert into user (username, password, enabled) VALUES ('disabled_user', 'passwd', false)
+
+-- insert all users to auth_user table
+insert into auth_user select username from user
+
+-- insert test data for password rest and refresh_token
+insert into password_reset (user_username, token, expire_date) VALUES ('admin', 'testToken', '2022-12-30T00:38:54.840')
+insert into refresh_token (token, user_username, expire_date) VALUES ('testRefreshToken', 'user2', '2022-12-30T00:38:54.840')
+insert into refresh_token (token, user_username, expire_date) VALUES ('testRefreshTokenExpired', 'user1', '2012-12-30T00:38:54.840')
 
 -- insert test logs
 insert into log (id, event, create_date, log_message, username) values (-1, 'LOGIN', '2020-01-01 00:00:10', 'logged in', 'admin');
@@ -43,4 +53,8 @@ insert into system_settings_supported_file_types(system_settings_id, supported_f
 insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.png');
 insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.pdf');
 insert into system_settings_chosen_file_types(system_settings_id, chosen_file_types) values (1, '.jpg');
+
+
+
+
 

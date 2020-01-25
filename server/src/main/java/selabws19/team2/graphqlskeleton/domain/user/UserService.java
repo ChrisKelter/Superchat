@@ -56,7 +56,6 @@ public class UserService {
      * Loads {@link UserDTO} identified by its username
      * @param username of {@link UserDTO} to load
      * @return {@link UserDTO}
-     * TODO: Load users through UserUtil. Currently not working because of ChannelDTO bug. See issue #25.
      */
     public UserDTO load(String username) {
         User user = userRepository.findFirstByUsername(username);
@@ -215,7 +214,7 @@ public class UserService {
     /**
      * Updates the password of a {@link User} identified by the username
      * @param username of {@link User}
-     * @param password new password
+     * @param password raw new password (this method will encode the password)
      * @return true if replacement was successful
      */
     public boolean updatePassword(String username, String password) {
@@ -248,18 +247,30 @@ public class UserService {
         }
     }
 
+    /**
+     * Loads all users with the {@link EmailProperty#DAILY}
+     * @return List of {@link UserDTO}
+     */
     public List<UserDTO> loadAllUsersEmailDaily() {
         return loadAll().stream()
                 .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.DAILY))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Loads all users with the {@link EmailProperty#WEEKLY}
+     * @return List of {@link UserDTO}
+     */
     public List<UserDTO> loadAllUsersEmailWeekly() {
         return loadAll().stream()
                 .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.WEEKLY))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Loads all users with the {@link EmailProperty#MONTHLY}
+     * @return List of {@link UserDTO}
+     */
     public List<UserDTO> loadAllUsersEmailMonthly() {
         return loadAll().stream()
                 .filter(p -> p.getEmailProperty()!= null && p.getEmailProperty().equals(EmailProperty.MONTHLY))

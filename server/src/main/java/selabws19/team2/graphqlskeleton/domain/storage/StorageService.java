@@ -45,7 +45,7 @@ public class StorageService {
      * Stores a new file in {@link StorageService#rootLocation} and returns stored name
      * @param part is file to store
      * @return String
-     * @throws IOException
+     * @throws IOException something is wrong
      */
     public String store(Part part) throws IOException {
         String filename = FilenameUtils.getBaseName(part.getSubmittedFileName());
@@ -84,7 +84,7 @@ public class StorageService {
     /**
      * Deletes file from {@link StorageService#rootLocation}
      * @param filename of file to delete
-     * @throws IOException
+     * @throws IOException something is wrong
      */
     public void delete(String filename) throws IOException {
         Files.delete(rootLocation.resolve(filename));
