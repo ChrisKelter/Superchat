@@ -12,6 +12,11 @@ import selabws19.team2.graphqlskeleton.domain.user.UserService;
 import javax.servlet.http.Part;
 import java.util.List;
 
+/**
+ * Resolver to catch all mutations and queries form the schema especially of user operations and execute them
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component
 public class UserResolver  implements GraphQLQueryResolver, GraphQLMutationResolver {
     private final UserService userService;

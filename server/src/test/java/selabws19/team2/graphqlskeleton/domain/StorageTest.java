@@ -7,9 +7,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.Resource;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit4.SpringRunner;
 import selabws19.team2.graphqlskeleton.config.PartTestImpl;
+import selabws19.team2.graphqlskeleton.domain.storage.FileNotFoundException;
 import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 
 import java.io.IOException;
@@ -45,6 +47,7 @@ public class StorageTest {
     public void loadFile() {
         Assertions.assertDoesNotThrow(this::saveFileWithoutService);
         Path file = storageService.load("test.txt");
+        Assert.assertNotNull("loaded file should not be null", file);
     }
 
     @Test
@@ -66,6 +69,24 @@ public class StorageTest {
         });
 
         Assert.assertNotNull("name of saved file should not be null", savedName[0]);
+    }
+
+    @Test
+    @DirtiesContext
+    public void loadAsResource() {
+        Assertions.assertDoesNotThrow(this::saveFileWithoutService);
+        Assertions.assertDoesNotThrow(() -> {
+            Resource resource = storageService.loadAsResource("test.txt");
+            Assert.assertNotNull("loaded resource [file] should not be null", resource);
+        });
+    }
+
+    @Test
+    @DirtiesContext
+    public void loadAsResourceFailed() {
+        Assertions.assertThrows(FileNotFoundException.class, () -> {
+            Resource resource = storageService.loadAsResource("hahahha-not-ex.txt");
+        });
     }
 
 

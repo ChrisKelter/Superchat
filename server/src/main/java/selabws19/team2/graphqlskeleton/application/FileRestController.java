@@ -15,6 +15,11 @@ import selabws19.team2.graphqlskeleton.domain.storage.StorageService;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 
+/**
+ * RestController for downloading files
+ * @author Christopher Kelter
+ * @version 1.1
+ */
 @RestController
 public class FileRestController {
     private static final Logger logger = LoggerFactory.getLogger(FileRestController.class);

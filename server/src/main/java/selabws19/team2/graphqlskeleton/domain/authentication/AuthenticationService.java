@@ -163,6 +163,11 @@ public class AuthenticationService {
         }
     }
 
+    /**
+     * Creates a new JWT accessToken of the given refreshtoken is valid
+     * @param token refreshtoken for refreshing the accesstoken
+     * @return {@link AuthData} containing information if refresh was successful and the new accesstoken
+     */
     public AuthData refreshAccessToken(String token) {
         try {
             String accessToken = authenticationController.generateNewAccessToken(token);
@@ -174,6 +179,12 @@ public class AuthenticationService {
         }
     }
 
+    /**
+     * Creates the mail text to reset the password
+     * @param userDTO {@link UserDTO} user of password to reset
+     * @param token for resetting the password
+     * @return String mail text
+     */
     private String generatePassportResetMail(UserDTO userDTO, String token) {
         String link = null;
         try {

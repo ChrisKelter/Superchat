@@ -25,14 +25,15 @@ import java.util.Set;
 
 @Component
 public class Scheduler {
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+    private final MessageService messageService;
+    private final EmailService emailService;
 
-    @Autowired
-    private MessageService messageService;
-
-    @Autowired
-    private EmailService emailService;
+    public Scheduler(UserService userService, MessageService messageService, EmailService emailService) {
+        this.userService = userService;
+        this.messageService = messageService;
+        this.emailService = emailService;
+    }
 
     @Scheduled(cron = "0 0 * * * ?")
     public void dailyMail() {

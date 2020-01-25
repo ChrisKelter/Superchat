@@ -11,6 +11,11 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Factory for deep copy of objects
+ * @author Christopher Kelter
+ * @version 2.0
+ */
 public class ModelFactory {
     private static ObjectMapper mapper = new ObjectMapper();
 
@@ -18,6 +23,14 @@ public class ModelFactory {
         mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     }
 
+    /**
+     * Copies the object to another object
+     * @param object to copy
+     * @param c cass name of target class
+     * @param <To> target class
+     * @param <From> source class
+     * @return Object of Class To
+     */
     public static  <To, From> To create(From object, Class<To> c) {
         try {
             String json = mapper.writeValueAsString(object);
@@ -34,6 +47,14 @@ public class ModelFactory {
         return null;
     }
 
+    /**
+     * Copies the List of objects to another List of objects
+     * @param object list to copy
+     * @param c cass name of target class
+     * @param <To> target class
+     * @param <From> source class
+     * @return List of objects of Class To
+     */
     public static  <To, From> List<To> createList(List<From> object, Class<To> c) {
         try {
             String json  = mapper.writeValueAsString(object);
@@ -45,6 +66,14 @@ public class ModelFactory {
         return new ArrayList<>();
     }
 
+    /**
+     * Copies the Set of objects to another Set of objects
+     * @param object set to copy
+     * @param c cass name of target class
+     * @param <To> target class
+     * @param <From> source class
+     * @return Set of objects of Class To
+     */
     public static  <To, From> Set<To> createSet(Set<From> object, Class<To> c) {
         try {
             String json  = mapper.writeValueAsString(object);

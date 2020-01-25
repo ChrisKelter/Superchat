@@ -7,7 +7,7 @@ import lombok.Setter;
 /**
  * Representing the DTO of {@link Department}
  * @author Christopher Kelter
- * @version 1.1
+ * @version 1.2
  */
 @Getter
 @Setter
