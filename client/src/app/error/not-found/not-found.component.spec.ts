@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {NotFoundComponent} from './not-found.component';
+import {TEST_IMPORTS} from "../../../../test-imports";
+import {NO_ERRORS_SCHEMA} from "@angular/core";
 
 describe('NotFoundComponent', () => {
   let component: NotFoundComponent;
@@ -8,7 +10,9 @@ describe('NotFoundComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ NotFoundComponent ]
+      declarations: [ NotFoundComponent ],
+      imports: TEST_IMPORTS,
+      schemas: [ NO_ERRORS_SCHEMA ]
     })
     .compileComponents();
   }));
