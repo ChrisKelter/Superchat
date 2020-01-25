@@ -20,7 +20,7 @@ import java.util.TreeMap;
  * @author Christopher Kelter
  */
 @Component
-class CaptchaUtil {
+public class CaptchaUtil {
     private final RestTemplate restTemplate;
 
     public CaptchaUtil(RestTemplateBuilder restTemplateBuilder) {

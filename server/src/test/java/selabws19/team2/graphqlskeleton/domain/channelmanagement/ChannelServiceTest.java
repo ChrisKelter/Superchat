@@ -153,7 +153,7 @@ class ChannelServiceTest {
     }
 
     @Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR", "USER"})
     void invite() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -172,7 +172,7 @@ class ChannelServiceTest {
     }
 
     @Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR", "USER"})
     void unInvite() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -191,7 +191,7 @@ class ChannelServiceTest {
     }
 
     @Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR", "USER"})
     void addSubChannel() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -208,7 +208,7 @@ class ChannelServiceTest {
 
     // TODO: Fix this test.
     //@Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR", "USER"})
     void addModerators() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -226,7 +226,7 @@ class ChannelServiceTest {
         assertTrue(channelService.load(channelId).getModerators().containsAll(toAdd));
     }
     @Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR", "USER"})
     void removeAllModerators() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");
@@ -243,7 +243,7 @@ class ChannelServiceTest {
     }
 
     @Test
-    @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
+    @WithMockUser(username = "user1", authorities = {"USER", "CHANNEL_EDITOR"})
     void removeModerator() {
         ChannelDTO newChannel = new ChannelDTO();
         newChannel.setName("Cool new Channel");

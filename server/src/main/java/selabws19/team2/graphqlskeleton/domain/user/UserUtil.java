@@ -28,6 +28,7 @@ class UserUtil {
      * @param username of user to load
      * @return {@link User}
      */
+    @PreAuthorize("hasAuthority('USER')")
     public User load(String username) {
         return userRepository.findFirstByUsername(username);
     }
@@ -45,7 +46,7 @@ class UserUtil {
      * Loads a list of all available {@link User}
      * @return List of {@link User}
      */
-    @PreAuthorize("isFullyAuthenticated()")
+    @PreAuthorize("hasAuthority('USER')")
     public List<User> loadAll() {
         return userRepository.findAll();
     }
@@ -112,7 +113,7 @@ class UserUtil {
      * @param username to check
      * @return true if {@link User} exists
      */
-    @PreAuthorize("isFullyAuthenticated()")
+    @PreAuthorize("hasAuthority('USER')")
     public boolean exists(String username) {
         return userRepository.existsByUsername(username);
     }

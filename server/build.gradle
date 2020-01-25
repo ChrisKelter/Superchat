@@ -95,5 +95,9 @@ clover {
 	}
 }
 
+sourceSets.test {
+	resources.srcDirs = ["src/test/resources"]
+}
+
 bootRun.dependsOn ':client:packageStatics'
 build.dependsOn ':client:packageStatics'

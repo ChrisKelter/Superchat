@@ -9,6 +9,8 @@ import lombok.Setter;
 /**
  * {@link CaptchaResponse} is a POJO for the response data of
  * the Google Recaptcha Verify
+ * @author Christopher Kelter
+ * @version 1.0
  */
 @Getter
 @Setter

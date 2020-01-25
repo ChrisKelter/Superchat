@@ -1,10 +1,10 @@
 package selabws19.team2.graphqlskeleton.domain.authentication;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
+import javax.persistence.*;
 
 /**
  * Entity for representing AuthUser
+ * @author Christopher Kelter
  */
 @Entity
 public class AuthUser {

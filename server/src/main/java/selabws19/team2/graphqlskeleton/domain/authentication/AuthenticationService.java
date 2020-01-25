@@ -25,7 +25,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * AuthenticationService offers the methods of the Authentication Domain
- * @version 1.2
+ * @version 1.3
  * @author Christopher Kelter
  */
 @Service
@@ -70,11 +70,22 @@ public class AuthenticationService {
         authUserUtil.save(newUser);
     }
 
+    /**
+     * Loads the authenticated User
+     * @return {@link UserDTO} authenticated user object
+     */
     public UserDTO loadAuthenticatedUser() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         return auth != null ? userService.load(auth.getName()) : null;
     }
 
+    /**
+     * Initialize reset password and sends an email to the user if a user with the username exists and the captchaToken
+     * is valid
+     * @param username of user to reset password
+     * @param captchaToken to check if valid
+     * @return true if user with username exists and captchaToken is valid
+     */
     public boolean initResetPassword(String username, String captchaToken) {
         authenticationController.authenticateForPasswordReset(username);
         AuthUser authUser = authUserUtil.load(username);
@@ -99,6 +110,13 @@ public class AuthenticationService {
         }
     }
 
+    /**
+     * Sets the password of the user if the resetToken is valid
+     * Deletes the resetToken if password change was successful
+     * @param password new password
+     * @param resetToken of user to reset password
+     * @return true if password successfully changed
+     */
     public boolean resetPassword(String password, String resetToken) {
         if(resetPasswordTokenExists(resetToken)) {
             PasswordReset passwordReset = passwordResetUtil.load(resetToken);
@@ -111,11 +129,25 @@ public class AuthenticationService {
         return false;
     }
 
+    /**
+     * Checks if a valid {@link PasswordReset} rest token exists
+     * @param token to check
+     * @return true if token exists and has not been expired
+     */
     public boolean resetPasswordTokenExists(String token) {
         PasswordReset passwordReset = passwordResetUtil.load(token);
         return passwordReset != null && !passwordResetUtil.expired(passwordReset);
     }
 
+    /**
+     * Authenticates a user with given the given username and password
+     * if the authentication was successful a refresh and JWT will be generated and returned
+     * as {@link AuthData}
+     * @param username of user to authenticate
+     * @param password of user to authenticate
+     * @return {@link AuthData} and the success attribute will be set to true if authentication failed. If the authentication
+     * failed the error message will be available in the attribute message
+     */
     public AuthData authenticate(String username, String password) {
         try {
             String accessToken = authenticationController.authenticateViaSpringSecurity(username, password);
@@ -131,6 +163,11 @@ public class AuthenticationService {
         }
     }
 
+    /**
+     * Creates a new JWT accessToken of the given refreshtoken is valid
+     * @param token refreshtoken for refreshing the accesstoken
+     * @return {@link AuthData} containing information if refresh was successful and the new accesstoken
+     */
     public AuthData refreshAccessToken(String token) {
         try {
             String accessToken = authenticationController.generateNewAccessToken(token);
@@ -142,6 +179,12 @@ public class AuthenticationService {
         }
     }
 
+    /**
+     * Creates the mail text to reset the password
+     * @param userDTO {@link UserDTO} user of password to reset
+     * @param token for resetting the password
+     * @return String mail text
+     */
     private String generatePassportResetMail(UserDTO userDTO, String token) {
         String link = null;
         try {

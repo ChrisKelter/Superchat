@@ -5,6 +5,11 @@ import org.springframework.stereotype.Component;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthData;
 import selabws19.team2.graphqlskeleton.domain.authentication.AuthenticationService;
 
+/**
+ * Resolver to catch all mutations and queries form the schema especially of authentication operations and execute them
+ * @author Christopher Kelter
+ * @version 1.0
+ */
 @Component
 public class AuthenticationResolver implements GraphQLMutationResolver {
     private final AuthenticationService authenticationService;
