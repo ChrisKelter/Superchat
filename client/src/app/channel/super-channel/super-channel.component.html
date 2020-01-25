@@ -11,7 +11,7 @@
     </mat-card-title>
     <mat-card-content>
       <mat-accordion>
-        <mat-expansion-panel>
+        <mat-expansion-panel *ngIf="!channel.isPublic">
           <mat-expansion-panel-header>
             <mat-panel-title>
               {{channel.users.length}} Users
@@ -46,7 +46,7 @@
           </mat-list>
         </mat-expansion-panel>
 
-        <mat-expansion-panel>
+        <mat-expansion-panel *ngIf="!channel.isPublic">
           <mat-expansion-panel-header>
             <mat-panel-title>
               {{channel.invited.length}} Invited

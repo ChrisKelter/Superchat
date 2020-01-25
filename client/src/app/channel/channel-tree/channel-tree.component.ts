@@ -31,7 +31,7 @@ export class ChannelTreeComponent {
   }
 
   private containsChannelName(channel:Channel, search: string){
-    return channel.name.includes(search) || channel.subChannels.some(sub => this.containsChannelName(sub, search));
+    return channel.name.search(new RegExp(search,"i"))!=-1 || channel.subChannels.some(sub => this.containsChannelName(sub, search));
   }
 
 
