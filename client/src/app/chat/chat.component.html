@@ -1,22 +1,3 @@
-<div class="contact-bar">
-<div class="contact-bar-child">
-  <mat-form-field class="search">
-    <mat-icon matSuffix>search</mat-icon>
-    <mat-label>Search for channels</mat-label>
-    <input matInput (keyup)="filterChannels($event.target.value)" placeholder="Search for channels">
-  </mat-form-field>
-
-    <table mat-table [dataSource]="dataSource" matSort>
-      <!-- Channel Name Column -->
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
-        <td mat-cell *matCellDef="let channel" (click)="onSelect(channel)"> {{channel.name}}</td>
-      </ng-container>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-</div>
-</div>
-
 <div class="main-container">
   <div *ngIf="selectedChannel" class="if-container">
     <mat-toolbar class="channel-bar">
@@ -86,7 +67,6 @@
 
     </div>
   </div>
-
 </div>
 
 

@@ -24,7 +24,7 @@ const routes: Routes = [
   {path: 'settings', component: SettingsComponent, canActivate: [AuthGuardService]},
   {path: 'manage-user', component: ManageUserComponent, canActivate: [AuthGuardService], data: {allowedRoles: ['ADMIN']}},
   {path: 'channels', component: ChannelListComponent, canActivate: [AuthGuardService]},
-  {path: 'chat', component: ChatComponent, canActivate: [AuthGuardService]},
+  {path: 'chat/:id', component: ChatComponent, canActivate: [AuthGuardService]},
   {path: 'tags', component: TagsComponent},
   {path: 'channel/:id', component: SuperChannelComponent, canActivate: [AuthGuardService]},
   {path: 'invitations', component: InvitationsComponent, canActivate: [AuthGuardService]},

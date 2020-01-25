@@ -6,19 +6,19 @@
       <button mat-icon-button disabled></button>
 
       <button mat-icon-button disabled>
-      <mat-icon *ngIf="channel.isPublic">public</mat-icon>
-      <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
+        <mat-icon *ngIf="channel.isPublic">public</mat-icon>
+        <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
       </button>
       {{channel.name}}
       <span class="fill-remaining-space"></span>
       <button mat-icon-button *ngIf="navigateToChannel" (click)="navigateToChannel(channel)">
         <mat-icon>open_in_new</mat-icon>
       </button>
-      <button mat-icon-button>
-        <mat-icon *ngIf="openEdit" (click)="openEdit(channel)">edit</mat-icon>
+      <button mat-icon-button *ngIf="openEdit" (click)="openEdit(channel)">
+        <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button>
-        <mat-icon *ngIf="doDelete" (click)="doDelete(channel)">delete_forever</mat-icon>
+      <button mat-icon-button *ngIf="doDelete" (click)="doDelete(channel)">
+        <mat-icon>delete_forever</mat-icon>
       </button>
     </li>
   </mat-tree-node>
@@ -37,18 +37,18 @@
           <mat-icon *ngIf="!channel.isPublic">security</mat-icon>
         </button>
         <button *ngIf="channel.isBlocked" mat-icon-button disabled>
-          <mat-icon color="warn" >block</mat-icon>
+          <mat-icon color="warn">block</mat-icon>
         </button>
         {{channel.name}}
         <span class="fill-remaining-space"></span>
         <button mat-icon-button *ngIf="navigateToChannel" (click)="navigateToChannel(channel)">
           <mat-icon>open_in_new</mat-icon>
         </button>
-        <button mat-icon-button>
-          <mat-icon *ngIf="openEdit" (click)="openEdit(channel)">edit</mat-icon>
+        <button mat-icon-button *ngIf="openEdit" (click)="openEdit(channel)">
+          <mat-icon >edit</mat-icon>
         </button>
-        <button mat-icon-button>
-          <mat-icon *ngIf="doDelete" (click)="doDelete(channel)">delete_forever</mat-icon>
+        <button mat-icon-button *ngIf="doDelete" (click)="doDelete(channel)">
+          <mat-icon>delete_forever</mat-icon>
         </button>
       </div>
       <ul [class.example-tree-invisible]="!treeControl.isExpanded(channel)">

@@ -1,6 +1,6 @@
 import {Component, OnChanges, OnInit, ViewChild} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {MatSort, Sort} from '@angular/material/sort';
+import {MatSort} from '@angular/material/sort';
 import {Channel, Message} from '../channel/Channel';
 import {ChannelService} from '../channel/channel.service';
 import {AuthService} from '../authentication/auth.service';
@@ -12,10 +12,9 @@ import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {ManageMessageDialogComponent} from './manage-message-dialog/manage-message-dialog.component';
 import {MessageTagDialogComponent} from './message-tag-dialog/message-tag-dialog.component';
 import {MessageAttachmentDialogComponent} from './message-attachment-dialog/message-attachment-dialog.component';
-import {Validators} from '@angular/forms';
 import {SystemSettings} from "../data/systemSettings/systemSettings";
 import {SystemSettingService} from "../data/systemSettings/systemSetting.service";
-
+import {ActivatedRoute} from "@angular/router";
 
 
 @Component({
@@ -48,7 +47,8 @@ export class ChatComponent implements OnInit, OnChanges {
               private authService: AuthService,
               private userService: UserService,
               private systemSettingService: SystemSettingService,
-              private dialog: MatDialog) {
+              private dialog: MatDialog,
+              private activatedRoute: ActivatedRoute) {
     this.dataSource = new MatTableDataSource();
     this.dialogConfig.width = '500px';
     this.dialogConfig.maxHeight = '80vh';
@@ -62,6 +62,8 @@ export class ChatComponent implements OnInit, OnChanges {
     this.loadUserData();
     this.loadSystemSettings();
     this.messageText = '';
+
+    this.selectChannel();
   }
 
   ngOnChanges() {
@@ -72,7 +74,7 @@ export class ChatComponent implements OnInit, OnChanges {
     this.channelService.getAll().subscribe(channels => {
       this.dataSource.data = channels;
       this.dataSource.sort = this.sort;
-      console.log(this.dataSource);
+      this.selectChannel()
     });
   }
 
@@ -153,11 +155,7 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   private isCreator(message: Message) {
-    if (message.creator.username === this.currentUser.username) {
-      return true;
-    } else {
-      return false;
-    }
+    return message.creator.username === this.currentUser.username;
   }
 
   public openMessageDialog(message: Message) {
@@ -243,43 +241,31 @@ export class ChatComponent implements OnInit, OnChanges {
   }
 
   private hasAvatar(message: Message) {
-    if (message.creator.avatar) {
-      return true;
-    } else {
-      return false;
-    }
+    return !!message.creator.avatar;
   }
 
   private hasTags(message: Message) {
-    if (message.tags.length > 0) {
-      return true;
-    } else {
-      return false;
-    }
+    return message.tags.length > 0;
   }
 
   private hasAttachment() {
-    if (this.attachment != null) {
-      return true;
-    } else {
-      return false;
-    }
+    return this.attachment != null;
   }
 
   private messageWithAttachment(message: Message) {
-    if (message.attachment != null) {
-      return true;
-    } else {
-      return false;
-    }
+    return message.attachment != null;
   }
 
-  loadSystemSettings(){
+  loadSystemSettings() {
     this.systemSettingService.getSystemSettings().subscribe(sysSet => {
       this.systemSettings = sysSet;
       console.log(this.systemSettings);
     });
   }
 
+  private selectChannel() {
+    this.activatedRoute.params.subscribe(params =>
+    this.selectedChannel = this.dataSource.data.find(c => c.id == params.id));
+  }
 }
 
