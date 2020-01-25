@@ -72,7 +72,7 @@ class Channel extends AbstractChannel {
     }
 
     public boolean addModerators(Set<MessagingUser> moderatorUsers) {
-        moderatorUsers.retainAll(this.users);
+        users.addAll(moderatorUsers);
         return moderators.addAll(moderatorUsers);
     }
 
