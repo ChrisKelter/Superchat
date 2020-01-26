@@ -18,9 +18,11 @@ export class ChannelTreeComponent {
   @Input() navigateToChannel;
   @Input() openEdit;
   @Input() doDelete;
+  private _search="";
 
   @Input() set search(value: string) {
     value = value.trim();
+    this._search= value;
     if(value.length==0){
       this.dataSource.data = this._channelList;
       this.treeControl.collapseAll();
@@ -36,18 +38,9 @@ export class ChannelTreeComponent {
 
 
   @Input() set channelList(value: Channel[]) {
-    console.info("before:");
-    console.info(value);
     this._channelList = this.buildTree(Object.assign([], value));
-    console.info("after: ");
-    console.info(this._channelList);
-    this.dataSource.data = this._channelList;
+    this.search = this._search;
   };
-
-
-  constructor() {
-    console.log(this.navigateToChannel)
-  }
 
   treeControl = new NestedTreeControl<Channel>(channel => channel.subChannels);
   dataSource = new MatTreeNestedDataSource<Channel>();

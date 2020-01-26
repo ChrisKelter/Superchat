@@ -184,13 +184,19 @@ public class MessageService implements Serializable {
     public MessageDTO update(MessageDTO updated) {
 
         MessagingUser currentUser = AuthUtil.currentUser();
-        Optional<Channel> channel = channelRepository.findById(updated.getChannel().getId());
-        if(!channel.isPresent() || channel.get().getIsBlocked()){
-            logger.error("'{}' tried to update message with id '{}' in blocked or deleted channel {}", currentUser, updated.getId(), updated.getChannel().getId());
-        }
-        Optional<Message> originalOptional = messageRepository.findById(updated.getId());
+
         try {
+
+            Optional<Message> originalOptional = messageRepository.findById(updated.getId());
+            if(!originalOptional.isPresent()){
+                logger.error("'{}' tried to update deleted message with id '{}'", currentUser, updated.getId());
+                return null;
+            }
             Message original = originalOptional.get();
+            Optional<Channel> channel = channelRepository.findById(original.getChannel().getId());
+            if(!channel.isPresent() || channel.get().getIsBlocked()){
+                logger.error("'{}' tried to update message with id '{}' in blocked or deleted channel {}", currentUser, updated.getId(), updated.getChannel().getId());
+            }
 
             if (!(original.isCreator(currentUser))) {
                 logger.info("'{}' tried to update message with id '{}' but is not creator of message", currentUser.getUsername(), original.getId());

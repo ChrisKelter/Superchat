@@ -29,7 +29,7 @@ export class MenuComponent implements OnInit, OnDestroy {
   subscription;
   notificationCount = '0';
   channelList: Channel[];
-  search="";
+  search = "";
 
 
   constructor(
@@ -37,7 +37,7 @@ export class MenuComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private userService: UserService,
     private channelService: ChannelService,
-    private router: Router
+    private router: Router,
   ) {
     // if own userData has been changed load new userData
     this.subscription = this.userService.getUpdatedUser().subscribe(() => {
@@ -46,11 +46,12 @@ export class MenuComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    console.log("Init of menu Component");
     this.addStyleForMenu();
     this.loadCurrentUser();
-    this.subscribeToInvitationCount();
     this.loadChannels();
-    this.subscribeToChannelupdates()
+    this.subscribeChannelUpdates();
+    this.subscribeInvitations();
   }
 
   ngOnDestroy(): void {
@@ -66,10 +67,18 @@ export class MenuComponent implements OnInit, OnDestroy {
     });
   }
 
-  private subscribeToInvitationCount() {
+  private subscribeInvitations() {
     this.channelService.getInvitationSubscription().subscribe(res => {
       this.notificationCount = String(res.length)
-    })
+    });
+  }
+
+  private subscribeChannelUpdates() {
+    this.channelService.getChannelSubscription().subscribe(() => {
+      this.channelService.getAll().subscribe(refreshedChannels => {
+        this.channelList = refreshedChannels
+      });
+    });
   }
 
   doLogout() {
@@ -97,12 +106,6 @@ export class MenuComponent implements OnInit, OnDestroy {
     this.channelService.getAll().subscribe(refreshedChannels => {
       this.channelList = refreshedChannels
     });
-  }
-
-  private subscribeToChannelupdates() {
-    this.channelService.getChannelSubscription().subscribe(() => {
-      this.loadChannels()
-    })
   }
   startChat = (channel: Channel): void => {
     this.router.navigate(['chat', channel.id]);
