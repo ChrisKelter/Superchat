@@ -5,7 +5,7 @@ import {map, shareReplay} from 'rxjs/operators';
 import {User} from '../data/user/user';
 import {AuthService} from '../authentication/auth.service';
 import {UserService} from '../data/user/user.service';
-import {ActivatedRoute, Router} from '@angular/router';
+import {Router} from '@angular/router';
 import {DEFAULT_PROFILE_IMG, SERVER_URL} from '../app.config';
 import {ChannelService} from "../channel/channel.service";
 import {Channel} from "../channel/Channel";
@@ -38,27 +38,20 @@ export class MenuComponent implements OnInit, OnDestroy {
     private userService: UserService,
     private channelService: ChannelService,
     private router: Router,
-    private activatedRoute: ActivatedRoute,
   ) {
     // if own userData has been changed load new userData
     this.subscription = this.userService.getUpdatedUser().subscribe(() => {
-      console.log("current user changed => subscribing to channelupdates and invitations");
       this.loadCurrentUser();
     });
   }
 
   ngOnInit() {
+    console.log("Init of menu Component");
     this.addStyleForMenu();
     this.loadCurrentUser();
-    this.channelService.getInvitationSubscription().subscribe(res => {
-      this.notificationCount = String(res.length)
-    });
     this.loadChannels();
-    this.channelService.getChannelSubscription().subscribe(() => {
-      this.channelService.getAll().subscribe(refreshedChannels => {
-        this.channelList = refreshedChannels
-      });
-    })
+    this.subscribeChannelUpdates();
+    this.subscribeInvitations();
   }
 
   ngOnDestroy(): void {
@@ -71,19 +64,23 @@ export class MenuComponent implements OnInit, OnDestroy {
       if (this.currentUser.avatar) {
         this.avatar = SERVER_URL + '/file/' + this.currentUser.avatar;
       }
+    });
+  }
 
-      console.log("user changed. subscribing to channelupdates");
+  private subscribeInvitations() {
+    this.channelService.getInvitationSubscription().subscribe(res => {
+      this.notificationCount = String(res.length)
+    });
+  }
 
-      this.channelService.getChannelSubscription().subscribe(() => {
-        this.channelService.getAll().subscribe(refreshedChannels => {
-          this.channelList = refreshedChannels
-        });
-      });
-      this.channelService.getInvitationSubscription().subscribe(res => {
-        this.notificationCount = String(res.length)
+  private subscribeChannelUpdates() {
+    this.channelService.getChannelSubscription().subscribe(() => {
+      this.channelService.getAll().subscribe(refreshedChannels => {
+        this.channelList = refreshedChannels
       });
     });
   }
+
   doLogout() {
     this.authService.logout().then(() => {
       this.router.navigateByUrl('/login');

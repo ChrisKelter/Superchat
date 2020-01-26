@@ -42,11 +42,6 @@ export class ChannelTreeComponent {
     this.search = this._search;
   };
 
-
-  constructor() {
-    console.log(this.navigateToChannel)
-  }
-
   treeControl = new NestedTreeControl<Channel>(channel => channel.subChannels);
   dataSource = new MatTreeNestedDataSource<Channel>();
 
