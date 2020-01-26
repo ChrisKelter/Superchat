@@ -1,31 +1,11 @@
+<mat-toolbar>
+  <span>Welcome</span>
+</mat-toolbar>
+
 <div class="main-container">
-  <!-- ADMIN -->
-  <mat-card *ngIf="authService.hasAuthority(['ADMIN'])">
-    <mat-card-header>
-      <mat-card-title>You have ADMIN authority</mat-card-title>
-    </mat-card-header>
+  <mat-card>
     <mat-card-content>
-      You can see this content because you have the specific authority
-    </mat-card-content>
-  </mat-card>
-
-  <!-- CHANNEL_EDITOR -->
-  <mat-card *ngIf="authService.hasAuthority(['CHANNEL_EDITOR'])">
-    <mat-card-header>
-      <mat-card-title>You have CHANNEL_EDITOR authority</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      You can see this content because you have the specific authority
-    </mat-card-content>
-  </mat-card>
-
-  <!-- USER -->
-  <mat-card *ngIf="authService.hasAuthority(['USER'])">
-    <mat-card-header>
-      <mat-card-title>You have USER authority</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      You can see this content because you have the specific authority
+      Choose a channel and start to chat.
     </mat-card-content>
   </mat-card>
 </div>
