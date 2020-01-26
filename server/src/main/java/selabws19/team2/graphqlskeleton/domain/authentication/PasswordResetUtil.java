@@ -102,7 +102,8 @@ class PasswordResetUtil {
     private String generateToken(AuthUser user, Date expireDate) {
         String decodedData = user.getUsername() + getRandomString() + expireDate.getTime();
         Base64 base64 = new Base64();
-        return new String(base64.encode(decodedData.getBytes()));
+        return new String(base64.encode(decodedData.getBytes()))
+                .replaceAll("[^a-zA-Z ]", "");
     }
 
     /**
