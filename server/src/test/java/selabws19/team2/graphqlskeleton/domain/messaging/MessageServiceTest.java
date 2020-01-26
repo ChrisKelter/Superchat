@@ -129,7 +129,6 @@ class MessageServiceTest {
         assertFalse(messageService.getAllMessagesFromChannel(testChannel.getId()).contains(saved));
     }
 
-    /*
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
     void update(){
@@ -140,8 +139,8 @@ class MessageServiceTest {
         saved.setText("updated");
         messageService.update(saved);
         assertNotNull(saved.getText());
-        assertTrue(saved.getText().equals("updated"));
-    }*/
+        assertEquals("updated", saved.getText());
+    }
 
     @Test
     @WithMockUser(username = "user1", authorities = {"CHANNEL_EDITOR"})
