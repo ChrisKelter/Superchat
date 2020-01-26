@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit {
       const returnUrl = params.returnUrl;
       const url = returnUrl != null && returnUrl !== '/' ? returnUrl : '/welcome';
       // refresh page, so that apollo auth gets reinitialized
-      this.router.navigateByUrl(url).then(window.location.reload);
+      window.location.href=url
     });
   }
 }
