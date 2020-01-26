@@ -61,7 +61,7 @@ export class LoginComponent implements OnInit {
       const returnUrl = params.returnUrl;
       const url = returnUrl != null && returnUrl !== '/' ? returnUrl : '/welcome';
       // refresh page, so that apollo auth gets reinitialized
-      window.location.href=url
+      window.location.href= '/superchat' + url
     });
   }
 }

@@ -109,7 +109,7 @@ public class Scheduler {
      * Sets the security context for the scheduler to make requests to the domain services
      */
     private void grantAuthorityScheduler() {
-        List<GrantedAuthority> grantedAuths = AuthorityUtils.commaSeparatedStringToAuthorityList("ADMIN,TEACHER,PLAYER");
+        List<GrantedAuthority> grantedAuths = AuthorityUtils.commaSeparatedStringToAuthorityList("ADMIN,USER,CHANNEL_EDITOR");
         Authentication auth = new UsernamePasswordAuthenticationToken("scheduler", "scheduler", grantedAuths);
         SecurityContextHolder.getContext().setAuthentication(auth);
 
