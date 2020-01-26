@@ -44,7 +44,7 @@ To run the application with Docker, use the following commands. Note that the im
 | command                                                                    | description                                        |
 |----------------------------------------------------------------------------|----------------------------------------------------|
 | `docker build -t superchat-image .`                                        | Builds a docker container image.                   |
-| `docker run --publish 8089:8080 --detach --name superchat superchat-image` | Launches the container.                            |
+| `docker run --publish 8080:8080 --detach --name superchat superchat-image` | Launches the container.                            |
 | `docker container rm --force superchat`                                    | Remove the container.                              |
 
 # Vagrant
