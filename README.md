@@ -18,8 +18,8 @@ The following accounts are available:
 | username | password | role |
 |   ---   |    ---   |    ---     |
 | `admin` | `passwd` | `ADMIN`    |
-| `user1` | `passwd` | `TEACHER` |
-| `user2` | `passwd` | `STUDENT`  |
+| `user1` | `passwd` | `CHANNEL_EDITOR` |
+| `user2` | `passwd` | `USER`  |
 
 Alternatively, you can also start an *Angular* development server with `gradle client:npm_start`. This will only start the frontend and serve it at [http://localhost:4200/](http://localhost:4200/).
 
